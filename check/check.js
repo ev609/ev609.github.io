@@ -356,13 +356,21 @@
   async function lookupIpReputation(ip) {
     const encoded = encodeURIComponent(ip);
     const rev4 = reverseIPv4(ip);
-    const [q1, q2, q3, qPtr, qTor, qDrone] = await Promise.all([
+    const doh = (zone) => (rev4
+      ? fetchTimeout(`https://dns.google/resolve?name=${rev4}.${zone}&type=A`, {}, 4500)
+      : Promise.resolve({ ok: false }));
+    const [q1, q2, q3, qSfs, qPtr, qTor, qDrone, qSpamCop, qS5h, qPsbl, qUce] = await Promise.all([
       fetchTimeout(`https://api.ipquery.io/${encoded}`, {}, 6500),
       fetchTimeout(`https://ipwho.is/${encoded}`, {}, 6500),
       fetchTimeout(`https://api.ipapi.is/?q=${encoded}`, {}, 6500),
+      fetchTimeout(`https://api.stopforumspam.org/api?ip=${encoded}&json`, {}, 4500),
       rev4 ? fetchTimeout(`https://dns.google/resolve?name=${rev4}.in-addr.arpa&type=PTR`, {}, 4500) : Promise.resolve({ ok: false }),
-      rev4 ? fetchTimeout(`https://dns.google/resolve?name=${rev4}.dnsel.torproject.org&type=A`, {}, 4500) : Promise.resolve({ ok: false }),
-      rev4 ? fetchTimeout(`https://dns.google/resolve?name=${rev4}.dnsbl.dronebl.org&type=A`, {}, 4500) : Promise.resolve({ ok: false })
+      doh('dnsel.torproject.org'),
+      doh('dnsbl.dronebl.org'),
+      doh('bl.spamcop.net'),
+      doh('all.s5h.net'),
+      doh('psbl.surriel.com'),
+      doh('dnsbl-1.uceprotect.net')
     ]);
 
     const rep = {
@@ -429,8 +437,12 @@
               : String(d.asn).split(' ')[0];
           }
           if (!rep.org && d.asn && typeof d.asn === 'object' && d.asn.org) rep.org = d.asn.org;
-          if (!rep.org && d.company && typeof d.company === 'object' && d.company.name) rep.org = d.company.name;
-          if (!rep.isp && d.company && typeof d.company === 'object' && d.company.name) rep.isp = d.company.name;
+          if (!rep.org && d.company) {
+            rep.org = typeof d.company === 'object' ? (d.company.name || null) : String(d.company);
+          }
+          if (!rep.isp && d.company) {
+            rep.isp = typeof d.company === 'object' ? (d.company.name || null) : String(d.company);
+          }
           if (d.is_tor) rep.isTor = true;
           if (d.is_proxy) rep.isProxy = true;
           if (d.is_vpn) rep.isVpn = true;
@@ -442,6 +454,24 @@
           if (abScore > 0) {
             const scaled = Math.min(100, Math.round(abScore * 1000));
             if (rep.riskScore === null || scaled > rep.riskScore) rep.riskScore = scaled;
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (qSfs.ok) {
+      try {
+        const d = JSON.parse(qSfs.text);
+        if (d && d.success === 1 && d.ip) {
+          rep.sources.push('StopForumSpam');
+          if (d.ip.torexit === 1) rep.isTor = true;
+          const conf = Number(d.ip.confidence || 0);
+          const freq = Number(d.ip.frequency || 0);
+          if (d.ip.appears === 1 && (conf >= 25 || freq >= 3)) {
+            rep.isAbuser = true;
+            rep.dnsblHits.push('StopForumSpam');
+            const scaled = Math.min(100, Math.round(conf));
+            if (scaled > 0 && (rep.riskScore === null || scaled > rep.riskScore)) rep.riskScore = scaled;
           }
         }
       } catch (_) {}
@@ -489,6 +519,21 @@
             if (validHits.some((v) => ['127.0.0.8', '127.0.0.9', '127.0.0.10', '127.0.0.14', '127.0.0.15'].includes(v))) {
               rep.isProxy = true;
             }
+          }
+        }
+      } catch (_) {}
+    }
+
+    for (const [label, qRes] of [['SpamCop', qSpamCop], ['s5h.net', qS5h], ['PSBL', qPsbl], ['UCEPROTECT-1', qUce]]) {
+      if (!qRes.ok) continue;
+      try {
+        const d = JSON.parse(qRes.text);
+        if (d && (d.Status === 0 || d.Status === 3)) {
+          rep.sources.push(label);
+          const hits = Array.isArray(d.Answer) ? d.Answer.map((a) => String(a.data || '').trim()) : [];
+          if (d.Status === 0 && hits.some((v) => /^127\.0\.0\.\d+$/.test(v) && v !== '127.0.0.255')) {
+            rep.isAbuser = true;
+            rep.dnsblHits.push(label);
           }
         }
       } catch (_) {}
@@ -749,7 +794,8 @@
       );
     } else if (anyAbuser) {
       const abSrc = anyAbuser.dnsblHits?.length ? anyAbuser.dnsblHits.join(', ') : 'ipapi.is';
-      addFinding('bad', 20,
+      const abPenalty = (anyAbuser.dnsblHits?.length || 0) >= 2 ? 25 : 20;
+      addFinding('bad', abPenalty,
         TF('Адрес числится в базах злоупотреблений / DNSBL ({src})', 'IP is listed in abuse / DNSBL databases ({src})', { src: abSrc }),
         T('С этого адреса фиксировались бот-активность, спам или открытые прокси — повышенный риск блокировок и капч.', 'Automated traffic, spam, or open-proxy abuse has been reported from this IP — elevated risk of blocks and captchas.'),
         T('Смените сервер или используйте чистый выделенный IP.', 'Switch to a different server or a clean dedicated IP.')
