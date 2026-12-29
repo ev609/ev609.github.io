@@ -1646,6 +1646,11 @@
       </div>`).join('');
     }
 
+    const offerSlot = $('offerSlot');
+    if (offerSlot && window.AF_OFFERS && typeof window.AF_OFFERS.renderCheckOffer === 'function') {
+      window.AF_OFFERS.renderCheckOffer(offerSlot, res, LANG);
+    }
+
     const termLabels = {
       vpn: T('Что такое VPN?', 'What is VPN?'),
       split: T('Что такое split-tunneling?', 'What is split-tunneling?'),

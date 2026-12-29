@@ -1,0 +1,310 @@
+/* AlfaFond — единый конфиг офферов и обезличенный трекинг конверсий (CTR).
+ *
+ * Как подключить партнёрскую или платёжную ссылку:
+ * Достаточно прописать URL в PARTNER_URLS ниже — обновление сразу подхватят
+ * все языковые версии (/check/, /check/rating/, будущие /funding/ и /ru/portfolio/).
+ *
+ * Пока URL пустой (''), работают честные продуктовые переходы (живой рейтинг,
+ * инструкция, секция CLI-мониторинга), а показы и клики уже записываются в D1
+ * (GET https://alfafond-check-feed.9690000.workers.dev/metrics), чтобы видеть реальный CTR.
+ */
+(function () {
+  'use strict';
+
+  var EVENTS_API = 'https://alfafond-check-feed.9690000.workers.dev/event';
+
+  // Единая точка подстановки партнёрских/платёжных ссылок (1 строка → сразу на всём сайте)
+  var PARTNER_URLS = {
+    en_residential_proxy: '', // Партнёрка резидентских прокси для EN/ZH/ES при score < 85
+    ru_ai_payment: '',        // Партнёрка оплаты ChatGPT / Claude / Cursor для RU при score >= 85
+    en_monitor_saas: '',      // Подписка на 24/7 cron-мониторинг IP/прокси для EN/ZH/ES при score >= 85
+    rating_featured: ''       // Спонсорский/партнёрский слот на странице рейтинга (EN/ZH/ES)
+  };
+
+  function getUtmSource() {
+    try {
+      var sp = new URLSearchParams(location.search);
+      var fromUrl = (sp.get('utm_source') || '').trim().toLowerCase().slice(0, 32);
+      if (fromUrl) {
+        sessionStorage.setItem('af_utm_source', fromUrl);
+        return fromUrl;
+      }
+      return sessionStorage.getItem('af_utm_source') || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function scoreBandOf(score) {
+    if (typeof score !== 'number' || isNaN(score)) return 'na';
+    if (score >= 85) return 'high';
+    if (score >= 70) return 'mid';
+    return 'low';
+  }
+
+  function track(kind, slot, offerId, extra) {
+    try {
+      var host = location.hostname || '';
+      if (!host || host === 'localhost' || host === '127.0.0.1' || location.protocol === 'file:') return;
+      if (location.search && location.search.indexOf('headless=1') !== -1) return;
+
+      var lang = ((extra && extra.lang) || document.documentElement.lang || 'ru').toLowerCase().slice(0, 2);
+      if (['ru', 'en', 'zh', 'es'].indexOf(lang) === -1) lang = 'ru';
+
+      var payload = JSON.stringify({
+        kind: kind,
+        slot: slot,
+        offerId: offerId,
+        lang: lang,
+        page: location.pathname || '/',
+        scoreBand: (extra && extra.scoreBand) || 'na',
+        utmSource: getUtmSource()
+      });
+
+      fetch(EVENTS_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true,
+        mode: 'cors'
+      }).catch(function () {});
+    } catch (e) { /* no-op */ }
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function ratingPath(lang) {
+    if (lang === 'en') return '/check/en/rating/';
+    if (lang === 'zh') return '/check/zh/rating/';
+    if (lang === 'es') return '/check/es/rating/';
+    return '/check/rating/';
+  }
+
+  function guidePath(lang) {
+    if (lang === 'en') return '/blog/why-chatgpt-and-claude-block-vpns/';
+    if (lang === 'zh') return '/blog/zh-chatgpt-claude-vpn/';
+    if (lang === 'es') return '/blog/es-por-que-chatgpt-y-claude-bloquean-vpn/';
+    return '/blog/pochemu-chatgpt-i-claude-baniat-vpn/';
+  }
+
+  var COPY = {
+    ru: {
+      low: {
+        tag: 'Следующий шаг',
+        title: 'Сравните, какие типы адресов и провайдеров дают 95–100/100',
+        desc: 'Посмотрите живой рейтинг по обезличенным проверкам пользователей и разберите, почему нейросети ограничивают текущее подключение.',
+        ctaPrimary: 'Открыть рейтинг сетей →',
+        ctaSecondary: 'Почему ИИ блокируют IP',
+        offerId: 'ru_fix_rating'
+      },
+      high: {
+        tag: 'Сеть готова к ИИ',
+        title: 'Подключение чистое — нужна оплата ChatGPT / Claude или настройка для команды?',
+        desc: 'С этой сетью нейросети не будут резать сессию. Можем помочь с командной инфраструктурой ИИ, ботами и автоматизацией под ключ.',
+        ctaPrimaryPartner: 'Оплатить подписку ИИ →',
+        ctaPrimaryFallback: 'Обсудить задачу / доступ →',
+        ctaSecondary: 'Живой рейтинг сетей',
+        offerIdPartner: 'ru_pay_partner',
+        offerIdFallback: 'ru_pay_demand_test'
+      }
+    },
+    en: {
+      low: {
+        tag: 'How to reach 95+/100',
+        title: 'Switch from flagged datacenter/VPN IPs to a clean residential route',
+        desc: 'See which network types and providers score 95–100/100 across 18 AI services in real browser tests.',
+        ctaPrimaryPartner: 'Get a clean residential route →',
+        ctaPrimaryFallback: 'See 95+ providers rating →',
+        ctaSecondary: 'Why AI services block VPNs',
+        offerIdPartner: 'en_proxy_partner',
+        offerIdFallback: 'en_fix_rating'
+      },
+      high: {
+        tag: 'Clean route · 24/7 check',
+        title: 'Keep this IP clean: automated monitoring & live provider benchmark',
+        desc: 'Run scheduled checks via CLI/JSON for your team servers or compare your provider against the live benchmark.',
+        ctaPrimaryPartner: 'Enable 24/7 IP monitoring →',
+        ctaPrimaryFallback: 'Try CLI / agent monitoring →',
+        ctaSecondary: 'Live provider rating',
+        offerIdPartner: 'en_monitor_partner',
+        offerIdFallback: 'en_monitor_demand_test'
+      }
+    },
+    zh: {
+      low: {
+        tag: '提升至 95+/100',
+        title: '从高风险机房/VPN IP 切换至纯净住宅线路',
+        desc: '查看真实浏览器测试中 18 个 AI 服务稳定获得 95–100/100 的网络类型与运营商榜单。',
+        ctaPrimaryPartner: '获取纯净住宅线路 →',
+        ctaPrimaryFallback: '查看 95+ 运营商榜单 →',
+        ctaSecondary: '为何 AI 会封禁 VPN',
+        offerIdPartner: 'zh_proxy_partner',
+        offerIdFallback: 'zh_fix_rating'
+      },
+      high: {
+        tag: '网络已就绪',
+        title: '持续保持纯净 IP：自动化 CLI 监控与实时运营商排行',
+        desc: '使用 CLI/JSON 定时检测团队节点是否进入风控名单，或查看实时全球运营商评分。',
+        ctaPrimaryPartner: '开启 24/7 IP 监控 →',
+        ctaPrimaryFallback: '使用 CLI / Agent 监控 →',
+        ctaSecondary: '实时运营商榜单',
+        offerIdPartner: 'zh_monitor_partner',
+        offerIdFallback: 'zh_monitor_demand_test'
+      }
+    },
+    es: {
+      low: {
+        tag: 'Cómo llegar a 95+/100',
+        title: 'Cambia de una IP de centro de datos/VPN a una ruta residencial limpia',
+        desc: 'Consulta qué tipos de red y proveedores logran 95–100/100 en los 18 servicios de IA según pruebas reales.',
+        ctaPrimaryPartner: 'Conseguir ruta residencial →',
+        ctaPrimaryFallback: 'Ver ranking de redes 95+ →',
+        ctaSecondary: 'Por qué las IA bloquean VPN',
+        offerIdPartner: 'es_proxy_partner',
+        offerIdFallback: 'es_fix_rating'
+      },
+      high: {
+        tag: 'Conexión lista',
+        title: 'Mantén esta IP limpia: monitoreo CLI y ranking en vivo',
+        desc: 'Automatiza comprobaciones periódicas con CLI/JSON o compara tu proveedor en el ranking global en vivo.',
+        ctaPrimaryPartner: 'Activar monitoreo 24/7 →',
+        ctaPrimaryFallback: 'Probar monitoreo CLI / agente →',
+        ctaSecondary: 'Ranking en vivo',
+        offerIdPartner: 'es_monitor_partner',
+        offerIdFallback: 'es_monitor_demand_test'
+      }
+    }
+  };
+
+  var viewedKeys = {};
+
+  function buildCheckOffer(res, lang) {
+    var l = COPY[lang] ? lang : 'en';
+    var score = typeof res.score === 'number' ? res.score : 0;
+    var isLow = score < 85;
+    var band = scoreBandOf(score);
+    var rUrl = ratingPath(l);
+    var gUrl = guidePath(l);
+
+    if (l === 'ru') {
+      if (isLow) {
+        var cLow = COPY.ru.low;
+        return {
+          slot: 'check_fix_ru',
+          offerId: cLow.offerId,
+          band: band,
+          tag: cLow.tag,
+          title: cLow.title,
+          desc: cLow.desc,
+          primary: { label: cLow.ctaPrimary, href: rUrl, external: false, sponsored: false },
+          secondary: { label: cLow.ctaSecondary, href: gUrl, offerId: 'ru_fix_guide' }
+        };
+      }
+      var cHigh = COPY.ru.high;
+      var hasRuPay = !!PARTNER_URLS.ru_ai_payment;
+      return {
+        slot: 'check_pay_ru',
+        offerId: hasRuPay ? cHigh.offerIdPartner : cHigh.offerIdFallback,
+        band: band,
+        tag: cHigh.tag,
+        title: cHigh.title,
+        desc: cHigh.desc,
+        primary: hasRuPay
+          ? { label: cHigh.ctaPrimaryPartner, href: PARTNER_URLS.ru_ai_payment, external: true, sponsored: true }
+          : { label: cHigh.ctaPrimaryFallback, href: '/dev/ru/?utm_source=check_pay#hire', external: false, sponsored: false },
+        secondary: { label: cHigh.ctaSecondary, href: rUrl, offerId: 'ru_high_rating' }
+      };
+    }
+
+    // EN / ZH / ES
+    var pack = COPY[l];
+    if (isLow) {
+      var hasProxy = !!PARTNER_URLS.en_residential_proxy;
+      return {
+        slot: 'check_fix',
+        offerId: hasProxy ? pack.low.offerIdPartner : pack.low.offerIdFallback,
+        band: band,
+        tag: pack.low.tag,
+        title: pack.low.title,
+        desc: pack.low.desc,
+        primary: hasProxy
+          ? { label: pack.low.ctaPrimaryPartner, href: PARTNER_URLS.en_residential_proxy, external: true, sponsored: true }
+          : { label: pack.low.ctaPrimaryFallback, href: rUrl + '?filter=residential', external: false, sponsored: false },
+        secondary: { label: pack.low.ctaSecondary, href: gUrl, offerId: l + '_fix_guide' }
+      };
+    }
+
+    var hasMon = !!PARTNER_URLS.en_monitor_saas;
+    return {
+      slot: 'check_monitor',
+      offerId: hasMon ? pack.high.offerIdPartner : pack.high.offerIdFallback,
+      band: band,
+      tag: pack.high.tag,
+      title: pack.high.title,
+      desc: pack.high.desc,
+      primary: hasMon
+        ? { label: pack.high.ctaPrimaryPartner, href: PARTNER_URLS.en_monitor_saas, external: true, sponsored: true }
+        : { label: pack.high.ctaPrimaryFallback, href: '#agent', external: false, sponsored: false },
+      secondary: { label: pack.high.ctaSecondary, href: rUrl, offerId: l + '_high_rating' }
+    };
+  }
+
+  function renderCheckOffer(container, res, lang) {
+    if (!container || !res) return;
+    var l = (lang || document.documentElement.lang || 'ru').toLowerCase().slice(0, 2);
+    var cfg = buildCheckOffer(res, l);
+
+    var relAttr = cfg.primary.sponsored
+      ? ' rel="sponsored noopener noreferrer" target="_blank"'
+      : cfg.primary.external
+        ? ' rel="noopener noreferrer" target="_blank"'
+        : '';
+
+    container.hidden = false;
+    container.innerHTML =
+      '<div class="offer-card" data-slot="' + escHtml(cfg.slot) + '" data-offer="' + escHtml(cfg.offerId) + '">' +
+        '<div class="offer-body">' +
+          '<span class="offer-tag">' + escHtml(cfg.tag) + '</span>' +
+          '<h3 class="offer-title">' + escHtml(cfg.title) + '</h3>' +
+          '<p class="offer-desc">' + escHtml(cfg.desc) + '</p>' +
+        '</div>' +
+        '<div class="offer-actions">' +
+          '<a class="btn btn-ok offer-primary" href="' + escHtml(cfg.primary.href) + '"' + relAttr + '>' + escHtml(cfg.primary.label) + '</a>' +
+          '<a class="btn btn-ghost offer-secondary" href="' + escHtml(cfg.secondary.href) + '">' + escHtml(cfg.secondary.label) + '</a>' +
+        '</div>' +
+      '</div>';
+
+    var viewKey = cfg.slot + ':' + cfg.offerId + ':' + cfg.band;
+    if (!viewedKeys[viewKey]) {
+      viewedKeys[viewKey] = true;
+      track('view', cfg.slot, cfg.offerId, { lang: l, scoreBand: cfg.band });
+    }
+
+    var primaryBtn = container.querySelector('.offer-primary');
+    if (primaryBtn) {
+      primaryBtn.addEventListener('click', function () {
+        track('click', cfg.slot, cfg.offerId, { lang: l, scoreBand: cfg.band });
+      });
+    }
+    var secondaryBtn = container.querySelector('.offer-secondary');
+    if (secondaryBtn) {
+      secondaryBtn.addEventListener('click', function () {
+        track('click', cfg.slot, cfg.secondary.offerId, { lang: l, scoreBand: cfg.band });
+      });
+    }
+  }
+
+  window.AF_OFFERS = {
+    PARTNER_URLS: PARTNER_URLS,
+    track: track,
+    scoreBandOf: scoreBandOf,
+    ratingPath: ratingPath,
+    renderCheckOffer: renderCheckOffer
+  };
+})();
