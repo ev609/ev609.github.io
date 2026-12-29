@@ -200,6 +200,10 @@
     if (ip.endsWith('.local')) return true;
     if (/^(10\.|127\.|192\.168\.|169\.254\.|0\.)/.test(ip)) return true;
     if (/^172\.(1[6-9]|2\d|3[01])\./.test(ip)) return true;
+    // RFC 6598 CGNAT (100.64.0.0/10 — Tailscale, WireGuard, провайдерский NAT)
+    // и RFC 2544 (198.18.0.0/15 — fake-ip/TUN в Clash, Surge, Shadowrocket)
+    if (/^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(ip)) return true;
+    if (/^198\.1[89]\./.test(ip)) return true;
     if (/^(::1|fe80:|fc|fd)/i.test(ip)) return true;
     return false;
   }
