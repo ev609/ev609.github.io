@@ -15,7 +15,6 @@
 <link rel="alternate" hreflang="ru" href="https://alfafond.com/ru/">
 <link rel="alternate" hreflang="en" href="https://alfafond.com/ru/en/">
 <link rel="alternate" hreflang="x-default" href="https://alfafond.com/ru/">
-<!-- Контакты: заменить TG_HANDLE на реальный telegram-хэндл перед публикацией -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234ae39e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2325b876%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2230.5%22%20height%3D%2230.5%22%20rx%3D%227.25%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.22%29%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%208.5H12L16.5%2023.5H13.7L12.75%2020.1H9.25L8.3%2023.5H5.5L10%208.5ZM11%2012.1L9.8%2017.6H12.2L11%2012.1Z%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20d%3D%22M18.2%208.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -236,16 +235,16 @@
   <div class="demo-card rise">
     <div class="demo-head">
       <span><b>SBER</b> · Sberbank — grounded-report snapshot</span>
-      <span>data as of 2026-05-31</span>
+      <span>MOEX ISS close as of 2026-12-28</span>
     </div>
     <table>
       <thead><tr><th>Metric</th><th>Value</th><th>Source</th><th>Badge</th></tr></thead>
       <tbody>
-        <tr><td>Price</td><td class="num">321,47 ₽</td><td><span class="src">moex_iss</span></td><td><span class="badge b-ok">✓ verified</span></td></tr>
-        <tr><td>Market cap</td><td class="num">6 939,6 млрд ₽</td><td><span class="src">moex_iss</span></td><td><span class="badge b-ok">✓ verified</span></td></tr>
-        <tr><td>Dividend FY2025</td><td class="num">34,84 ₽ &nbsp;(≈10,8% TTM)</td><td><span class="src">moex_iss · факт выплаты</span></td><td><span class="badge b-ok">✓ verified</span></td></tr>
-        <tr><td>P/E (LTM)</td><td class="num">≈3,9</td><td><span class="src">расчёт по smart_lab</span></td><td><span class="badge b-warn">⚠ single source</span></td></tr>
-        <tr><td>Dividend forecast NTM</td><td class="num">37,64 ₽</td><td><span class="src">dohod · прогноз</span></td><td><span class="badge b-warn">⚠ forecast</span></td></tr>
+        <tr><td>Closing price (TQBR)</td><td class="num">273.14 ₽</td><td><span class="src">moex_iss · close 2026-12-28</span></td><td><span class="badge b-ok">✓ verified</span></td></tr>
+        <tr><td>Market cap (snapshot)</td><td class="num">6,939.6B ₽</td><td><span class="src">moex_iss · archived report</span></td><td><span class="badge b-ok">✓ verified</span></td></tr>
+        <tr><td>Dividend FY2025</td><td class="num">34.84 ₽ &nbsp;(actual payout)</td><td><span class="src">moex_iss · actual payout</span></td><td><span class="badge b-ok">✓ verified</span></td></tr>
+        <tr><td>P/E (LTM, derived)</td><td class="num">≈3.9</td><td><span class="src">smart_lab calculation</span></td><td><span class="badge b-warn">⚠ single source</span></td></tr>
+        <tr><td>Dividend forecast NTM</td><td class="num">37.64 ₽</td><td><span class="src">dohod · forecast</span></td><td><span class="badge b-warn">⚠ forecast</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -257,7 +256,7 @@
   <div class="vs">
     <div class="bad">
       <div class="tag">✗ AI without grounding — a real case</div>
-      <blockquote>“Europlan (LEAS): IPO in <span class="strike">2024</span>, dividend for 2024 — <span class="strike">about 50 ₽</span>, yield <span class="strike">~7.5%</span>”</blockquote>
+      <blockquote>“Europlan (LEAS): IPO in <span class="strike">2021</span>, dividend for 2024 — <span class="strike">about 50 ₽</span>, yield <span class="strike">~7.5%</span>”</blockquote>
       <p class="note">Both figures are fabricated. It sounds convincing — but there's nothing to check against: no source.</p>
     </div>
     <div class="good">
@@ -355,32 +354,28 @@
     </ul>
     <div class="flow">
       <div class="fstep"><span class="fn">1</span><p><b>You leave a ticker</b> in the form below — plus where to send the answer.</p></div>
-      <div class="fstep"><span class="fn">2</span><p><b>We send terms and a timeline.</b> We prepare the report on the pipeline + manual QA of every figure.</p></div>
-      <div class="fstep"><span class="fn">3</span><p><b>You receive the report</b> at your contact. Payment after the scope is agreed.</p></div>
+      <div class="fstep"><span class="fn">2</span><p><b>We agree scope, price and timeline</b> in writing before starting, then run the pipeline + manual QA of every figure.</p></div>
+      <div class="fstep"><span class="fn">3</span><p><b>You receive the finished report</b> at your contact. Payment only after delivery — no prepayment on this site.</p></div>
     </div>
     <div class="price-box">
       <span class="pb-label">Report price</span>
-      <span class="pb-val" id="priceVal">on request</span>
-      <span class="pb-note">per emitter · in-depth report with verification</span>
+      <span class="pb-val">from 2,900 ₽</span>
+      <span class="pb-note">fixed before work starts · in-depth report per emitter with verification</span>
     </div>
-    <p class="pay"><b>Payment:</b> bank transfer / SBP, self-employed receipt (legal, with a document). You pay after the report is ready.</p>
-    <!-- Форма → почта через Web3Forms relay без раскрытия контактов автора.
-         Деградирует без JS: обычный POST с редиректом обратно. -->
+    <p class="pay"><b>Payment &amp; terms:</b> bank transfer / SBP with receipt after delivery. No online checkout on this site; full disclosures and contacts are on <a href="/about/en/" style="color:var(--ok);text-decoration:none">About &amp; Legal</a>.</p>
+    <!-- Contact form via Web3Forms; degrades without JS to plain POST. -->
     <form class="contact" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="500d8f26-693d-481a-9062-b02aa72a97db">
       <input type="hidden" name="subject" value="AlfaFond (EN) — inquiry">
       <input type="hidden" name="from_name" value="AlfaFond (EN) — inquiry">
       <input type="text" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-      <!-- Price A/B: цена, которую видел посетитель, едет с каждой заявкой -->
-      <input type="hidden" name="price_variant" id="fldPriceVar" value="control">
-      <input type="hidden" name="price_rub" id="fldPriceRub" value="">
       <div class="f-row">
         <input type="text" name="ticker" placeholder="Ticker (e.g. SBER, LKOH)" required aria-label="Ticker">
         <input type="text" name="contact" placeholder="e-mail or @telegram" required aria-label="Contact for reply">
       </div>
       <textarea name="message" rows="2" placeholder="Comment (optional)" aria-label="Comment"></textarea>
       <button type="submit" class="btn btn-ok">Send request →</button>
-      <span class="f-note">We'll reply to the contact you provide. Your data is used only to reply.</span>
+      <span class="f-note">We'll reply to the contact you provide. Your data is used only to reply · <a href="/about/en/" style="color:var(--sub)">About &amp; Legal</a>.</span>
     </form>
   </div>
 </section>
@@ -392,46 +387,13 @@
         <a class="af-foot-logo" href="/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/ru</span></span></a>
         <span class="af-foot-copy">© 2026 AlfaFond · grounded research</span>
       </div>
-      <nav class="af-foot-nav" aria-label="Footer navigation"><a href="/dev/">Engineering /dev</a><a href="/ru/en/">Research</a><a href="/check/en/">Network check</a><a href="/blog/en/">Blog</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
+      <nav class="af-foot-nav" aria-label="Footer navigation"><a href="/about/en/">About &amp; Legal</a><a href="/dev/">Engineering /dev</a><a href="/ru/en/">Research</a><a href="/check/en/">Network check</a><a href="/blog/en/">Blog</a><a href="https://t.me/alfafond_markets" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
     </div>
-    <p class="disc">The site's materials are analytical information prepared using
-    automated reconciliation of public sources (MOEX ISS, the corporate disclosure
-    centre, the Central Bank of Russia, etc.). This is not individual investment advice;
-    the instruments mentioned may not suit your investment profile. Decisions
-    are made by you independently. Past performance does not determine future results.
-    Data may contain source inaccuracies — verification badges reflect the degree of
-    confirmation as of the preparation date.</p>
+    <p class="disc">AlfaFond (alfafond.com) is an independent engineering and market-data project; it is not a bank, broker, investment fund, or asset manager, is not affiliated with Alfa-Bank or Alfa-Capital, and never takes custody of client funds. Materials are analytical information prepared from public sources (MOEX ISS, corporate disclosure center, Central Bank of Russia, etc.) and do not constitute individual investment advice. Decisions are made independently; past performance does not determine future results.</p>
   </div>
 </footer>
 
 <script>
-  // Price A/B — равномерное случайное распределение по ценам, фиксируется в localStorage
-  // (один посетитель → одна цена). Цена пишется в скрытые поля формы, поэтому каждая
-  // заявка несёт цену, которую видел человек → conversion-by-price. Ручной override: ?p=a|b|c.
-  // Без JS / при ошибке остаётся «по запросу» — concierge-фоллбэк, ничего не ломается.
-  (function(){
-    var PRICES = { a: 2900, b: 5900, c: 9900 };   // тестовая лестница цен, ₽ — править здесь
-    function pick(){
-      try {
-        var p = new URLSearchParams(location.search).get('p');
-        if (p && PRICES[p]) { localStorage.setItem('af_pv', p); return p; }
-        var s = localStorage.getItem('af_pv');
-        if (s && PRICES[s]) return s;
-        var keys = Object.keys(PRICES);
-        var v = keys[Math.floor(Math.random() * keys.length)];
-        localStorage.setItem('af_pv', v);
-        return v;
-      } catch (e) { return null; }
-    }
-    var v = pick();
-    if (!v || !PRICES[v]) return;
-    var rub = PRICES[v];
-    var el = document.getElementById('priceVal');
-    if (el) el.textContent = rub.toLocaleString('ru-RU') + ' ₽';
-    var fv = document.getElementById('fldPriceVar'); if (fv) fv.value = v;
-    var fr = document.getElementById('fldPriceRub'); if (fr) fr.value = String(rub);
-  })();
-
   // Reveal — только enhancement: контент обязан быть видим в любой среде.
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
