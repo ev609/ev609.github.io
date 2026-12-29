@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>为什么开了 VPN 还是会被 ChatGPT 和 Claude 封号或弹验证 — 10 秒检测指南 | AlfaFond</title>
-<meta name="description" content="技术解析使用 VPN/代理访问 ChatGPT、Claude 和 OpenAI API 时频繁触发验证码或封号的 5 个真实原因：分流多出口、/cdn-cgi/trace、IP 纯净度、WebRTC/IPv6/DNS 泄露与 10 秒纯本地检测。">
+<title>ChatGPT / Claude 封号与弹验证排查：AI 分流域名清单与 /cdn-cgi/trace 检测 | AlfaFond</title>
+<meta name="description" content="技术解析 VPN 访问 ChatGPT、Claude 频繁弹验证或封号的 5 个原因：附 Clash/sing-box AI 分流域名清单、/cdn-cgi/trace 检测、IP 纯净度与 WebRTC/IPv6/DNS 泄露修复。">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://alfafond.com/blog/zh-chatgpt-claude-vpn/">
-<meta property="og:title" content="为什么开了 VPN 还是会被 ChatGPT 和 Claude 封号或弹验证">
+<meta property="og:title" content="ChatGPT / Claude 封号与弹验证排查：AI 分流域名清单与 /cdn-cgi/trace 检测">
 <meta property="og:description" content="为什么普通查 IP 网站测不出分流隐患：直连 18 项 AI 域名 /cdn-cgi/trace、多源 IP 纯净度、WebRTC/IPv6/Anycast DNS 与零日志本地检测。">
 <meta property="og:image" content="https://alfafond.com/assets/og-check-zh.png">
 <meta property="og:image:width" content="1200">
@@ -24,16 +24,35 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "为什么开了 VPN 还是会被 ChatGPT 和 Claude 封号或弹验证 — 10 秒检测指南",
-  "description": "技术解析 ChatGPT 和 Claude 触发风控验证与封号的 5 个核心网络原因：分流多出口、/cdn-cgi/trace、IP 纯净度、WebRTC、IPv6 与 DNS。",
-  "url": "https://alfafond.com/blog/zh-chatgpt-claude-vpn/",
-  "image": "https://alfafond.com/assets/og-check-zh.png",
-  "datePublished": "2026-11-21",
-  "dateModified": "2026-11-21",
-  "inLanguage": "zh-Hans",
-  "author": { "@type": "Organization", "name": "AlfaFond", "url": "https://alfafond.com/" },
-  "publisher": { "@type": "Organization", "name": "AlfaFond", "url": "https://alfafond.com/" }
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ChatGPT / Claude 封号与弹验证排查：AI 分流域名清单与 /cdn-cgi/trace 检测",
+      "description": "技术解析 ChatGPT 和 Claude 触发风控验证与封号的 5 个核心网络原因：分流域名清单、/cdn-cgi/trace、IP 纯净度、WebRTC、IPv6 与 DNS。",
+      "url": "https://alfafond.com/blog/zh-chatgpt-claude-vpn/",
+      "image": "https://alfafond.com/assets/og-check-zh.png",
+      "datePublished": "2026-11-21",
+      "dateModified": "2026-12-29",
+      "inLanguage": "zh-Hans",
+      "author": { "@type": "Organization", "name": "AlfaFond", "url": "https://alfafond.com/" },
+      "publisher": { "@type": "Organization", "name": "AlfaFond", "url": "https://alfafond.com/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ChatGPT 和 Claude 分流需要加入哪些核心域名？",
+          "acceptedAnswer": { "@type": "Answer", "text": "同一 AI 平台的所有域名必须固定走同一个受支持地区的出口节点：chatgpt.com、openai.com、oaistatic.com、oaiusercontent.com、claude.ai、anthropic.com、gemini.google.com。" }
+        },
+        {
+          "@type": "Question",
+          "name": "如何准确测试 AI 分流和出口 IP 纯净度？",
+          "acceptedAnswer": { "@type": "Answer", "text": "浏览器直接访问 chatgpt.com/cdn-cgi/trace 或使用 https://alfafond.com/check/zh/ 一键测试 18 个 AI 域名真实出口、多源 IP 纯净度及 WebRTC/IPv6/DNS 泄露。" }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234ae39e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2325b876%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2230.5%22%20height%3D%2230.5%22%20rx%3D%227.25%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.22%29%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%208.5H12L16.5%2023.5H13.7L12.75%2020.1H9.25L8.3%2023.5H5.5L10%208.5ZM11%2012.1L9.8%2017.6H12.2L11%2012.1Z%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20d%3D%22M18.2%208.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z%22%2F%3E%3C%2Fsvg%3E">
@@ -171,7 +190,20 @@ colo=AMS
 tls=TLSv1.3</pre>
   <p>三个关键字段一目了然：真实出口 <code>ip</code>、决定地区封锁的 <code>loc</code>，以及 Cloudflare 接入机房 <code>colo</code>。把同一平台的所有子域名（<code>chatgpt.com</code>、<code>api.openai.com</code>、<code>auth.openai.com</code>、<code>sora.chatgpt.com</code>）一起测一遍，立刻能看出有没有“节点分裂”。</p>
 
-  <p class="lab-note">→ 立即检测 18 项 AI 服务出口 IP（含 Gemini、Cursor、GitHub 连通性）：<a href="/check/zh/?utm_source=blog_zh&amp;utm_content=zh-chatgpt-vpn-mid">打开免费本地检测 /check/zh →</a></p>
+  <p class="lab-note">→ 立即检测 18 项 AI 服务出口 IP（含 Gemini、Cursor、GitHub 连通性）：<a href="/check/zh/?utm_source=blog_zh&amp;utm_content=zh-chatgpt-vpn-mid">打开免费本地检测 /check/zh →</a> · <a href="/check/zh/rating/">查看 95+ 纯净运营商实时榜单 →</a></p>
+
+  <h2>2.5. Clash / sing-box / Xray 常用 AI 分流域名清单</h2>
+  <p>请将同一平台的所有域名绑定到<b>同一个固定出口节点</b>（切勿对 AI 策略组开启轮询负载均衡）：</p>
+  <pre>chatgpt.com
+openai.com
+oaistatic.com
+oaiusercontent.com
+claude.ai
+anthropic.com
+gemini.google.com
+generativelanguage.googleapis.com
+perplexity.ai
+grok.com</pre>
 
   <h2>3. IP 纯净度：为什么万人骑机场比独享 VPS 更容易风控</h2>
   <p>即使地区受支持，出口 IP 的历史信誉也直接决定验证码频率。多人共享的公共 VPN / 机场出口同时承载成百上千用户和自动化脚本，极易在风控库中积累高风险评分，导致频繁触发人机验证或账号受限。</p>

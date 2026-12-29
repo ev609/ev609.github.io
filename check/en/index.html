@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Network, IP &amp; VPN Check for ChatGPT, Claude and AI Services · AlfaFond</title>
-<meta name="description" content="Free client-side IP, VPN, split-tunneling, WebRTC, IPv6, DNS leak and browser fingerprint check as seen by ChatGPT, Claude, Gemini, Cursor and 18 AI services. Zero server logging.">
+<title>ChatGPT &amp; Claude IP / VPN Check + 18 AI Domains List (/cdn-cgi/trace) · AlfaFond</title>
+<meta name="description" content="Free instant ChatGPT, Claude &amp; Gemini IP/VPN check: runs /cdn-cgi/trace across 18 AI domains, shows the full ChatGPT &amp; Claude domain list for VPN split-tunneling, IP reputation, and WebRTC/IPv6/DNS leaks in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alfafond.com/check/en/">
-<meta property="og:title" content="Network, IP &amp; VPN Check for ChatGPT, Claude and AI Services · AlfaFond">
-<meta property="og:description" content="See how 18 AI services (+ Gemini, Cursor, GitHub) see your IP, exit country, reputation, WebRTC/IPv6/DNS leaks — with one-click AI report &amp; CLI skill.">
+<meta property="og:title" content="ChatGPT &amp; Claude IP / VPN Check + 18 AI Domains (/cdn-cgi/trace) · AlfaFond">
+<meta property="og:description" content="Test /cdn-cgi/trace on 18 AI domains (+ Gemini, Cursor, GitHub), check VPN split-tunneling, IP reputation and WebRTC/IPv6/DNS leaks — zero IP logging.">
 <meta property="og:image" content="https://alfafond.com/assets/og-check-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,6 +47,11 @@
           "@type": "Question",
           "name": "Does AlfaFond store my IP address?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. All diagnostics run directly in your browser and personal history stays in your localStorage. Only an anonymized summary (country, IP type, provider, score) is sent to the public feed on Cloudflare — never your IP or fingerprint." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which ChatGPT and Claude domains are needed for VPN split-tunneling?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Route all subdomains of one provider through a single supported exit IP: chatgpt.com, api.openai.com, auth.openai.com, cdn.oaistatic.com, sora.chatgpt.com for OpenAI; claude.ai, api.anthropic.com, console.anthropic.com for Anthropic; and gemini.google.com, generativelanguage.googleapis.com for Google Gemini." }
         },
         {
           "@type": "Question",
@@ -391,6 +396,10 @@
       <details>
         <summary>Why do different OpenAI or Claude domains sometimes show different IPs?</summary>
         <p>Some VPN setups load-balance domains across multiple nodes. If <code>chatgpt.com</code> and <code>api.openai.com</code> exit from different IPs or countries, anti-fraud may see concurrent logins from separate locations. Route all domains of one provider through a single exit server.</p>
+      </details>
+      <details>
+        <summary>Which ChatGPT and Claude domains should I add to VPN split-tunneling?</summary>
+        <p>Keep every domain of a single AI provider on one exit IP: <code>chatgpt.com</code>, <code>api.openai.com</code>, <code>auth.openai.com</code>, <code>cdn.oaistatic.com</code>, <code>sora.chatgpt.com</code> (OpenAI); <code>claude.ai</code>, <code>api.anthropic.com</code>, <code>console.anthropic.com</code> (Anthropic); <code>gemini.google.com</code>, <code>generativelanguage.googleapis.com</code> (Gemini). See the full breakdown in <a href="/blog/why-chatgpt-and-claude-block-vpns/">Why ChatGPT &amp; Claude block VPNs</a> and compare clean networks in the <a href="/check/en/rating/">live 95+/100 provider rating</a>.</p>
       </details>
       <details>
         <summary>Does AlfaFond log or store my IP?</summary>

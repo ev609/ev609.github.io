@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why ChatGPT &amp; Claude Block Accounts Even on a VPN — and How to Check Your Route | AlfaFond</title>
-<meta name="description" content="Engineering breakdown of ChatGPT, Claude and OpenAI API blocks and captcha loops behind a VPN: split-tunneling, /cdn-cgi/trace across 18 AI domains, IP reputation, WebRTC, IPv6, and anycast DNS.">
+<title>Why ChatGPT &amp; Claude Block VPNs + Full Domain List &amp; /cdn-cgi/trace Check | AlfaFond</title>
+<meta name="description" content="Why ChatGPT &amp; Claude block VPNs and loop captchas: split-tunneling domain list (chatgpt.com, openai.com, claude.ai, anthropic.com), direct /cdn-cgi/trace check, IP reputation, WebRTC, IPv6, and DNS fixes.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://alfafond.com/blog/why-chatgpt-and-claude-block-vpns/">
-<meta property="og:title" content="Why ChatGPT &amp; Claude Block Accounts Even on a VPN — and How to Check Your Route">
-<meta property="og:description" content="Why generic 'what is my IP' sites miss the real problem: direct /cdn-cgi/trace across 18 AI domains, cross-checked IP reputation, WebRTC/IPv6/DNS leaks, and a 10-second static check.">
+<meta property="og:title" content="Why ChatGPT &amp; Claude Block VPNs + Full Domain List &amp; /cdn-cgi/trace Check">
+<meta property="og:description" content="Copyable ChatGPT &amp; Claude VPN split-tunneling domain list, /cdn-cgi/trace across 18 AI domains, IP reputation cross-check, WebRTC/IPv6/DNS leak fixes, and a 10-second browser test.">
 <meta property="og:image" content="https://alfafond.com/assets/og-check-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,16 +23,40 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Why ChatGPT & Claude Block Accounts Even on a VPN — and How to Check Your Route",
-  "description": "Engineering breakdown of ChatGPT and Claude blocks behind a VPN: split-tunneling, /cdn-cgi/trace, IP reputation, WebRTC, IPv6, and anycast DNS.",
-  "url": "https://alfafond.com/blog/why-chatgpt-and-claude-block-vpns/",
-  "image": "https://alfafond.com/assets/og-check-en.png",
-  "datePublished": "2026-11-21",
-  "dateModified": "2026-11-21",
-  "inLanguage": "en",
-  "author": { "@type": "Organization", "name": "AlfaFond", "url": "https://alfafond.com/" },
-  "publisher": { "@type": "Organization", "name": "AlfaFond", "url": "https://alfafond.com/" }
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Why ChatGPT & Claude Block VPNs — Domain List & /cdn-cgi/trace Check",
+      "description": "Engineering breakdown of ChatGPT and Claude blocks behind a VPN: split-tunneling domain list, /cdn-cgi/trace, IP reputation, WebRTC, IPv6, and anycast DNS.",
+      "url": "https://alfafond.com/blog/why-chatgpt-and-claude-block-vpns/",
+      "image": "https://alfafond.com/assets/og-check-en.png",
+      "datePublished": "2026-11-21",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "author": { "@type": "Organization", "name": "AlfaFond", "url": "https://alfafond.com/" },
+      "publisher": { "@type": "Organization", "name": "AlfaFond", "url": "https://alfafond.com/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does ChatGPT or Claude block my VPN even in a supported country?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Usually because of crowded commercial VPN exit IPs with high abuse scores, split-tunneling routing subdomains through different countries, or WebRTC/IPv6/ISP DNS leaks exposing your real location." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which domains should I put in VPN split-tunneling for ChatGPT and Claude?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Route chatgpt.com, openai.com, oaistatic.com, oaiusercontent.com, claude.ai, anthropic.com, and gemini.google.com through one stable exit IP in a supported country." }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I check which IP ChatGPT and Claude actually see?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Open https://chatgpt.com/cdn-cgi/trace and https://claude.ai/cdn-cgi/trace in your browser, or run the free automated check across 18 AI domains at https://alfafond.com/check/en/." }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234ae39e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2325b876%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2230.5%22%20height%3D%2230.5%22%20rx%3D%227.25%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.22%29%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%208.5H12L16.5%2023.5H13.7L12.75%2020.1H9.25L8.3%2023.5H5.5L10%208.5ZM11%2012.1L9.8%2017.6H12.2L11%2012.1Z%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20d%3D%22M18.2%208.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z%22%2F%3E%3C%2Fsvg%3E">
@@ -188,6 +212,27 @@ tls=TLSv1.3</pre>
   within the same provider.</p>
 
   <p class="lab-note">→ Test all 18 AI domains (+ Gemini, Cursor, and GitHub reachability) right now: <a href="/check/en/?utm_source=blog_en&amp;utm_content=why-chatgpt-block-mid">open the free browser check →</a></p>
+
+  <h2>2.5. ChatGPT &amp; Claude VPN split-tunneling domain list</h2>
+  <p>If you configure split-tunneling in sing-box, Xray, Clash, WireGuard, or router rules, keep
+  every domain of each AI provider on the <b>same single exit IP</b> (no per-request load balancing):</p>
+  <pre># OpenAI / ChatGPT
+chatgpt.com
+openai.com
+oaistatic.com
+oaiusercontent.com
+sora.chatgpt.com
+
+# Anthropic / Claude
+claude.ai
+anthropic.com
+
+# Google Gemini / Perplexity / Grok
+gemini.google.com
+generativelanguage.googleapis.com
+perplexity.ai
+grok.com</pre>
+  <p class="lab-note">→ See which network types and providers score 95–100/100 in real checks: <a href="/check/en/rating/">live ISP &amp; VPN rating →</a></p>
 
   <h2>3. IP reputation: crowded VPN exits vs. a clean personal VPS</h2>
   <p>Even in a supported country, exit IP reputation drives challenge rates. Commercial VPN exits

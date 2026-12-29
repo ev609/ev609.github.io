@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Проверка сети для ChatGPT, Claude и ИИ-сервисов · AlfaFond</title>
-<meta name="description" content="Бесплатная проверка IP, VPN, split-tunneling, WebRTC, IPv6, DNS и отпечатка браузера глазами ChatGPT, Claude, Gemini, Cursor и ещё 18 сервисов ИИ. 100% в браузере.">
+<title>Проверка чистоты IP и VPN для ChatGPT, Claude и Gemini · AlfaFond</title>
+<meta name="description" content="Бесплатная проверка чистоты IP, VPN, доменов ChatGPT и Claude для split-tunneling, WebRTC, IPv6, DNS и отпечатка браузера глазами 18 сервисов ИИ и Gemini. 100% в браузере.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alfafond.com/check/">
 <meta property="og:title" content="Проверка сети для ChatGPT, Claude и ИИ-сервисов · AlfaFond">
@@ -47,6 +47,11 @@
           "@type": "Question",
           "name": "Прямой маршрут показывает Россию, а ChatGPT — США. Это утечка?",
           "acceptedAnswer": { "@type": "Answer", "text": "Нет, это нормальный split-tunneling (раздельная маршрутизация), при условии что все домены OpenAI и Anthropic идут через поддерживаемую страну и нет утечек WebRTC/DNS." }
+        },
+        {
+          "@type": "Question",
+          "name": "Какие домены ChatGPT и Claude добавить в VPN (split-tunneling) и какой DNS выбрать?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Проводите через один стабильный зарубежный IP все домены одного провайдера: chatgpt.com, openai.com, oaistatic.com, oaiusercontent.com (OpenAI), claude.ai, anthropic.com (Anthropic), gemini.google.com и generativelanguage.googleapis.com (Gemini), используя зашифрованный публичный DNS (1.1.1.1 или 8.8.8.8) без локального провайдерского резолвера." }
         },
         {
           "@type": "Question",
