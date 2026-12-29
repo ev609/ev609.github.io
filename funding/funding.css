@@ -220,21 +220,38 @@
 
 .asset-cell {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   white-space: nowrap;
+}
+
+.asset-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.asset-iv {
+  font-family: var(--mono);
+  font-size: .64rem;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--sub);
 }
 
 .asset-base {
   font-family: var(--disp);
   font-weight: 600;
-  font-size: .92rem;
+  font-size: .9rem;
   color: var(--txt);
 }
 
 .asset-sub {
   font-family: var(--mono);
-  font-size: .7rem;
+  font-size: .66rem;
   color: var(--dim);
 }
 
@@ -367,6 +384,22 @@ html[data-theme="light"] .ex-badge.dex {
 
 .tbl-wrap td {
   vertical-align: middle;
+  padding: 9px 10px;
+}
+
+.tbl-wrap thead th {
+  padding: 10px 10px;
+  font-size: .64rem;
+  letter-spacing: .08em;
+}
+
+.tbl-wrap table {
+  font-size: .81rem;
+}
+
+.leg-pill {
+  padding: 3px 7px;
+  font-size: .69rem;
 }
 
 @media (max-width: 640px) {
