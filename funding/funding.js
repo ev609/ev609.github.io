@@ -1,0 +1,650 @@
+/* AlfaFond /funding — живой кросс-биржевой скринер ставок финансирования (Perpetual Funding Rates).
+ * Источник данных: Cloudflare Worker https://alfafond-funding.9690000.workers.dev/funding
+ * (только реальные публичные API бирж, 60-сек кэш, без моков).
+ */
+(function () {
+  'use strict';
+
+  var API = 'https://alfafond-funding.9690000.workers.dev/funding';
+  var THEME_KEY = 'af_check_theme';
+  var RAW_LANG = (document.documentElement.lang || 'en').toLowerCase();
+  var LANG = RAW_LANG.indexOf('zh') === 0 ? 'zh'
+    : RAW_LANG.indexOf('es') === 0 ? 'es'
+    : RAW_LANG.indexOf('ru') === 0 ? 'ru' : 'en';
+
+  var EX_NAMES = {
+    binance: 'Binance',
+    bybit: 'Bybit',
+    bitget: 'Bitget',
+    gate: 'Gate.io',
+    kucoin: 'KuCoin',
+    mexc: 'MEXC',
+    hyperliquid: 'Hyperliquid',
+    dydx: 'dYdX'
+  };
+
+  var I18N = {
+    en: {
+      loading: 'Loading live perpetual funding rates…',
+      empty: 'No pairs match the selected filters. Try lowering the minimum 24h volume or clearing search.',
+      errTitle: 'Failed to load live exchange data',
+      retry: 'Retry',
+      updated: 'Updated',
+      next8h: 'Next 8h UTC',
+      refreshing: 'Refreshing…',
+      refresh: 'Refresh',
+      allExchanges: 'All exchanges',
+      shown: function (n, total) { return 'Showing ' + n + ' of ' + total; },
+      stratCarry: 'Short Perp / Long Spot',
+      stratRev: 'Long Perp / Short Spot',
+      trade: 'Trade →',
+      shortLbl: 'SHORT',
+      longLbl: 'LONG',
+      themeLight: 'Switch to light theme',
+      themeDark: 'Switch to dark theme',
+      offerTag: 'Custom trading infrastructure',
+      offerTitle: 'Want automated Cash & Carry or cross-exchange funding arbitrage?',
+      offerDesc: 'We engineer production-grade trading bots with WebSocket execution, delta-neutral hedging, and automated risk controls.',
+      offerBtn: 'Discuss trading bot →',
+      offerUrl: '/dev/?utm_source=funding_screener#hire',
+      offerSecondary: 'Check AI network (/check)',
+      offerSecondaryUrl: '/check/en/',
+      thAsset: 'Asset',
+      thExchange: 'Exchange',
+      thRate: 'Rate / cycle',
+      thRate8h: '8h equiv.',
+      thApr: 'APR',
+      thEstDay: 'Est. / day',
+      thPrice: 'Mark price',
+      thVol: '24h vol',
+      thAction: 'Action',
+      thShortLeg: 'Short perp (receive)',
+      thLongLeg: 'Long perp (lower/neg)',
+      thSpreadApr: 'Spread APR',
+      thBasis: 'Price basis',
+      thMinVol: 'Min 24h vol',
+      thOpen: 'Open legs'
+    },
+    zh: {
+      loading: '正在加载实时永续合约资金费率…',
+      empty: '当前筛选条件下暂无交易对，请降低最小 24h 成交额或清空搜索。',
+      errTitle: '交易所实时数据加载失败',
+      retry: '重试',
+      updated: '更新于',
+      next8h: '下次 8h 结算',
+      refreshing: '刷新中…',
+      refresh: '刷新',
+      allExchanges: '全部交易所',
+      shown: function (n, total) { return '显示 ' + n + ' / ' + total + ' 条'; },
+      stratCarry: '做空合约 / 做多现货',
+      stratRev: '做多合约 / 反向套利',
+      trade: '交易 →',
+      shortLbl: '做空',
+      longLbl: '做多',
+      themeLight: '切换为浅色主题',
+      themeDark: '切换为深色主题',
+      offerTag: '量化交易系统定制',
+      offerTitle: '需要自动化的期现套利或跨交易所资金费率套利机器人？',
+      offerDesc: '我们开发生产级 WebSocket 自动执行、Delta 中性对冲与风控系统，全程基于真实交易所 API。',
+      offerBtn: '咨询量化开发 →',
+      offerUrl: '/dev/?utm_source=funding_screener_zh#hire',
+      offerSecondary: '检测 AI 网络 (/check)',
+      offerSecondaryUrl: '/check/zh/',
+      thAsset: '币种',
+      thExchange: '交易所',
+      thRate: '周期费率',
+      thRate8h: '折合 8h',
+      thApr: '年化 APR',
+      thEstDay: '预估日收益',
+      thPrice: '标记价格',
+      thVol: '24h 成交额',
+      thAction: '操作',
+      thShortLeg: '做空合约（收资金费）',
+      thLongLeg: '做多合约（低费/负费）',
+      thSpreadApr: '年化价差 APR',
+      thBasis: '价差基差',
+      thMinVol: '最小 24h 量',
+      thOpen: '直达交易所'
+    },
+    es: {
+      loading: 'Cargando tasas de financiamiento perpetuo en vivo…',
+      empty: 'No hay pares con estos filtros. Reduce el volumen mínimo de 24h o borra la búsqueda.',
+      errTitle: 'No se pudieron cargar los datos de exchanges',
+      retry: 'Reintentar',
+      updated: 'Actualizado',
+      next8h: 'Próximo ciclo 8h UTC',
+      refreshing: 'Actualizando…',
+      refresh: 'Actualizar',
+      allExchanges: 'Todos los exchanges',
+      shown: function (n, total) { return 'Mostrando ' + n + ' de ' + total; },
+      stratCarry: 'Short Perp / Long Spot',
+      stratRev: 'Long Perp / Short Spot',
+      trade: 'Operar →',
+      shortLbl: 'SHORT',
+      longLbl: 'LONG',
+      themeLight: 'Cambiar a tema claro',
+      themeDark: 'Cambiar a tema oscuro',
+      offerTag: 'Infraestructura de trading',
+      offerTitle: '¿Quieres automatizar Cash & Carry o arbitraje de funding entre exchanges?',
+      offerDesc: 'Desarrollamos bots de trading en producción con ejecución WebSocket, cobertura delta-neutral y control de riesgo.',
+      offerBtn: 'Hablar sobre un bot →',
+      offerUrl: '/dev/?utm_source=funding_screener_es#hire',
+      offerSecondary: 'Test de red para IA (/check)',
+      offerSecondaryUrl: '/check/es/',
+      thAsset: 'Activo',
+      thExchange: 'Exchange',
+      thRate: 'Tasa / ciclo',
+      thRate8h: 'Equiv. 8h',
+      thApr: 'APR',
+      thEstDay: 'Est. / día',
+      thPrice: 'Precio mark',
+      thVol: 'Vol. 24h',
+      thAction: 'Acción',
+      thShortLeg: 'Short perp (cobra)',
+      thLongLeg: 'Long perp (menor/neg)',
+      thSpreadApr: 'Spread APR',
+      thBasis: 'Base precio',
+      thMinVol: 'Vol. mín 24h',
+      thOpen: 'Abrir pares'
+    },
+    ru: {
+      loading: 'Загружаем живые ставки финансирования с бирж…',
+      empty: 'По выбранным фильтрам пар нет. Попробуйте снизить минимальный объём 24ч или очистить поиск.',
+      errTitle: 'Не удалось загрузить данные бирж',
+      retry: 'Повторить',
+      updated: 'Обновлено',
+      next8h: 'До 8h UTC',
+      refreshing: 'Обновляем…',
+      refresh: 'Обновить',
+      allExchanges: 'Все биржи',
+      shown: function (n, total) { return 'Показано ' + n + ' из ' + total; },
+      stratCarry: 'Шорт перп / Лонг спот',
+      stratRev: 'Лонг перп / Шорт спот',
+      trade: 'Открыть →',
+      shortLbl: 'SHORT',
+      longLbl: 'LONG',
+      themeLight: 'Включить светлую тему',
+      themeDark: 'Включить тёмную тему',
+      offerTag: 'Автоматизация торговли',
+      offerTitle: 'Нужен бот для Cash & Carry или кросс-биржевого арбитража фандинга?',
+      offerDesc: 'Разрабатываем торговые системы на реальных API бирж с WebSocket-исполнением, дельта-нейтральным хеджированием и риск-контролем.',
+      offerBtn: 'Обсудить разработку →',
+      offerUrl: '/dev/ru/?utm_source=funding_screener_ru#hire',
+      offerSecondary: 'Проверка сети для ИИ (/check)',
+      offerSecondaryUrl: '/check/',
+      thAsset: 'Актив',
+      thExchange: 'Биржа',
+      thRate: 'Ставка / цикл',
+      thRate8h: 'Экв. 8ч',
+      thApr: 'APR год.',
+      thEstDay: 'Оценка / день',
+      thPrice: 'Mark-цена',
+      thVol: 'Объём 24ч',
+      thAction: 'Биржа',
+      thShortLeg: 'Шорт перп (получаем)',
+      thLongLeg: 'Лонг перп (ниже/минус)',
+      thSpreadApr: 'Спред APR',
+      thBasis: 'Базис цены',
+      thMinVol: 'Мин. объём 24ч',
+      thOpen: 'Перейти'
+    }
+  };
+
+  var T = I18N[LANG] || I18N.en;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function exName(id) { return EX_NAMES[id] || id; }
+
+  function fmtPct(rate, digits) {
+    var v = Number(rate) * 100;
+    if (!Number.isFinite(v)) return '—';
+    var sign = v > 0 ? '+' : '';
+    return sign + v.toFixed(digits != null ? digits : 4) + '%';
+  }
+
+  function fmtApr(apr) {
+    var v = Number(apr);
+    if (!Number.isFinite(v)) return '—';
+    var sign = v > 0 ? '+' : '';
+    var abs = Math.abs(v);
+    var d = abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
+    return sign + v.toFixed(d) + '%';
+  }
+
+  function fmtUsd(n) {
+    var v = Number(n);
+    if (!Number.isFinite(v)) return '—';
+    var abs = Math.abs(v);
+    if (abs >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+    if (abs >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
+    if (abs >= 1e3) return '$' + (v / 1e3).toFixed(1) + 'K';
+    return '$' + v.toFixed(0);
+  }
+
+  function fmtPrice(p) {
+    var v = Number(p);
+    if (!Number.isFinite(v) || v <= 0) return '—';
+    if (v >= 1000) return '$' + v.toLocaleString('en-US', { maximumFractionDigits: 1 });
+    if (v >= 1) return '$' + v.toFixed(3);
+    if (v >= 0.01) return '$' + v.toFixed(5);
+    return '$' + v.toPrecision(4);
+  }
+
+  function fmtCountdown(targetMs) {
+    var diff = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
+    var h = Math.floor(diff / 3600);
+    var m = Math.floor((diff % 3600) / 60);
+    var s = diff % 60;
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  // Переключатель светлой/тёмной темы (синхронно с /check/)
+  var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(mode) {
+    var isLight = mode === 'light';
+    if (isLight) document.documentElement.setAttribute('data-theme', 'light');
+    else document.documentElement.removeAttribute('data-theme');
+    var btn = $('btnTheme');
+    if (btn) {
+      btn.innerHTML = isLight ? ICON_MOON : ICON_SUN;
+      var lbl = isLight ? T.themeDark : T.themeLight;
+      btn.setAttribute('aria-label', lbl);
+      btn.setAttribute('title', lbl);
+    }
+  }
+
+  function wireTheme() {
+    var saved = 'dark';
+    try { if (localStorage.getItem(THEME_KEY) === 'light') saved = 'light'; } catch (e) {}
+    applyTheme(saved);
+    var btn = $('btnTheme');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        applyTheme(next);
+      });
+    }
+  }
+
+  var state = {
+    data: null,
+    mode: 'rates',        // 'rates' | 'arb'
+    dir: 'all',           // 'all' | 'pos' | 'neg'
+    exchange: 'all',
+    minVol: 1000000,
+    query: '',
+    notional: 10000,
+    sortCol: 'absApr',    // rates: 'absApr'|'apr'|'rate'|'rate8h'|'volume24h'|'markPrice'
+    sortDir: 'desc',
+    arbSortCol: 'spreadApr',
+    arbSortDir: 'desc'
+  };
+
+  function tradeLink(exId, symbol, base, label, slot) {
+    var info = (window.AF_OFFERS && window.AF_OFFERS.exchangeTradeUrl)
+      ? window.AF_OFFERS.exchangeTradeUrl(exId, symbol, base)
+      : { href: '#', sponsored: false };
+    var rel = info.sponsored ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+    return '<a class="trade-btn" href="' + esc(info.href) + '" target="_blank" rel="' + rel + '" data-track-slot="' + esc(slot) + '" data-track-offer="' + esc(exId) + '">' + esc(label) + '</a>';
+  }
+
+  function renderExchangesBar() {
+    var box = $('exChips');
+    if (!box || !state.data) return;
+    var list = state.data.exchanges || [];
+    box.innerHTML = list.map(function (ex) {
+      var cls = 'ex-chip' + (ex.kind === 'dex' ? ' dex' : '') + (!ex.ok ? ' off' : '');
+      return '<span class="' + cls + '"><span class="dot"></span><b>' + esc(ex.name) + '</b><span>' + esc(ex.count) + '</span></span>';
+    }).join('');
+
+    var sel = $('exSelect');
+    if (sel) {
+      var cur = state.exchange;
+      var opts = '<option value="all">' + esc(T.allExchanges) + '</option>';
+      list.filter(function (e) { return e.ok; }).forEach(function (ex) {
+        opts += '<option value="' + esc(ex.id) + '">' + esc(ex.name) + ' (' + esc(ex.count) + ')</option>';
+      });
+      sel.innerHTML = opts;
+      sel.value = cur;
+    }
+  }
+
+  function renderKpis() {
+    if (!state.data || !state.data.summary) return;
+    var s = state.data.summary;
+    var elPos = $('kpiTopPos');
+    var elSpread = $('kpiTopSpread');
+    var elPairs = $('kpiPairs');
+    var elCountdown = $('kpiCountdown');
+
+    if (elPos) elPos.textContent = fmtApr(s.topPositiveApr);
+    if (elSpread) elSpread.textContent = fmtApr(s.topSpreadApr);
+    if (elPairs) elPairs.textContent = Number(s.totalPairs || 0).toLocaleString('en-US') + ' · ' + s.onlineExchanges + ' ex';
+    if (elCountdown && s.next8hMs) elCountdown.textContent = fmtCountdown(s.next8hMs);
+
+    var upd = $('fundUpdated');
+    if (upd && state.data.ts) {
+      var dt = new Date(state.data.ts);
+      var hh = String(dt.getHours()).padStart(2, '0');
+      var mm = String(dt.getMinutes()).padStart(2, '0');
+      var ss = String(dt.getSeconds()).padStart(2, '0');
+      upd.textContent = T.updated + ' ' + hh + ':' + mm + ':' + ss;
+    }
+  }
+
+  function renderTableHead() {
+    var thead = $('fundingHead');
+    if (!thead) return;
+    if (state.mode === 'rates') {
+      var cols = [
+        { k: null, l: T.thAsset, num: false },
+        { k: null, l: T.thExchange, num: false },
+        { k: 'rate', l: T.thRate, num: true },
+        { k: 'rate8h', l: T.thRate8h, num: true },
+        { k: 'apr', l: T.thApr, num: true },
+        { k: 'absApr', l: T.thEstDay, num: true },
+        { k: 'markPrice', l: T.thPrice, num: true },
+        { k: 'volume24h', l: T.thVol, num: true },
+        { k: null, l: T.thAction, num: true }
+      ];
+      thead.innerHTML = '<tr>' + cols.map(function (c) {
+        var cls = (c.num ? 'num ' : '') + (c.k ? 'th-sort ' : '') + (state.sortCol === c.k ? ('sorted ' + state.sortDir) : '');
+        return '<th class="' + cls.trim() + '"' + (c.k ? ' data-sort="' + c.k + '"' : '') + '>' + esc(c.l) + '</th>';
+      }).join('') + '</tr>';
+    } else {
+      var acols = [
+        { k: null, l: T.thAsset, num: false },
+        { k: null, l: T.thShortLeg, num: false },
+        { k: null, l: T.thLongLeg, num: false },
+        { k: 'spreadApr', l: T.thSpreadApr, num: true },
+        { k: 'estDay', l: T.thEstDay, num: true },
+        { k: 'priceDiffPct', l: T.thBasis, num: true },
+        { k: 'minVol24h', l: T.thMinVol, num: true },
+        { k: null, l: T.thOpen, num: true }
+      ];
+      thead.innerHTML = '<tr>' + acols.map(function (c) {
+        var cls = (c.num ? 'num ' : '') + (c.k ? 'th-sort ' : '') + (state.arbSortCol === c.k ? ('sorted ' + state.arbSortDir) : '');
+        return '<th class="' + cls.trim() + '"' + (c.k ? ' data-sort="' + c.k + '"' : '') + '>' + esc(c.l) + '</th>';
+      }).join('') + '</tr>';
+    }
+
+    thead.querySelectorAll('.th-sort').forEach(function (th) {
+      th.addEventListener('click', function () {
+        var col = th.getAttribute('data-sort');
+        if (state.mode === 'rates') {
+          if (state.sortCol === col) state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+          else { state.sortCol = col; state.sortDir = 'desc'; }
+        } else {
+          if (state.arbSortCol === col) state.arbSortDir = state.arbSortDir === 'desc' ? 'asc' : 'desc';
+          else { state.arbSortCol = col; state.arbSortDir = 'desc'; }
+        }
+        renderTable();
+      });
+    });
+  }
+
+  function renderTable() {
+    renderTableHead();
+    var tbody = $('fundingBody');
+    var badge = $('fundingCountBadge');
+    var dirGroup = $('dirPills');
+    if (dirGroup) dirGroup.style.display = state.mode === 'rates' ? '' : 'none';
+    if (!tbody || !state.data) return;
+
+    var q = state.query.trim().toLowerCase();
+    var notional = Math.max(100, Number(state.notional) || 10000);
+
+    if (state.mode === 'rates') {
+      var all = state.data.rates || [];
+      var filtered = all.filter(function (r) {
+        if (state.dir === 'pos' && r.apr <= 0) return false;
+        if (state.dir === 'neg' && r.apr >= 0) return false;
+        if (state.exchange !== 'all' && r.exchange !== state.exchange) return false;
+        if (r.volume24h < state.minVol) return false;
+        if (q && (r.base + ' ' + r.symbol + ' ' + r.exchange).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+
+      var mul = state.sortDir === 'asc' ? 1 : -1;
+      filtered.sort(function (a, b) {
+        var av = state.sortCol === 'absApr' ? Math.abs(a.apr) : Number(a[state.sortCol] || 0);
+        var bv = state.sortCol === 'absApr' ? Math.abs(b.apr) : Number(b[state.sortCol] || 0);
+        return (av - bv) * mul;
+      });
+
+      if (badge) badge.textContent = T.shown(filtered.length, all.length);
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="dim">' + esc(T.empty) + '</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice(0, 150).map(function (r) {
+        var isPos = r.apr >= 0;
+        var dailyUsd = (Math.abs(r.apr) / 100 / 365) * notional;
+        var strat = isPos ? T.stratCarry : T.stratRev;
+        return '<tr>' +
+          '<td><div class="asset-cell"><span class="asset-base">' + esc(r.base) + '</span><span class="asset-sub">' + esc(r.intervalH) + 'h · ' + esc(strat) + '</span></div></td>' +
+          '<td><span class="ex-badge ' + (r.kind === 'dex' ? 'dex' : '') + '">' + esc(exName(r.exchange)) + '</span></td>' +
+          '<td class="num mono-xs ' + (isPos ? 'apr-pos' : 'apr-neg') + '">' + esc(fmtPct(r.rate, 4)) + '</td>' +
+          '<td class="num mono-xs dim">' + esc(fmtPct(r.rate8h, 4)) + '</td>' +
+          '<td class="num"><span class="apr-big ' + (isPos ? 'pos' : 'neg') + '">' + esc(fmtApr(r.apr)) + '</span></td>' +
+          '<td class="num mono-xs">+$' + esc(dailyUsd.toFixed(2)) + '</td>' +
+          '<td class="num mono-xs">' + esc(fmtPrice(r.markPrice)) + '</td>' +
+          '<td class="num mono-xs dim">' + esc(fmtUsd(r.volume24h)) + '</td>' +
+          '<td class="num">' + tradeLink(r.exchange, r.symbol, r.base, T.trade, 'funding_rate_trade') + '</td>' +
+        '</tr>';
+      }).join('');
+    } else {
+      var allArb = state.data.arbitrage || [];
+      var fArb = allArb.filter(function (a) {
+        if (state.exchange !== 'all' && a.short.exchange !== state.exchange && a.long.exchange !== state.exchange) return false;
+        if (a.minVol24h < state.minVol) return false;
+        if (q && (a.base + ' ' + a.short.exchange + ' ' + a.long.exchange).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+
+      var amul = state.arbSortDir === 'asc' ? 1 : -1;
+      fArb.sort(function (a, b) {
+        var av = state.arbSortCol === 'estDay' ? a.spreadApr : Number(a[state.arbSortCol] || 0);
+        var bv = state.arbSortCol === 'estDay' ? b.spreadApr : Number(b[state.arbSortCol] || 0);
+        return (av - bv) * amul;
+      });
+
+      if (badge) badge.textContent = T.shown(fArb.length, allArb.length);
+      if (!fArb.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="dim">' + esc(T.empty) + '</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = fArb.map(function (a) {
+        var dailyUsd = (a.spreadApr / 100 / 365) * notional;
+        var basisSign = a.priceDiffPct > 0 ? '+' : '';
+        return '<tr>' +
+          '<td><div class="asset-cell"><span class="asset-base">' + esc(a.base) + '</span></div></td>' +
+          '<td><span class="leg-pill"><span class="dir-s">' + esc(T.shortLbl) + '</span> ' + esc(exName(a.short.exchange)) + ' <span class="dim">' + esc(fmtApr(a.short.apr)) + ' (' + esc(a.short.intervalH) + 'h)</span></span></td>' +
+          '<td><span class="leg-pill"><span class="dir-l">' + esc(T.longLbl) + '</span> ' + esc(exName(a.long.exchange)) + ' <span class="dim">' + esc(fmtApr(a.long.apr)) + ' (' + esc(a.long.intervalH) + 'h)</span></span></td>' +
+          '<td class="num"><span class="apr-big pos">+' + esc(a.spreadApr.toFixed(a.spreadApr >= 100 ? 0 : 1)) + '%</span></td>' +
+          '<td class="num mono-xs ok-t">+$' + esc(dailyUsd.toFixed(2)) + '</td>' +
+          '<td class="num mono-xs ' + (Math.abs(a.priceDiffPct) > 1 ? 'bad-t' : 'dim') + '">' + esc(basisSign + a.priceDiffPct.toFixed(2) + '%') + '</td>' +
+          '<td class="num mono-xs dim">' + esc(fmtUsd(a.minVol24h)) + '</td>' +
+          '<td class="num"><div class="arb-legs">' +
+            tradeLink(a.short.exchange, a.short.symbol, a.base, 'S: ' + exName(a.short.exchange), 'funding_arb_short') +
+            tradeLink(a.long.exchange, a.long.symbol, a.base, 'L: ' + exName(a.long.exchange), 'funding_arb_long') +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
+  }
+
+  function renderOfferSlot() {
+    var slot = $('fundingOfferSlot');
+    if (!slot) return;
+    slot.hidden = false;
+    slot.innerHTML =
+      '<div class="offer-card" data-slot="funding_bottom">' +
+        '<div class="offer-body">' +
+          '<span class="offer-tag">' + esc(T.offerTag) + '</span>' +
+          '<h3 class="offer-title">' + esc(T.offerTitle) + '</h3>' +
+          '<p class="offer-desc">' + esc(T.offerDesc) + '</p>' +
+        '</div>' +
+        '<div class="offer-actions">' +
+          '<a class="btn btn-ok offer-primary" href="' + esc(T.offerUrl) + '">' + esc(T.offerBtn) + '</a>' +
+          '<a class="btn btn-ghost offer-secondary" href="' + esc(T.offerSecondaryUrl) + '">' + esc(T.offerSecondary) + '</a>' +
+        '</div>' +
+      '</div>';
+
+    if (window.AF_OFFERS && window.AF_OFFERS.track) {
+      window.AF_OFFERS.track('view', 'funding_bottom', 'funding_bot_' + LANG, { lang: LANG });
+      var p = slot.querySelector('.offer-primary');
+      if (p) p.addEventListener('click', function () {
+        window.AF_OFFERS.track('click', 'funding_bottom', 'funding_bot_' + LANG, { lang: LANG });
+      });
+      var s = slot.querySelector('.offer-secondary');
+      if (s) s.addEventListener('click', function () {
+        window.AF_OFFERS.track('click', 'funding_bottom', 'funding_to_check_' + LANG, { lang: LANG });
+      });
+    }
+  }
+
+  function load(forceFresh) {
+    var btn = $('btnRefresh');
+    var tbody = $('fundingBody');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = T.refreshing;
+    }
+    if (!state.data && tbody) {
+      tbody.innerHTML = '<tr><td colspan="9" class="dim">' + esc(T.loading) + '</td></tr>';
+    }
+
+    var url = API + (forceFresh ? '?fresh=1' : '');
+    fetch(url, { mode: 'cors', cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) throw new Error('bad_payload');
+        state.data = data;
+        renderExchangesBar();
+        renderKpis();
+        renderTable();
+      })
+      .catch(function () {
+        if (tbody) {
+          tbody.innerHTML =
+            '<tr><td colspan="9"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+            '<span class="bad-t">' + esc(T.errTitle) + '</span>' +
+            '<button type="button" class="btn btn-ghost" id="btnFundingRetry">' + esc(T.retry) + '</button>' +
+            '</div></td></tr>';
+          var rb = $('btnFundingRetry');
+          if (rb) rb.addEventListener('click', function () { load(true); });
+        }
+      })
+      .finally(function () {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = T.refresh;
+        }
+      });
+  }
+
+  function wireControls() {
+    document.querySelectorAll('[data-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.mode = btn.getAttribute('data-mode') || 'rates';
+        document.querySelectorAll('[data-mode]').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll('[data-dir]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.dir = btn.getAttribute('data-dir') || 'all';
+        document.querySelectorAll('[data-dir]').forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        renderTable();
+      });
+    });
+
+    var exSel = $('exSelect');
+    if (exSel) exSel.addEventListener('change', function () {
+      state.exchange = exSel.value || 'all';
+      renderTable();
+    });
+
+    var volSel = $('volSelect');
+    if (volSel) volSel.addEventListener('change', function () {
+      state.minVol = Number(volSel.value || 0);
+      renderTable();
+    });
+
+    var search = $('fundingSearch');
+    if (search) search.addEventListener('input', function () {
+      state.query = search.value || '';
+      renderTable();
+    });
+
+    var notInput = $('notionalInput');
+    if (notInput) notInput.addEventListener('input', function () {
+      var v = Number(notInput.value);
+      if (Number.isFinite(v) && v >= 100) {
+        state.notional = v;
+        renderTable();
+      }
+    });
+
+    var btnRef = $('btnRefresh');
+    if (btnRef) btnRef.addEventListener('click', function () { load(true); });
+
+    // Делегированный трекинг кликов по кнопкам бирж в таблице
+    var tbody = $('fundingBody');
+    if (tbody) {
+      tbody.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[data-track-slot]') : null;
+        if (!a || !window.AF_OFFERS || !window.AF_OFFERS.track) return;
+        window.AF_OFFERS.track(
+          'click',
+          a.getAttribute('data-track-slot'),
+          a.getAttribute('data-track-offer'),
+          { lang: LANG }
+        );
+      });
+    }
+  }
+
+  wireTheme();
+  wireControls();
+  renderOfferSlot();
+  load(false);
+
+  // Живой таймер 1 сек + автообновление данных каждые 60 сек
+  setInterval(function () {
+    if (state.data && state.data.summary && state.data.summary.next8hMs) {
+      var el = $('kpiCountdown');
+      if (el) el.textContent = fmtCountdown(state.data.summary.next8hMs);
+    }
+  }, 1000);
+
+  setInterval(function () {
+    if (document.visibilityState === 'visible') load(false);
+  }, 60000);
+})();

@@ -18,8 +18,38 @@
     en_residential_proxy: '', // Партнёрка резидентских прокси для EN/ZH/ES при score < 85
     ru_ai_payment: '',        // Партнёрка оплаты ChatGPT / Claude / Cursor для RU при score >= 85
     en_monitor_saas: '',      // Подписка на 24/7 cron-мониторинг IP/прокси для EN/ZH/ES при score >= 85
-    rating_featured: ''       // Спонсорский/партнёрский слот на странице рейтинга (EN/ZH/ES)
+    rating_featured: '',      // Спонсорский/партнёрский слот на странице рейтинга (EN/ZH/ES)
+    // Партнёрские ссылки криптобирж (RevShare 30–60%) для скринера /funding/
+    binance_ref: '',
+    bybit_ref: '',
+    bitget_ref: '',
+    gate_ref: '',
+    kucoin_ref: '',
+    mexc_ref: '',
+    hyperliquid_ref: '',
+    dydx_ref: ''
   };
+
+  function exchangeTradeUrl(exchangeId, symbol, base) {
+    var ex = String(exchangeId || '').toLowerCase();
+    var partnerKey = ex + '_ref';
+    if (PARTNER_URLS[partnerKey]) {
+      return { href: PARTNER_URLS[partnerKey], sponsored: true };
+    }
+    var sym = encodeURIComponent(symbol || '');
+    var b = encodeURIComponent(base || '');
+    var fallback = {
+      gate: 'https://www.gate.io/futures/USDT/' + sym,
+      kucoin: 'https://www.kucoin.com/futures/trade/' + sym,
+      mexc: 'https://futures.mexc.com/exchange/' + sym,
+      hyperliquid: 'https://app.hyperliquid.xyz/trade/' + b,
+      dydx: 'https://trade.dydx.exchange/trade/' + sym,
+      bitget: 'https://www.bitget.com/futures/usdt/' + sym,
+      binance: 'https://www.binance.com/en/futures/' + sym,
+      bybit: 'https://www.bybit.com/trade/usdt/' + sym
+    };
+    return { href: fallback[ex] || 'https://alfafond.com/funding/', sponsored: false };
+  }
 
   function getUtmSource() {
     try {
@@ -305,6 +335,7 @@
     track: track,
     scoreBandOf: scoreBandOf,
     ratingPath: ratingPath,
+    exchangeTradeUrl: exchangeTradeUrl,
     renderCheckOffer: renderCheckOffer
   };
 })();

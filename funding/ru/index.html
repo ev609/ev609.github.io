@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Живой скринер ставок финансирования (Funding Rate) и арбитража · AlfaFond</title>
+<meta name="description" content="Реальные ставки финансирования бессрочных фьючерсов (funding rate), годовой APR и кросс-биржевой арбитраж по Gate.io, KuCoin, MEXC, Hyperliquid и dYdX в реальном времени.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfafond.com/funding/ru/">
+<meta property="og:title" content="Живой скринер ставок финансирования (Funding Rate) и арбитража · AlfaFond">
+<meta property="og:description" content="Сравнение ставок финансирования перпов, эквивалента 8ч, годового APR и кросс-биржевого арбитража CEX и DEX в реальном времени.">
+<meta property="og:image" content="https://alfafond.com/assets/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alfafond.com/assets/og-ru.png">
+<link rel="canonical" href="https://alfafond.com/funding/ru/">
+<link rel="alternate" hreflang="en" href="https://alfafond.com/funding/">
+<link rel="alternate" hreflang="zh-Hans" href="https://alfafond.com/funding/zh/">
+<link rel="alternate" hreflang="es" href="https://alfafond.com/funding/es/">
+<link rel="alternate" hreflang="ru" href="https://alfafond.com/funding/ru/">
+<link rel="alternate" hreflang="x-default" href="https://alfafond.com/funding/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AlfaFond — скринер ставок финансирования и арбитража криптовалют",
+  "url": "https://alfafond.com/funding/ru/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ru",
+  "isAccessibleForFree": true,
+  "description": "Живой скринер ставок финансирования бессрочных криптофьючерсов, Cash & Carry APR и кросс-биржевых спредов по публичным API бирж."
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234ae39e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2325b876%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2230.5%22%20height%3D%2230.5%22%20rx%3D%227.25%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.22%29%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%208.5H12L16.5%2023.5H13.7L12.75%2020.1H9.25L8.3%2023.5H5.5L10%208.5ZM11%2012.1L9.8%2017.6H12.2L11%2012.1Z%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20d%3D%22M18.2%208.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<link rel="stylesheet" href="/depth.css?v=5">
+<link rel="stylesheet" href="/tokens.css?v=2">
+<link rel="stylesheet" href="/check/check.css?v=18">
+<link rel="stylesheet" href="/funding/funding.css?v=1">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="logo">
+      <a href="/ru/">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g1)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg>
+        <span>ALFAFOND</span>
+        <span class="path">/funding</span>
+      </a>
+    </div>
+    <div class="bar-right">
+      <nav aria-label="Навигация">
+        <a href="/dev/ru/">Услуги</a><a href="/funding/ru/" class="on">Фандинг</a><a href="/check/">Проверка сети</a><a href="/blog/">Блог</a>
+      </nav>
+      <a class="mob-link" href="/check/">/check</a>
+      <button id="btnTheme" type="button" class="theme-btn" aria-label="Включить светлую тему" title="Включить светлую тему"></button>
+      <div class="lang" role="group" aria-label="Язык">
+        <a href="/funding/" hreflang="en">EN</a><a href="/funding/zh/" hreflang="zh-Hans">中文</a><a href="/funding/es/" hreflang="es">ES</a><a href="/funding/ru/" hreflang="ru" class="on" aria-current="true">RU</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">Реальные данные · публичные API CEX и DEX · обновление 60с</div>
+    <h1>Скринер ставок фандинга <span class="ok">и арбитража</span></h1>
+    <p class="lead">Живые ставки финансирования бессрочных фьючерсов с приведением циклов 1ч / 4ч / 8ч к <b>эквиваленту 8ч и годовому APR</b>. Находите связки Cash &amp; Carry и кросс-биржевые спреды в один клик.</p>
+
+    <div class="fund-status-row">
+      <div id="exChips" class="ex-chips" aria-label="Подключённые биржи">
+        <span class="ex-chip"><span class="dot"></span><b>Подключаем биржи…</b></span>
+      </div>
+      <div class="fund-meta">
+        <span id="fundUpdated">—</span>
+        <button id="btnRefresh" type="button" class="btn btn-ghost" style="height:32px;padding:0 12px;font-size:.78rem">Обновить</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><span>Макс. положительный APR</span><b id="kpiTopPos" class="ok">—</b><small>Cash &amp; Carry (Шорт перп)</small></div>
+      <div class="kpi-card"><span>Макс. спред арбитража</span><b id="kpiTopSpread" class="ok">—</b><small>Шорт высокий − Лонг низкий</small></div>
+      <div class="kpi-card"><span>Ликвидных пар</span><b id="kpiPairs">—</b><small>Объём 24ч ≥ $100K</small></div>
+      <div class="kpi-card"><span>До выплаты 8ч UTC</span><b id="kpiCountdown">—</b><small>00:00 · 08:00 · 16:00 UTC</small></div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="fund-mode-bar">
+      <div class="fund-mode-seg" role="group" aria-label="Режим скринера">
+        <button type="button" class="on" data-mode="rates" aria-pressed="true">Ставки фандинга (Cash &amp; Carry)</button>
+        <button type="button" data-mode="arb" aria-pressed="false">Кросс-биржевой арбитраж</button>
+      </div>
+      <div class="calc-inline">
+        <label for="notionalInput">Позиция USD</label>
+        <input id="notionalInput" type="number" min="100" step="1000" value="10000" aria-label="Размер позиции в долларах США">
+      </div>
+    </div>
+
+    <div class="fund-controls">
+      <div class="fund-controls-left">
+        <div id="dirPills" class="seg filter-pills" role="group" aria-label="Направление">
+          <button type="button" class="on" data-dir="all" aria-pressed="true">Все</button>
+          <button type="button" data-dir="pos" aria-pressed="false">Положительные (+)</button>
+          <button type="button" data-dir="neg" aria-pressed="false">Отрицательные (−)</button>
+        </div>
+        <select id="exSelect" class="fund-select" aria-label="Фильтр по бирже">
+          <option value="all">Все биржи</option>
+        </select>
+        <select id="volSelect" class="fund-select" aria-label="Минимальный объём 24ч">
+          <option value="100000">Объём ≥ $100K</option>
+          <option value="1000000" selected>Объём ≥ $1M</option>
+          <option value="5000000">Объём ≥ $5M</option>
+          <option value="25000000">Объём ≥ $25M</option>
+        </select>
+      </div>
+      <div class="fund-controls-right">
+        <input id="fundingSearch" type="search" class="rating-search" placeholder="Тикер или биржа…" aria-label="Поиск тикера или биржи">
+        <span id="fundingCountBadge" class="badge">загрузка…</span>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead id="fundingHead">
+          <tr>
+            <th>Актив</th>
+            <th>Биржа</th>
+            <th class="num">Ставка / цикл</th>
+            <th class="num">Экв. 8ч</th>
+            <th class="num">APR год.</th>
+            <th class="num">Оценка / день</th>
+            <th class="num">Mark-цена</th>
+            <th class="num">Объём 24ч</th>
+            <th class="num">Биржа</th>
+          </tr>
+        </thead>
+        <tbody id="fundingBody"><tr><td colspan="9" class="dim">Загружаем живые ставки финансирования с бирж…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="fund-note">Ставки загружаются напрямую из публичных API криптобирж и приводятся к единому годовому APR с учётом реального цикла начисления (1ч, 4ч или 8ч). Оценка дохода в день является моментальным снимком без учёта комиссий, проскальзывания и изменения ставки. Информация носит справочный характер и не является индивидуальной инвестиционной рекомендацией (ИИР).</p>
+  </section>
+
+  <section class="block">
+    <div class="sec-label">02 · Методика и вопросы</div>
+    <h2 class="sec-h">Как работает арбитраж фандинга</h2>
+    <div class="faq">
+      <details open>
+        <summary>Что такое Cash &amp; Carry на ставке финансирования?</summary>
+        <p>При положительной ставке фандинга держатели лонгов платят держателям шортов каждый расчётный цикл (1ч, 4ч или 8ч). Покупка актива на споте и одновременный шорт того же объёма на бессрочном фьючерсе создают дельта-нейтральную позицию, которая собирает фандинг и защищена от направления цены.</p>
+      </details>
+      <details>
+        <summary>Как устроен кросс-биржевой арбитраж?</summary>
+        <p>Вместо спота открывается шорт перпа на бирже с максимальным APR и одновременно лонг перпа на бирже с минимальным (или отрицательным) APR. Чистая доходность равна разнице ставок (Spread APR) за вычетом комиссий и базиса входа/выхода.</p>
+      </details>
+      <details>
+        <summary>Зачем приводить интервалы 1ч, 4ч и 8ч к единому виду?</summary>
+        <p>DEX-площадки (Hyperliquid, dYdX) начисляют фандинг каждый час, а CEX-биржи — раз в 1ч, 4ч или 8ч в зависимости от волатильности контракта. Прямое сравнение «сырой» ставки за период искажает картину, поэтому скринер считывает реальный период каждого контракта и пересчитывает всё в 8ч-эквивалент и годовой APR.</p>
+      </details>
+    </div>
+  </section>
+
+  <div id="fundingOfferSlot" class="offer-slot" style="margin-top:28px" hidden></div>
+</main>
+
+<footer class="af-foot">
+  <div class="wrap">
+    <div class="af-foot-row">
+      <div class="af-foot-brand">
+        <a class="af-foot-logo" href="/ru/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/funding</span></span></a>
+        <span class="af-foot-copy">© 2026 AlfaFond · живые публичные данные бирж · не является ИИР</span>
+      </div>
+      <nav class="af-foot-nav" aria-label="Навигация в подвале"><a href="/dev/ru/">Услуги</a><a href="/check/">Проверка сети</a><a href="/check/rating/">Рейтинг IP</a><a href="/blog/">Блог</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/offers.js?v=2"></script>
+<script src="/funding/funding.js?v=1"></script>
+<script src="/lang-suggest.js?v=4"></script>
+<script defer src="/analytics.js?v=2"></script>
+</body>
+</html>

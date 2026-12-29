@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实时加密货币资金费率与跨所套利筛选器 · AlfaFond</title>
+<meta name="description" content="实时监控 Gate.io、KuCoin、MEXC、Hyperliquid、dYdX 等主流 CEX 与 DEX 永续合约资金费率、年化 APR 与跨交易所资金费率套利价差。免登录免费使用。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfafond.com/funding/zh/">
+<meta property="og:title" content="实时加密货币资金费率与跨所套利筛选器 · AlfaFond">
+<meta property="og:description" content="一键对比主流 CEX/DEX 永续合约资金费率、折合 8h 费率、年化 APR 及跨交易所对冲套利机会。">
+<meta property="og:image" content="https://alfafond.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alfafond.com/assets/og-en.png">
+<link rel="canonical" href="https://alfafond.com/funding/zh/">
+<link rel="alternate" hreflang="en" href="https://alfafond.com/funding/">
+<link rel="alternate" hreflang="zh-Hans" href="https://alfafond.com/funding/zh/">
+<link rel="alternate" hreflang="es" href="https://alfafond.com/funding/es/">
+<link rel="alternate" hreflang="ru" href="https://alfafond.com/funding/ru/">
+<link rel="alternate" hreflang="x-default" href="https://alfafond.com/funding/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AlfaFond 加密货币资金费率与套利筛选器",
+  "url": "https://alfafond.com/funding/zh/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "zh-Hans",
+  "isAccessibleForFree": true,
+  "description": "基于主流交易所公开 API 的实时永续合约资金费率、期现套利年化 APR 与跨交易所价差筛选工具。"
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234ae39e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2325b876%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2230.5%22%20height%3D%2230.5%22%20rx%3D%227.25%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.22%29%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%208.5H12L16.5%2023.5H13.7L12.75%2020.1H9.25L8.3%2023.5H5.5L10%208.5ZM11%2012.1L9.8%2017.6H12.2L11%2012.1Z%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20d%3D%22M18.2%208.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<link rel="stylesheet" href="/depth.css?v=5">
+<link rel="stylesheet" href="/tokens.css?v=2">
+<link rel="stylesheet" href="/check/check.css?v=18">
+<link rel="stylesheet" href="/funding/funding.css?v=1">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="logo">
+      <a href="/">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g1)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg>
+        <span>ALFAFOND</span>
+        <span class="path">/funding</span>
+      </a>
+    </div>
+    <div class="bar-right">
+      <nav aria-label="导航">
+        <a href="/dev/">开发服务</a><a href="/funding/zh/" class="on">资金费率</a><a href="/check/zh/">AI 网络检测</a><a href="/blog/zh-chatgpt-claude-vpn/">博客</a>
+      </nav>
+      <a class="mob-link" href="/check/zh/">/check</a>
+      <button id="btnTheme" type="button" class="theme-btn" aria-label="切换为浅色主题" title="切换为浅色主题"></button>
+      <div class="lang" role="group" aria-label="语言">
+        <a href="/funding/" hreflang="en">EN</a><a href="/funding/zh/" hreflang="zh-Hans" class="on" aria-current="true">中文</a><a href="/funding/es/" hreflang="es">ES</a><a href="/funding/ru/" hreflang="ru">RU</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">实时行情数据 · CEX &amp; DEX 公开 API · 每 60 秒更新</div>
+    <h1>加密货币资金费率 <span class="ok">与套利筛选器</span></h1>
+    <p class="lead">自动将各大中心化与去中心化交易所的 1h、4h、8h 永续合约资金费率统一折算为<b>8h 等效费率与年化 APR</b>，实时发现高收益期现套利与跨所费率套利机会。</p>
+
+    <div class="fund-status-row">
+      <div id="exChips" class="ex-chips" aria-label="已连接交易所">
+        <span class="ex-chip"><span class="dot"></span><b>正在连接交易所…</b></span>
+      </div>
+      <div class="fund-meta">
+        <span id="fundUpdated">—</span>
+        <button id="btnRefresh" type="button" class="btn btn-ghost" style="height:32px;padding:0 12px;font-size:.78rem">刷新</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><span>最高正年化 APR</span><b id="kpiTopPos" class="ok">—</b><small>期现套利（做空合约）</small></div>
+      <div class="kpi-card"><span>最高跨所套利 APR</span><b id="kpiTopSpread" class="ok">—</b><small>高费所做空 − 低费所做多</small></div>
+      <div class="kpi-card"><span>已追踪活跃合约</span><b id="kpiPairs">—</b><small>24h 成交额 ≥ $100K</small></div>
+      <div class="kpi-card"><span>下次 8h UTC 结算</span><b id="kpiCountdown">—</b><small>00:00 · 08:00 · 16:00 UTC</small></div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="fund-mode-bar">
+      <div class="fund-mode-seg" role="group" aria-label="模式切换">
+        <button type="button" class="on" data-mode="rates" aria-pressed="true">资金费率榜（期现套利）</button>
+        <button type="button" data-mode="arb" aria-pressed="false">跨交易所套利价差</button>
+      </div>
+      <div class="calc-inline">
+        <label for="notionalInput">仓位 USD</label>
+        <input id="notionalInput" type="number" min="100" step="1000" value="10000" aria-label="模拟仓位金额（美元）">
+      </div>
+    </div>
+
+    <div class="fund-controls">
+      <div class="fund-controls-left">
+        <div id="dirPills" class="seg filter-pills" role="group" aria-label="方向筛选">
+          <button type="button" class="on" data-dir="all" aria-pressed="true">全部</button>
+          <button type="button" data-dir="pos" aria-pressed="false">正费率 (+)</button>
+          <button type="button" data-dir="neg" aria-pressed="false">负费率 (−)</button>
+        </div>
+        <select id="exSelect" class="fund-select" aria-label="按交易所筛选">
+          <option value="all">全部交易所</option>
+        </select>
+        <select id="volSelect" class="fund-select" aria-label="最小 24h 成交额">
+          <option value="100000">成交额 ≥ $100K</option>
+          <option value="1000000" selected>成交额 ≥ $1M</option>
+          <option value="5000000">成交额 ≥ $5M</option>
+          <option value="25000000">成交额 ≥ $25M</option>
+        </select>
+      </div>
+      <div class="fund-controls-right">
+        <input id="fundingSearch" type="search" class="rating-search" placeholder="币种或交易所…" aria-label="搜索币种或交易所">
+        <span id="fundingCountBadge" class="badge">加载中…</span>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead id="fundingHead">
+          <tr>
+            <th>币种</th>
+            <th>交易所</th>
+            <th class="num">周期费率</th>
+            <th class="num">折合 8h</th>
+            <th class="num">年化 APR</th>
+            <th class="num">预估日收益</th>
+            <th class="num">标记价格</th>
+            <th class="num">24h 成交额</th>
+            <th class="num">操作</th>
+          </tr>
+        </thead>
+        <tbody id="fundingBody"><tr><td colspan="9" class="dim">正在加载实时永续合约资金费率…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="fund-note">数据全部直接来自各交易所公开接口，并将 1h、4h、8h 不同结算周期统一折算为年化 APR。预估日收益未扣除手续费、滑点及费率波动。本页面仅供行情研究参考，不构成任何投资建议。</p>
+  </section>
+
+  <section class="block">
+    <div class="sec-label">02 · 策略说明与常见问题</div>
+    <h2 class="sec-h">资金费率套利原理</h2>
+    <div class="faq">
+      <details open>
+        <summary>什么是期现资金费率套利（Cash &amp; Carry）？</summary>
+        <p>当永续合约资金费率为正时，多头每隔固定周期（1h / 4h / 8h）向空头支付资金费。买入等值现货并同时做空永续合约，可构建 Delta 中性头寸，在规避单边涨跌风险的同时持续收取资金费。</p>
+      </details>
+      <details>
+        <summary>跨交易所资金费率套利如何运作？</summary>
+        <p>在费率更高的交易所做空永续合约（收取资金费），同时在费率更低或为负的交易所做多等值永续合约。两者的年化费率差即为理论套利 APR，实际执行时需关注双边基差、保证金率及手续费。</p>
+      </details>
+      <details>
+        <summary>为什么要统一折算 1h、4h 与 8h 结算周期？</summary>
+        <p>Hyperliquid 与 dYdX 按小时结算，而中心化交易所对不同币种采用 1h、4h 或 8h 动态周期。直接对比原始费率会产生误导，因此本工具读取每个合约的真实结算周期并换算为统一的 8h 等效费率与年化 APR。</p>
+      </details>
+    </div>
+  </section>
+
+  <div id="fundingOfferSlot" class="offer-slot" style="margin-top:28px" hidden></div>
+</main>
+
+<footer class="af-foot">
+  <div class="wrap">
+    <div class="af-foot-row">
+      <div class="af-foot-brand">
+        <a class="af-foot-logo" href="/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/funding</span></span></a>
+        <span class="af-foot-copy">© 2026 AlfaFond · 交易所实时公开数据 · 非投资建议</span>
+      </div>
+      <nav class="af-foot-nav" aria-label="页脚导航"><a href="/dev/">开发服务</a><a href="/check/zh/">AI 网络检测</a><a href="/check/zh/rating/">IP 榜单</a><a href="/blog/zh-chatgpt-claude-vpn/">博客</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/offers.js?v=2"></script>
+<script src="/funding/funding.js?v=1"></script>
+<script src="/lang-suggest.js?v=4"></script>
+<script defer src="/analytics.js?v=2"></script>
+</body>
+</html>
