@@ -1247,7 +1247,14 @@
 
     const cg = res.services.find((s) => s.id === 'chatgpt');
     const cl = res.services.find((s) => s.id === 'claude');
+    const mainIp = cg?.ip || cl?.ip || res.ipProto.ipv4;
+    const mainRep = (mainIp && res.reputations[mainIp]) || Object.values(res.reputations)[0] || null;
     lines.push(T('## Кратко', '## Summary'));
+    if (mainRep) {
+      const tCode = classifyIpType(mainRep);
+      const prov = mainRep.org || mainRep.isp || '';
+      lines.push(`- ${T('Тип адреса', 'IP type')}: ${ipTypeLabel(tCode)}${prov ? ` · ${prov}` : ''}${mainRep.asn ? ` (${mainRep.asn})` : ''}`);
+    }
     lines.push(`- ChatGPT: ${cg?.ok ? `${maskIp(cg.ip)} · ${countryName(cg.loc)} · colo ${cg.colo} · ${cg.allowed ? T('пустит', 'allowed') : T('ЗАБЛОКИРОВАН', 'BLOCKED')}` : `${T('ошибка', 'error')} (${cg?.error || '—'})`}`);
     lines.push(`- Claude: ${cl?.ok ? `${maskIp(cl.ip)} · ${countryName(cl.loc)} · colo ${cl.colo} · ${cl.allowed ? T('пустит', 'allowed') : T('ЗАБЛОКИРОВАН', 'BLOCKED')}` : `${T('ошибка', 'error')} (${cl?.error || '—'})`}`);
     if (res.ipProto.cfTrace) {
@@ -1279,7 +1286,7 @@
         (rep.isDatacenter || rep.asnHeuristicHosting) && (rep.isDatacenter ? 'DATACENTER' : 'DATACENTER (disputed)'),
         rep.isMobile && 'MOBILE'
       ].filter(Boolean);
-      lines.push(`- ${maskIp(rep.ip)} (${rep.version}): ${countryName(rep.countryCode)}, ${rep.city || '—'}, ${rep.asn || '—'} ${rep.org || rep.isp || ''}${rep.ptr ? `, PTR=${rep.ptr}` : ''}, flags: ${flags.length ? flags.join(', ') : 'clean'}, risk=${rep.riskScore ?? '—'}, sources=${rep.sources.join('/') || '—'}`);
+      lines.push(`- ${maskIp(rep.ip)} (${rep.version}): ${countryName(rep.countryCode)}, ${rep.city || '—'}, ${rep.asn || '—'} ${rep.org || rep.isp || ''}${rep.ptr ? `, PTR=${rep.ptr}` : ''}, type=${classifyIpType(rep)}, flags: ${flags.length ? flags.join(', ') : 'clean'}, risk=${rep.riskScore ?? '—'}, sources=${rep.sources.join('/') || '—'}`);
     }
     lines.push('');
 
@@ -1582,29 +1589,47 @@
     const cg = res.services.find((s) => s.id === 'chatgpt');
     const cl = res.services.find((s) => s.id === 'claude');
     $('sumChatgpt').innerHTML = cg?.ok
-      ? `<span class="dot ${cg.allowed ? 'ok' : 'bad'}"></span>${esc(countryName(cg.loc))} · <code>${esc(maskIp(cg.ip))}</code>`
+      ? `<span class="dot ${cg.allowed ? 'ok' : 'bad'}"></span>${esc(countryShortName(cg.loc))} <code>${esc(maskIp(cg.ip))}</code>`
       : `<span class="dot bad"></span>${esc(cg?.error || T('недоступен', 'unreachable'))}`;
     $('sumClaude').innerHTML = cl?.ok
-      ? `<span class="dot ${cl.allowed ? 'ok' : 'bad'}"></span>${esc(countryName(cl.loc))} · <code>${esc(maskIp(cl.ip))}</code>`
+      ? `<span class="dot ${cl.allowed ? 'ok' : 'bad'}"></span>${esc(countryShortName(cl.loc))} <code>${esc(maskIp(cl.ip))}</code>`
       : `<span class="dot bad"></span>${esc(cl?.error || T('недоступен', 'unreachable'))}`;
     $('sumCfDirect').innerHTML = res.ipProto.cfTrace
-      ? `${res.splitTunnel ? '<span class="badge ok">split-tunnel</span>' : ''}${esc(countryName(res.ipProto.cfTrace.loc))} · <code>${esc(maskIp(res.ipProto.cfTrace.ip))}</code>`
+      ? `${res.splitTunnel ? '<span class="badge ok">split-tunnel</span>' : ''}${esc(countryShortName(res.ipProto.cfTrace.loc))} <code>${esc(maskIp(res.ipProto.cfTrace.ip))}</code>`
       : '—';
     $('sumDns').innerHTML = res.dns.ok
-      ? `${res.dns.isPublicAnycast ? '<span class="badge ok">anycast</span>' : ''}${esc(res.dns.geo || res.dns.provider || countryName(res.dns.countryCode))}`
+      ? `${res.dns.isPublicAnycast ? '<span class="badge ok">anycast</span>' : ''}${esc(res.dns.geo || res.dns.provider || countryShortName(res.dns.countryCode))}`
       : `<span class="dim">${T('не определён', 'unknown')}</span>`;
+    const mainIp = cg?.ip || cl?.ip || res.ipProto.ipv4;
+    const mainRep = (mainIp && res.reputations[mainIp]) || Object.values(res.reputations)[0] || null;
     const ipTypeEl = $('sumIpType');
     if (ipTypeEl) {
-      const mainIp = cg?.ip || cl?.ip || res.ipProto.ipv4;
-      const mainRep = (mainIp && res.reputations[mainIp]) || Object.values(res.reputations)[0] || null;
       if (mainRep) {
         const tCode = classifyIpType(mainRep);
         const tTone = ipTypeTone(tCode);
         const prov = mainRep.org || mainRep.isp || '';
-        ipTypeEl.innerHTML = `<span class="badge ${tTone}">${esc(ipTypeLabel(tCode))}</span>${prov ? esc(prov) : ''}`;
+        ipTypeEl.className = 'v';
+        ipTypeEl.innerHTML = `<span class="badge ${tTone}">${esc(ipTypeLabel(tCode))}</span>${prov ? `<span>${esc(prov)}</span>` : ''}`;
       } else {
-        ipTypeEl.innerHTML = `<span class="dim">${T('не определён', 'unknown')}</span>`;
+        ipTypeEl.className = 'v dim';
+        ipTypeEl.innerHTML = `<span>${T('не определён', 'unknown')}</span>`;
       }
+    }
+    const repsAll = Object.values(res.reputations || {});
+    if (!repsAll.length) {
+      setStep('rep', '—', 'warn');
+    } else if (repsAll.some((r) => r.isTor)) {
+      setStep('rep', 'Tor', 'bad');
+    } else if (repsAll.some((r) => r.isProxy)) {
+      setStep('rep', T('прокси', 'proxy'), 'bad');
+    } else if (repsAll.some((r) => r.isAbuser || (typeof r.riskScore === 'number' && r.riskScore >= 50))) {
+      setStep('rep', T('риск', 'risk'), 'bad');
+    } else if (repsAll.some((r) => r.isVpn || r.ptrHeuristicVpn)) {
+      setStep('rep', 'VPN', 'warn');
+    } else if (repsAll.some((r) => r.isDatacenter || r.asnHeuristicHosting)) {
+      setStep('rep', T('сервер', 'datacenter'), 'warn');
+    } else {
+      setStep('rep', T('чисто', 'clean'), 'ok');
     }
 
     const flist = $('findingsList');
@@ -2004,8 +2029,9 @@
     ctx.fillStyle = pal.sub;
     ctx.font = '400 16px "Golos Text", Arial, sans-serif';
     ctx.fillText(`${T('Сервисы ИИ:', 'AI services:')} ${okServices}/${res.services.length}`, 88, 404);
-    const prov = primaryRep ? `${primaryRep.org || primaryRep.isp || '—'}${primaryRep.asn ? ` (${primaryRep.asn})` : ''}` : '—';
-    ctx.fillText(`${T('Провайдер:', 'Provider:')} ${prov.slice(0, 32)}`, 88, 434);
+    const tLabel = primaryRep ? ipTypeLabel(classifyIpType(primaryRep)) : '—';
+    const prov = primaryRep ? (primaryRep.org || primaryRep.isp || '—') : '—';
+    ctx.fillText(`${T('Тип:', 'Type:')} ${tLabel} · ${prov}`.slice(0, 38), 88, 434);
     ctx.fillText(`${T('Находок:', 'Findings:')} ${res.findings.length}${res.splitTunnel ? ' · split-tunnel' : ''}`, 88, 464);
 
     // Правая часть — 4 статусных плитки (без реальных IP)
@@ -2457,6 +2483,8 @@
           b.classList.toggle('on', on);
           b.setAttribute('aria-selected', String(on));
         });
+        const hintEl = $('tabsHint');
+        if (hintEl && btn.dataset.hint) hintEl.textContent = btn.dataset.hint;
         $('panelSimple').hidden = t !== 'simple';
         $('panelTech').hidden = t !== 'tech';
       });

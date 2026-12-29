@@ -51,7 +51,7 @@
         {
           "@type": "Question",
           "name": "Сохраняет ли AlfaFond мой IP?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Нет. Страница полностью статическая на GitHub Pages, все проверки идут прямо из браузера, а история хранится только в localStorage вашего устройства." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Нет. Страница работает на статике GitHub Pages, все проверки идут прямо из браузера, а личная история и отпечаток хранятся только в localStorage. В общую ленту отправляется только обезличенный итог (страна, тип адреса, провайдер, балл) без IP и личных данных." }
         }
       ]
     }
@@ -65,7 +65,7 @@
 <script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
 <link rel="stylesheet" href="/depth.css?v=2">
 <link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/check/check.css?v=12">
+<link rel="stylesheet" href="/check/check.css?v=13">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -142,7 +142,7 @@
             </div>
           </div>
           <ul id="historyList" class="hist-list"></ul>
-          <p class="hist-foot">Мы не сохраняем ваш IP и личные данные — в общую ленту попадает только обезличенный итог проверки.</p>
+          <p class="hist-foot">IP и личные данные не сохраняются — в ленте только обезличенный итог.</p>
         </div>
       </div>
 
@@ -155,20 +155,26 @@
           </button>
         </div>
         <div id="progressBar" class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
-        <div class="score-main">
-          <span id="scoreNum" class="score-num">··</span>
-          <span class="score-of">/100</span>
+        <div class="score-top-block">
+          <div class="score-main">
+            <span id="scoreNum" class="score-num">··</span>
+            <span class="score-of">/100</span>
+          </div>
+          <div class="score-verdict-row">
+            <div id="scoreVerdict" class="score-verdict">Проверяем подключение…</div>
+            <span id="scoreDelta" class="badge" hidden></span>
+          </div>
         </div>
-        <div class="score-verdict-row">
-          <div id="scoreVerdict" class="score-verdict">Проверяем подключение…</div>
-          <span id="scoreDelta" class="badge" hidden></span>
+
+        <div class="score-profile">
+          <span class="k">Тип адреса</span>
+          <span id="sumIpType" class="v dim">проверяем…</span>
         </div>
 
         <div class="sum-rows">
-          <div class="sum-row"><span class="k">Тип адреса</span><span id="sumIpType" class="v dim">проверяем…</span></div>
-          <div class="sum-row"><span class="k">ChatGPT видит</span><span id="sumChatgpt" class="v dim">проверяем…</span></div>
-          <div class="sum-row"><span class="k">Claude видит</span><span id="sumClaude" class="v dim">проверяем…</span></div>
-          <div class="sum-row"><span class="k">Прямой маршрут (1.1.1.1)</span><span id="sumCfDirect" class="v dim">проверяем…</span></div>
+          <div class="sum-row"><span class="k">ChatGPT</span><span id="sumChatgpt" class="v dim">проверяем…</span></div>
+          <div class="sum-row"><span class="k">Claude</span><span id="sumClaude" class="v dim">проверяем…</span></div>
+          <div class="sum-row"><span class="k">Прямой (1.1.1.1)</span><span id="sumCfDirect" class="v dim">проверяем…</span></div>
           <div class="sum-row"><span class="k">DNS-резолвер</span><span id="sumDns" class="v dim">проверяем…</span></div>
         </div>
 
@@ -184,15 +190,12 @@
     </div>
   </header>
 
-  <div id="tabsBar" class="tabs" role="tablist" aria-label="Режим отображения">
-    <button type="button" class="tab-btn on" role="tab" aria-selected="true" data-tab="simple">
-      <b>Простыми словами</b>
-      <span>Что хорошо, что плохо и что исправить — без лишнего жаргона</span>
-    </button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tech">
-      <b>Сложными словами</b>
-      <span>Все 18 сервисов, репутация IP, утечки WebRTC/IPv6/DNS, браузер и методика</span>
-    </button>
+  <div id="tabsBar" class="tabs-bar">
+    <div class="tabs-seg" role="tablist" aria-label="Режим отображения">
+      <button type="button" class="on" role="tab" aria-selected="true" data-tab="simple" data-hint="Что хорошо, что плохо и что исправить — без лишнего жаргона">Простыми словами</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="tech" data-hint="Все 18 сервисов, репутация IP, утечки WebRTC/IPv6/DNS, браузер и методика">Сложными словами</button>
+    </div>
+    <p id="tabsHint" class="tabs-hint">Что хорошо, что плохо и что исправить — без лишнего жаргона</p>
   </div>
 
   <!-- Вкладка 1: Простыми словами -->
@@ -335,14 +338,14 @@
         </div>
         <div class="cell">
           <h3 style="margin-bottom:10px">Приватность: что куда уходит</h3>
-          <div class="kv"><span>Сервер AlfaFond</span><b class="ok-t">Ничего (статика GitHub Pages)</b></div>
+          <div class="kv"><span>Общая лента (Cloudflare)</span><b class="ok-t">Только обезличенный итог (без IP)</b></div>
           <div class="kv"><span>18 доменов ИИ</span><b>Прямой GET <code>/cdn-cgi/trace</code></b></div>
           <div class="kv"><span>Gemini / Cursor / GitHub / HF</span><b>Замер доступности (no-cors)</b></div>
           <div class="kv"><span>ipquery.io · ipwho.is · ipapi.is</span><b>Проверка найденных IP (ASN/риск)</b></div>
           <div class="kv"><span>api4/api6.ipify.org · icanhazip</span><b>Определение IPv4 и IPv6 выхода</b></div>
           <div class="kv"><span>edns.ip-api.com</span><b>Определение вашего DNS-резолвера</b></div>
           <div class="kv"><span>STUN Cloudflare и Google</span><b>Проверка WebRTC по UDP</b></div>
-          <div class="kv"><span>Отпечаток и история</span><b class="ok-t">Только локально в браузере</b></div>
+          <div class="kv"><span>Отпечаток и личная история</span><b class="ok-t">Только локально в браузере</b></div>
         </div>
       </div>
     </section>
@@ -361,7 +364,7 @@
       </div>
       <div class="cmd-line">
         <code id="agentCmd">curl -fsSL https://alfafond.com/check.sh | sh</code>
-        <button id="btnCopyCmd" type="button" class="btn btn-ghost" style="padding:7px 13px">Скопировать</button>
+        <button id="btnCopyCmd" type="button" class="btn btn-ghost btn-sm">Скопировать</button>
       </div>
       <div class="agent-actions">
         <button id="btnCopySkill" type="button" class="btn btn-ok">Скопировать скилл для агента</button>
@@ -394,7 +397,7 @@
       </details>
       <details>
         <summary>Сохраняет ли AlfaFond мой IP?</summary>
-        <p>Нет. Страница полностью статическая (GitHub Pages), у неё нет бэкенда и базы данных. Все запросы выполняются напрямую из вашего браузера, а история проверок хранится только в <code>localStorage</code> вашего устройства.</p>
+        <p>Нет. Сама страница работает на статике (GitHub Pages), все проверки идут напрямую из вашего браузера, а личная история и отпечаток хранятся только в <code>localStorage</code>. Для общей ленты проверок в Cloudflare отправляется только обезличенный итог (страна, тип адреса, провайдер и балл) — без IP и личных данных.</p>
       </details>
       <details>
         <summary>Как запустить проверку из терминала или дать агенту?</summary>
@@ -423,8 +426,8 @@
   </div>
 </footer>
 
-<script src="/check/check.js?v=14"></script>
-<script src="/assistant.js?v=3"></script>
+<script src="/check/check.js?v=15"></script>
+<script src="/assistant.js?v=4"></script>
 <script src="/lang-suggest.js?v=3"></script>
 <script defer src="/analytics.js?v=2"></script>
 </body>

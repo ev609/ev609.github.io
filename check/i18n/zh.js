@@ -289,5 +289,8 @@ window.AF_CHECK_I18N.zh = {
   "YOU": "我",
   "total {total} · 24h {day} · avg {avg}": "累计 {total} · 24小时 {day} · 均分 {avg}",
   "avg score {avg}": "平均分 {avg}",
-  "Residential ISP": "家庭宽带 ISP"
+  "Residential ISP": "家庭宽带 ISP",
+  "IP type": "IP 类型",
+  "Type:": "类型：",
+  "risk": "高风险"
 };

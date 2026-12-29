@@ -289,5 +289,8 @@ window.AF_CHECK_I18N.es = {
   "YOU": "TÚ",
   "total {total} · 24h {day} · avg {avg}": "total {total} · 24h {day} · media {avg}",
   "avg score {avg}": "puntuación media {avg}",
-  "Residential ISP": "ISP residencial"
+  "Residential ISP": "ISP residencial",
+  "IP type": "Tipo de IP",
+  "Type:": "Tipo:",
+  "risk": "riesgo"
 };

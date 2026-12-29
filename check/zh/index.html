@@ -47,7 +47,7 @@
         {
           "@type": "Question",
           "name": "AlfaFond 会记录或保存我的 IP 地址吗？",
-          "acceptedAnswer": { "@type": "Answer", "text": "不会。本站是部署在 GitHub Pages 上的纯静态页面，没有后端和数据库。所有检测都在您的浏览器本地完成，历史记录仅保存在您本机的 localStorage 中。" }
+          "acceptedAnswer": { "@type": "Answer", "text": "不会。所有检测都在浏览器本地完成，个人记录和指纹仅保存在本机 localStorage；公共动态仅向 Cloudflare 发送去标识化摘要（地区、IP 类型、运营商、评分），绝不保存您的 IP 或个人信息。" }
         },
         {
           "@type": "Question",
@@ -66,7 +66,7 @@
 <script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
 <link rel="stylesheet" href="/depth.css?v=2">
 <link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/check/check.css?v=12">
+<link rel="stylesheet" href="/check/check.css?v=13">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -143,7 +143,7 @@
             </div>
           </div>
           <ul id="historyList" class="hist-list"></ul>
-          <p class="hist-foot">我们不保存您的 IP 或任何个人信息 — 公共动态仅展示去标识化的检测摘要。</p>
+          <p class="hist-foot">不保存 IP 或个人信息 — 动态仅展示匿名检测摘要。</p>
         </div>
       </div>
 
@@ -156,20 +156,26 @@
           </button>
         </div>
         <div id="progressBar" class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
-        <div class="score-main">
-          <span id="scoreNum" class="score-num">··</span>
-          <span class="score-of">/100</span>
+        <div class="score-top-block">
+          <div class="score-main">
+            <span id="scoreNum" class="score-num">··</span>
+            <span class="score-of">/100</span>
+          </div>
+          <div class="score-verdict-row">
+            <div id="scoreVerdict" class="score-verdict">正在检测网络…</div>
+            <span id="scoreDelta" class="badge" hidden></span>
+          </div>
         </div>
-        <div class="score-verdict-row">
-          <div id="scoreVerdict" class="score-verdict">正在检测网络…</div>
-          <span id="scoreDelta" class="badge" hidden></span>
+
+        <div class="score-profile">
+          <span class="k">IP 类型</span>
+          <span id="sumIpType" class="v dim">检测中…</span>
         </div>
 
         <div class="sum-rows">
-          <div class="sum-row"><span class="k">IP 类型</span><span id="sumIpType" class="v dim">检测中…</span></div>
-          <div class="sum-row"><span class="k">ChatGPT 看到</span><span id="sumChatgpt" class="v dim">检测中…</span></div>
-          <div class="sum-row"><span class="k">Claude 看到</span><span id="sumClaude" class="v dim">检测中…</span></div>
-          <div class="sum-row"><span class="k">直连路由 (1.1.1.1)</span><span id="sumCfDirect" class="v dim">检测中…</span></div>
+          <div class="sum-row"><span class="k">ChatGPT</span><span id="sumChatgpt" class="v dim">检测中…</span></div>
+          <div class="sum-row"><span class="k">Claude</span><span id="sumClaude" class="v dim">检测中…</span></div>
+          <div class="sum-row"><span class="k">直连 (1.1.1.1)</span><span id="sumCfDirect" class="v dim">检测中…</span></div>
           <div class="sum-row"><span class="k">DNS 解析器</span><span id="sumDns" class="v dim">检测中…</span></div>
         </div>
 
@@ -185,15 +191,12 @@
     </div>
   </header>
 
-  <div id="tabsBar" class="tabs" role="tablist" aria-label="视图模式">
-    <button type="button" class="tab-btn on" role="tab" aria-selected="true" data-tab="simple">
-      <b>通俗结论</b>
-      <span>哪些正常、哪些有风控风险、如何修复 — 直观易懂</span>
-    </button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tech">
-      <b>技术明细</b>
-      <span>18 项 AI 服务出口 IP、信誉库交叉验证、WebRTC/IPv6/DNS 与评分权重</span>
-    </button>
+  <div id="tabsBar" class="tabs-bar">
+    <div class="tabs-seg" role="tablist" aria-label="视图模式">
+      <button type="button" class="on" role="tab" aria-selected="true" data-tab="simple" data-hint="哪些正常、哪些有风控风险、如何修复 — 直观易懂">通俗结论</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="tech" data-hint="18 项 AI 服务出口 IP、信誉库交叉验证、WebRTC/IPv6/DNS 与评分权重">技术明细</button>
+    </div>
+    <p id="tabsHint" class="tabs-hint">哪些正常、哪些有风控风险、如何修复 — 直观易懂</p>
   </div>
 
   <!-- Tab 1: 通俗结论 -->
@@ -336,14 +339,14 @@
         </div>
         <div class="cell">
           <h3 style="margin-bottom:10px">隐私说明：请求去向</h3>
-          <div class="kv"><span>AlfaFond 服务器</span><b class="ok-t">无任何上报（纯静态托管）</b></div>
+          <div class="kv"><span>公共动态 (Cloudflare)</span><b class="ok-t">仅匿名检测摘要（无 IP）</b></div>
           <div class="kv"><span>18 个 AI 域名</span><b>直连 GET <code>/cdn-cgi/trace</code></b></div>
           <div class="kv"><span>Gemini / Cursor / GitHub / HF</span><b>连通性探测（no-cors）</b></div>
           <div class="kv"><span>ipquery.io · ipwho.is · ipapi.is</span><b>出口 IP 的 ASN 与信誉查询</b></div>
           <div class="kv"><span>api4/api6.ipify.org · icanhazip</span><b>IPv4 与 IPv6 出口探测</b></div>
           <div class="kv"><span>edns.ip-api.com</span><b>递归 DNS 解析器识别</b></div>
           <div class="kv"><span>Cloudflare &amp; Google STUN</span><b>WebRTC UDP 泄露探测</b></div>
-          <div class="kv"><span>指纹与历史记录</span><b class="ok-t">仅保存在本地浏览器</b></div>
+          <div class="kv"><span>指纹与个人历史</span><b class="ok-t">仅保存在本地浏览器</b></div>
         </div>
       </div>
     </section>
@@ -362,7 +365,7 @@
       </div>
       <div class="cmd-line">
         <code id="agentCmd">curl -fsSL https://alfafond.com/check.sh | sh</code>
-        <button id="btnCopyCmd" type="button" class="btn btn-ghost" style="padding:7px 13px">复制</button>
+        <button id="btnCopyCmd" type="button" class="btn btn-ghost btn-sm">复制</button>
       </div>
       <div class="agent-actions">
         <button id="btnCopySkill" type="button" class="btn btn-ok">复制 Agent Skill</button>
@@ -391,7 +394,7 @@
       </details>
       <details>
         <summary>AlfaFond 会记录或保存我的 IP 吗？</summary>
-        <p>不会。本站是部署在 GitHub Pages 上的纯静态 HTML/JS 页面，没有后端服务器和数据库。历史对比记录仅存储在您本机浏览器的 <code>localStorage</code> 中。</p>
+        <p>不会。本站托管在 GitHub Pages，所有检测都在您的浏览器本地完成，个人对比记录和指纹仅存在本机 <code>localStorage</code> 中；公共动态仅向 Cloudflare 发送去标识化摘要（地区、IP 类型、运营商与评分），不保存 IP 或任何个人信息。</p>
       </details>
     </div>
   </section>
@@ -415,9 +418,9 @@
   </div>
 </footer>
 
-<script src="/check/i18n/zh.js?v=4"></script>
-<script src="/check/check.js?v=14"></script>
-<script src="/assistant.js?v=3"></script>
+<script src="/check/i18n/zh.js?v=5"></script>
+<script src="/check/check.js?v=15"></script>
+<script src="/assistant.js?v=4"></script>
 <script src="/lang-suggest.js?v=3"></script>
 <script defer src="/analytics.js?v=2"></script>
 </body>

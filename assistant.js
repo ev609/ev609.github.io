@@ -669,8 +669,9 @@ html[data-theme='light'] .afa-foot{color:#64748b}\
     form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); input.value = ""; });
     nudge.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".afa-x")) { hideNudge(); return; } open(); });
 
-    // Проактивный пузырь — по поведению (≥12с + скролл/короткая страница, ИЛИ exit-intent), один раз, НЕ на load
+    // Проактивный пузырь — по поведению (≥12с + скролл/короткая страница, ИЛИ exit-intent), один раз, НЕ на load и НЕ на инструментальной /check
     function showNudge() {
+      if (location.pathname.indexOf("/check") === 0) return;
       if (!greeted && !nudged) {
         nudged = true; document.body.appendChild(nudge);
         requestAnimationFrame(function () { requestAnimationFrame(function () { nudge.classList.add("show"); }); });
