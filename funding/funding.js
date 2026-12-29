@@ -277,12 +277,15 @@
     }
   }
 
+  var PAGE_DS = (document.body && document.body.dataset) || {};
+  var FIXED_COIN = PAGE_DS.coin ? String(PAGE_DS.coin).trim().toUpperCase() : '';
+
   var state = {
     data: null,
     mode: 'rates',        // 'rates' | 'arb'
     dir: 'all',           // 'all' | 'pos' | 'neg'
     exchange: 'all',
-    minVol: 1000000,
+    minVol: FIXED_COIN ? 0 : 1000000,
     query: '',
     notional: 10000,
     sortCol: 'absApr',    // rates: 'absApr'|'apr'|'rate'|'rate8h'|'volume24h'|'markPrice'
@@ -328,9 +331,19 @@
     var elPairs = $('kpiPairs');
     var elCountdown = $('kpiCountdown');
 
-    if (elPos) elPos.textContent = fmtApr(s.topPositiveApr);
-    if (elSpread) elSpread.textContent = fmtApr(s.topSpreadApr);
-    if (elPairs) elPairs.textContent = Number(s.totalPairs || 0).toLocaleString('en-US') + ' · ' + s.onlineExchanges + ' ex';
+    if (FIXED_COIN) {
+      var cRates = (state.data.rates || []).filter(function (r) { return String(r.base || '').toUpperCase() === FIXED_COIN; });
+      var cArb = (state.data.arbitrage || []).filter(function (a) { return String(a.base || '').toUpperCase() === FIXED_COIN; });
+      var bestApr = cRates.length ? cRates.reduce(function (m, r) { return Math.abs(r.apr) > Math.abs(m) ? r.apr : m; }, cRates[0].apr) : null;
+      var bestSpread = cArb.length ? cArb.reduce(function (m, a) { return a.spreadApr > m ? a.spreadApr : m; }, 0) : null;
+      if (elPos) elPos.textContent = bestApr != null ? fmtApr(bestApr) : '—';
+      if (elSpread) elSpread.textContent = bestSpread != null ? ('+' + bestSpread.toFixed(bestSpread >= 100 ? 0 : 1) + '%') : '—';
+      if (elPairs) elPairs.textContent = String(cRates.length) + ' venues';
+    } else {
+      if (elPos) elPos.textContent = fmtApr(s.topPositiveApr);
+      if (elSpread) elSpread.textContent = fmtApr(s.topSpreadApr);
+      if (elPairs) elPairs.textContent = Number(s.totalPairs || 0).toLocaleString('en-US') + ' · ' + s.onlineExchanges + ' ex';
+    }
     if (elCountdown && s.next8hMs) elCountdown.textContent = fmtCountdown(s.next8hMs);
 
     var upd = $('fundUpdated');
@@ -406,7 +419,9 @@
     var notional = Math.max(100, Number(state.notional) || 10000);
 
     if (state.mode === 'rates') {
-      var all = state.data.rates || [];
+      var all = (state.data.rates || []).filter(function (r) {
+        return !FIXED_COIN || String(r.base || '').toUpperCase() === FIXED_COIN;
+      });
       var filtered = all.filter(function (r) {
         if (state.dir === 'pos' && r.apr <= 0) return false;
         if (state.dir === 'neg' && r.apr >= 0) return false;
@@ -446,7 +461,9 @@
         '</tr>';
       }).join('');
     } else {
-      var allArb = state.data.arbitrage || [];
+      var allArb = (state.data.arbitrage || []).filter(function (a) {
+        return !FIXED_COIN || String(a.base || '').toUpperCase() === FIXED_COIN;
+      });
       var fArb = allArb.filter(function (a) {
         if (state.exchange !== 'all' && a.short.exchange !== state.exchange && a.long.exchange !== state.exchange) return false;
         if (a.minVol24h < state.minVol) return false;

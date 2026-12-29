@@ -167,9 +167,15 @@
     }
   }
 
+  var PAGE_DS = (document.body && document.body.dataset) || {};
+  var ALLOWED_PROVIDERS = PAGE_DS.allowedProviders
+    ? PAGE_DS.allowedProviders.split(',').map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean)
+    : null;
+  var DEFAULT_CAT = PAGE_DS.defaultCat || (ALLOWED_PROVIDERS ? 'all' : 'tier1');
+
   var state = {
     data: null,
-    filter: 'tier1',     // 'tier1' | 'all' | 'free' | 'cheap' | 'vision' | 'ctx1m'
+    filter: DEFAULT_CAT, // 'tier1' | 'all' | 'free' | 'cheap' | 'vision' | 'ctx1m'
     provider: 'all',
     query: '',
     inM: 15,             // Input M tokens / month
@@ -178,6 +184,14 @@
     sortCol: 'monthly',  // 'inPer1M' | 'outPer1M' | 'blended' | 'monthly' | 'ctx'
     sortDir: 'asc'
   };
+
+  function getBaseModels() {
+    var all = (state.data && state.data.models) || [];
+    if (!ALLOWED_PROVIDERS || !ALLOWED_PROVIDERS.length) return all;
+    return all.filter(function (m) {
+      return ALLOWED_PROVIDERS.indexOf(String(m.provider || '').toLowerCase()) !== -1;
+    });
+  }
 
   function calcMonthly(m) {
     var inM = Math.max(0, Number(state.inM) || 0);
@@ -196,12 +210,26 @@
     var e2 = $('kpiMedian');
     var e3 = $('kpiFree');
     var e4 = $('kpiCheapest');
-    if (e1) e1.textContent = String(s.totalModels) + ' · ' + s.providersCount + ' prov';
-    if (e2) e2.textContent = fmtPrice1M(s.medianBlended);
-    if (e3) e3.textContent = String(s.freeModels);
-    if (e4 && s.cheapestPaid) e4.textContent = fmtPrice1M(s.cheapestPaid.blended);
     var sub4 = $('kpiCheapestSub');
-    if (sub4 && s.cheapestPaid) sub4.textContent = s.cheapestPaid.providerName + ' · ' + s.cheapestPaid.name;
+
+    if (ALLOWED_PROVIDERS && ALLOWED_PROVIDERS.length) {
+      var scoped = getBaseModels();
+      var paid = scoped.filter(function (m) { return !m.free && m.blended > 0; }).sort(function (a, b) { return a.blended - b.blended; });
+      var freeCount = scoped.filter(function (m) { return m.free; }).length;
+      var med = paid.length ? paid[Math.floor(paid.length / 2)].blended : 0;
+      var cheap = paid[0] || null;
+      if (e1) e1.textContent = String(scoped.length) + ' · ' + ALLOWED_PROVIDERS.length + ' labs';
+      if (e2) e2.textContent = med ? fmtPrice1M(med) : '—';
+      if (e3) e3.textContent = String(freeCount);
+      if (e4) e4.textContent = cheap ? fmtPrice1M(cheap.blended) : '—';
+      if (sub4 && cheap) sub4.textContent = cheap.providerName + ' · ' + cheap.name;
+    } else {
+      if (e1) e1.textContent = String(s.totalModels) + ' · ' + s.providersCount + ' prov';
+      if (e2) e2.textContent = fmtPrice1M(s.medianBlended);
+      if (e3) e3.textContent = String(s.freeModels);
+      if (e4 && s.cheapestPaid) e4.textContent = fmtPrice1M(s.cheapestPaid.blended);
+      if (sub4 && s.cheapestPaid) sub4.textContent = s.cheapestPaid.providerName + ' · ' + s.cheapestPaid.name;
+    }
 
     var upd = $('pricingUpdated');
     if (upd && state.data.ts) {
@@ -212,8 +240,11 @@
     var sel = $('provSelect');
     if (sel && state.data.providers) {
       var cur = state.provider;
+      var provList = state.data.providers.filter(function (p) {
+        return !ALLOWED_PROVIDERS || ALLOWED_PROVIDERS.indexOf(String(p.id || '').toLowerCase()) !== -1;
+      });
       var html = '<option value="all">' + esc(T.allProviders) + '</option>';
-      state.data.providers.forEach(function (p) {
+      provList.forEach(function (p) {
         html += '<option value="' + esc(p.id) + '">' + esc(p.name) + ' (' + esc(p.count) + ')</option>';
       });
       sel.innerHTML = html;
@@ -226,7 +257,7 @@
     var badge = $('pricingCountBadge');
     if (!tbody || !state.data) return;
 
-    var all = state.data.models || [];
+    var all = getBaseModels();
     var q = state.query.trim().toLowerCase();
     var filtered = all.filter(function (m) {
       if (state.filter === 'tier1' && !m.tier1) return false;
