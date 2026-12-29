@@ -168,10 +168,14 @@
 .rag-form { align-items: stretch; }
 .rag-form input {
   height: 40px;
+  min-height: 40px;
   padding: 0 14px;
   border-radius: 10px;
 }
 .rag-form .btn { height: 40px; justify-content: center; }
+@media (max-width: 560px) {
+  .rag-form input { flex: none; width: 100%; }
+}
 .rag-log { scrollbar-width: none; }
 .rag-log::-webkit-scrollbar { display: none; }
 
