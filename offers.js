@@ -27,8 +27,37 @@
     kucoin_ref: '',
     mexc_ref: '',
     hyperliquid_ref: '',
-    dydx_ref: ''
+    dydx_ref: '',
+    // Партнёрские ссылки для AI API бенчмарка (/ai-pricing/)
+    openrouter_ref: '',
+    cloud_gpu_ref: '',
+    // Партнёрские ссылки для RU портфеля и акций MOEX (/ru/portfolio/, /ru/stocks/)
+    tbank_broker_ref: '',
+    finam_broker_ref: '',
+    alfa_broker_ref: '',
+    portfolio_sub_url: ''
   };
+
+  function aiModelUrl(modelId) {
+    if (PARTNER_URLS.openrouter_ref) {
+      return { href: PARTNER_URLS.openrouter_ref, sponsored: true };
+    }
+    return { href: 'https://openrouter.ai/' + encodeURI(modelId || ''), sponsored: false };
+  }
+
+  function ruBrokerUrl(brokerId, ticker) {
+    var key = String(brokerId || '').toLowerCase() + '_broker_ref';
+    if (PARTNER_URLS[key]) {
+      return { href: PARTNER_URLS[key], sponsored: true };
+    }
+    var t = encodeURIComponent(ticker || '');
+    var fallback = {
+      tbank: t ? 'https://www.tbank.ru/invest/stocks/' + t + '/' : 'https://www.tbank.ru/invest/',
+      finam: t ? 'https://www.finam.ru/quote/moex/' + t.toLowerCase() + '/' : 'https://www.finam.ru/',
+      alfa: 'https://alfabank.ru/make-money/investments/'
+    };
+    return { href: fallback[brokerId] || 'https://alfafond.com/ru/portfolio/', sponsored: false };
+  }
 
   function exchangeTradeUrl(exchangeId, symbol, base) {
     var ex = String(exchangeId || '').toLowerCase();
@@ -336,6 +365,8 @@
     scoreBandOf: scoreBandOf,
     ratingPath: ratingPath,
     exchangeTradeUrl: exchangeTradeUrl,
+    aiModelUrl: aiModelUrl,
+    ruBrokerUrl: ruBrokerUrl,
     renderCheckOffer: renderCheckOffer
   };
 })();

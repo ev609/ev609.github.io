@@ -1,0 +1,225 @@
+/* AlfaFond /ai-pricing — стили бенчмарка цен LLM API и калькулятора бюджета. */
+
+.budget-panel {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.budget-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.budget-presets {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--seg-bg);
+  border: 1px solid var(--line);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.budget-presets::-webkit-scrollbar { display: none; }
+
+.budget-presets button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+  font-family: var(--body);
+  font-size: .78rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background .15s, color .15s;
+}
+
+.budget-presets button:hover { color: var(--txt); }
+.budget-presets button.on {
+  background: var(--seg-active-bg);
+  color: var(--seg-active-txt);
+}
+
+.budget-inputs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tok-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.tok-field label {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.tok-field input[type="number"] {
+  width: 68px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--txt);
+  font-family: var(--mono);
+  font-size: .8rem;
+  text-align: right;
+}
+
+.tok-field input[type="number"]:focus {
+  outline: none;
+  border-color: var(--ok);
+}
+
+.cache-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  font-size: .78rem;
+  color: var(--sub);
+  cursor: pointer;
+  user-select: none;
+}
+
+.cache-toggle input {
+  accent-color: var(--ok);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.model-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 190px;
+  max-width: 280px;
+}
+
+.model-title {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: .86rem;
+  color: var(--txt);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.model-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.mini-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: .62rem;
+  font-weight: 500;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mini-tag.free {
+  background: var(--ok-dim);
+  color: var(--ok);
+  border-color: rgba(62, 207, 142, .3);
+}
+
+.mini-tag.vis {
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, .3);
+  background: rgba(59, 130, 246, .08);
+}
+
+html[data-theme="light"] .mini-tag.vis {
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, .08);
+  border-color: rgba(37, 99, 235, .22);
+}
+
+.cost-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cost-pill.cheap { background: var(--ok-dim); color: var(--ok); }
+.cost-pill.mid { background: var(--surface-soft); color: var(--txt); border: 1px solid var(--line); }
+.cost-pill.high { background: var(--warn-dim); color: var(--warn); }
+
+.tbl-wrap td {
+  vertical-align: middle;
+  padding: 9px 10px;
+}
+
+.tbl-wrap thead th {
+  padding: 10px 10px;
+  font-size: .64rem;
+  letter-spacing: .08em;
+}
+
+.tbl-wrap table {
+  font-size: .8rem;
+}
+
+@media (max-width: 640px) {
+  .budget-inputs {
+    width: 100%;
+  }
+  .tok-field {
+    flex: 1 1 130px;
+    justify-content: space-between;
+  }
+  .cache-toggle {
+    width: 100%;
+  }
+}

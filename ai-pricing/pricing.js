@@ -1,0 +1,422 @@
+/* AlfaFond /ai-pricing — живой бенчмарк цен LLM API и калькулятор месячного бюджета.
+ * Источник данных: Cloudflare Worker https://alfafond-ai-pricing.9690000.workers.dev/models
+ * (только реальные официальные цены из OpenRouter Public Models API, кэш 30 мин).
+ */
+(function () {
+  'use strict';
+
+  var API = 'https://alfafond-ai-pricing.9690000.workers.dev/models';
+  var THEME_KEY = 'af_check_theme';
+  var RAW_LANG = (document.documentElement.lang || 'en').toLowerCase();
+  var LANG = RAW_LANG.indexOf('zh') === 0 ? 'zh'
+    : RAW_LANG.indexOf('es') === 0 ? 'es'
+    : RAW_LANG.indexOf('ru') === 0 ? 'ru' : 'en';
+
+  var I18N = {
+    en: {
+      loading: 'Loading live AI model prices…',
+      empty: 'No models match these filters. Try clearing search or choosing "All".',
+      errTitle: 'Failed to load live model pricing',
+      retry: 'Retry',
+      updated: 'Synced',
+      allProviders: 'All providers',
+      shown: function (n, total) { return 'Showing ' + n + ' of ' + total; },
+      free: 'FREE',
+      vision: 'Vision',
+      reasoning: 'Reasoning',
+      apiBtn: 'API →',
+      themeLight: 'Switch to light theme',
+      themeDark: 'Switch to dark theme',
+      offerTag: 'AI cost optimization & engineering',
+      offerTitle: 'Cut your production LLM API bill by 40–70% with smart model routing',
+      offerDesc: 'We build production AI chatbots, coding agents, and multi-model routers with prompt caching, strict grounding, and fallback routing.',
+      offerBtn: 'Discuss AI project →',
+      offerUrl: '/dev/?utm_source=ai_pricing#hire',
+      offerSecondary: 'Check AI network (/check)',
+      offerSecondaryUrl: '/check/en/'
+    },
+    zh: {
+      loading: '正在加载实时 AI 模型价格…',
+      empty: '当前筛选条件下暂无模型，请清空搜索或选择“全部”。',
+      errTitle: '无法加载实时模型价格',
+      retry: '重试',
+      updated: '同步于',
+      allProviders: '全部厂商',
+      shown: function (n, total) { return '显示 ' + n + ' / ' + total + ' 个模型'; },
+      free: '免费',
+      vision: '视觉',
+      reasoning: '推理',
+      apiBtn: 'API →',
+      themeLight: '切换为浅色主题',
+      themeDark: '切换为深色主题',
+      offerTag: 'AI 成本优化与定制开发',
+      offerTitle: '通过智能模型路由与缓存，将生产环境 LLM API 成本降低 40–70%',
+      offerDesc: '我们构建企业级 AI 助手、多模型路由与 RAG 系统，结合提示词缓存与实时成本控制。',
+      offerBtn: '咨询 AI 定制开发 →',
+      offerUrl: '/dev/?utm_source=ai_pricing_zh#hire',
+      offerSecondary: '检测 AI 网络 (/check)',
+      offerSecondaryUrl: '/check/zh/'
+    },
+    es: {
+      loading: 'Cargando precios en vivo de modelos de IA…',
+      empty: 'No hay modelos con estos filtros. Prueba a borrar la búsqueda o elegir "Todos".',
+      errTitle: 'No se pudieron cargar los precios en vivo',
+      retry: 'Reintentar',
+      updated: 'Actualizado',
+      allProviders: 'Todos los proveedores',
+      shown: function (n, total) { return 'Mostrando ' + n + ' de ' + total; },
+      free: 'GRATIS',
+      vision: 'Visión',
+      reasoning: 'Razonamiento',
+      apiBtn: 'API →',
+      themeLight: 'Cambiar a tema claro',
+      themeDark: 'Cambiar a tema oscuro',
+      offerTag: 'Optimización de costes de IA',
+      offerTitle: 'Reduce tu factura de API LLM entre un 40% y un 70% con enrutamiento inteligente',
+      offerDesc: 'Desarrollamos chatbots, agentes de IA y routers multimodelo con caché de prompts y control de presupuesto.',
+      offerBtn: 'Hablar sobre proyecto IA →',
+      offerUrl: '/dev/?utm_source=ai_pricing_es#hire',
+      offerSecondary: 'Test de red para IA (/check)',
+      offerSecondaryUrl: '/check/es/'
+    },
+    ru: {
+      loading: 'Загружаем актуальные цены моделей ИИ…',
+      empty: 'По выбранным фильтрам моделей нет. Очистите поиск или выберите «Все».',
+      errTitle: 'Не удалось загрузить актуальные цены моделей',
+      retry: 'Повторить',
+      updated: 'Обновлено',
+      allProviders: 'Все провайдеры',
+      shown: function (n, total) { return 'Показано ' + n + ' из ' + total; },
+      free: 'FREE',
+      vision: 'Vision',
+      reasoning: 'Reasoning',
+      apiBtn: 'API →',
+      themeLight: 'Включить светлую тему',
+      themeDark: 'Включить тёмную тему',
+      offerTag: 'Оптимизация расходов на ИИ',
+      offerTitle: 'Снизьте бюджет на LLM API на 40–70% за счёт маршрутизации моделей и кэша',
+      offerDesc: 'Проектируем ИИ-ботов, агентов и мультимодельные роутеры с кэшированием промптов, проверкой фактов и резервными моделями.',
+      offerBtn: 'Обсудить ИИ-проект →',
+      offerUrl: '/dev/ru/?utm_source=ai_pricing_ru#hire',
+      offerSecondary: 'Проверка сети для ИИ (/check)',
+      offerSecondaryUrl: '/check/'
+    }
+  };
+
+  var T = I18N[LANG] || I18N.en;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function fmtPrice1M(v) {
+    if (v === 0) return '$0';
+    if (v == null || !Number.isFinite(v)) return '—';
+    if (v < 0.01) return '$' + v.toFixed(4);
+    if (v < 1) return '$' + v.toFixed(3);
+    return '$' + v.toFixed(2);
+  }
+
+  function fmtMonthly(v) {
+    if (v === 0) return '$0';
+    if (!Number.isFinite(v)) return '—';
+    if (v < 1) return '$' + v.toFixed(2);
+    if (v < 100) return '$' + v.toFixed(1);
+    return '$' + Math.round(v).toLocaleString('en-US');
+  }
+
+  function fmtCtx(n) {
+    var v = Number(n);
+    if (!Number.isFinite(v) || v <= 0) return '—';
+    if (v >= 1000000) return (v / 1000000).toFixed(v % 1000000 === 0 ? 0 : 1) + 'M';
+    return Math.round(v / 1000) + 'K';
+  }
+
+  var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(mode) {
+    var isLight = mode === 'light';
+    if (isLight) document.documentElement.setAttribute('data-theme', 'light');
+    else document.documentElement.removeAttribute('data-theme');
+    var btn = $('btnTheme');
+    if (btn) {
+      btn.innerHTML = isLight ? ICON_MOON : ICON_SUN;
+      var lbl = isLight ? T.themeDark : T.themeLight;
+      btn.setAttribute('aria-label', lbl);
+      btn.setAttribute('title', lbl);
+    }
+  }
+
+  function wireTheme() {
+    var saved = 'dark';
+    try { if (localStorage.getItem(THEME_KEY) === 'light') saved = 'light'; } catch (e) {}
+    applyTheme(saved);
+    var btn = $('btnTheme');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        applyTheme(next);
+      });
+    }
+  }
+
+  var state = {
+    data: null,
+    filter: 'tier1',     // 'tier1' | 'all' | 'free' | 'cheap' | 'vision' | 'ctx1m'
+    provider: 'all',
+    query: '',
+    inM: 15,             // Input M tokens / month
+    outM: 5,             // Output M tokens / month
+    useCache: false,     // 50% prompt cache hits
+    sortCol: 'monthly',  // 'inPer1M' | 'outPer1M' | 'blended' | 'monthly' | 'ctx'
+    sortDir: 'asc'
+  };
+
+  function calcMonthly(m) {
+    var inM = Math.max(0, Number(state.inM) || 0);
+    var outM = Math.max(0, Number(state.outM) || 0);
+    var inPrice = m.inPer1M;
+    if (state.useCache && m.cachePer1M != null && m.cachePer1M < m.inPer1M) {
+      inPrice = 0.5 * m.inPer1M + 0.5 * m.cachePer1M;
+    }
+    return inM * inPrice + outM * m.outPer1M;
+  }
+
+  function renderKpis() {
+    if (!state.data || !state.data.summary) return;
+    var s = state.data.summary;
+    var e1 = $('kpiModels');
+    var e2 = $('kpiMedian');
+    var e3 = $('kpiFree');
+    var e4 = $('kpiCheapest');
+    if (e1) e1.textContent = String(s.totalModels) + ' · ' + s.providersCount + ' prov';
+    if (e2) e2.textContent = fmtPrice1M(s.medianBlended);
+    if (e3) e3.textContent = String(s.freeModels);
+    if (e4 && s.cheapestPaid) e4.textContent = fmtPrice1M(s.cheapestPaid.blended);
+    var sub4 = $('kpiCheapestSub');
+    if (sub4 && s.cheapestPaid) sub4.textContent = s.cheapestPaid.providerName + ' · ' + s.cheapestPaid.name;
+
+    var upd = $('pricingUpdated');
+    if (upd && state.data.ts) {
+      var dt = new Date(state.data.ts);
+      upd.textContent = T.updated + ' ' + String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+    }
+
+    var sel = $('provSelect');
+    if (sel && state.data.providers) {
+      var cur = state.provider;
+      var html = '<option value="all">' + esc(T.allProviders) + '</option>';
+      state.data.providers.forEach(function (p) {
+        html += '<option value="' + esc(p.id) + '">' + esc(p.name) + ' (' + esc(p.count) + ')</option>';
+      });
+      sel.innerHTML = html;
+      sel.value = cur;
+    }
+  }
+
+  function renderTable() {
+    var tbody = $('pricingBody');
+    var badge = $('pricingCountBadge');
+    if (!tbody || !state.data) return;
+
+    var all = state.data.models || [];
+    var q = state.query.trim().toLowerCase();
+    var filtered = all.filter(function (m) {
+      if (state.filter === 'tier1' && !m.tier1) return false;
+      if (state.filter === 'free' && !m.free) return false;
+      if (state.filter === 'cheap' && (m.free || m.blended > 1)) return false;
+      if (state.filter === 'vision' && !m.vision) return false;
+      if (state.filter === 'ctx1m' && m.ctx < 1000000) return false;
+      if (state.provider !== 'all' && m.provider !== state.provider) return false;
+      if (q && (m.name + ' ' + m.id + ' ' + m.providerName).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+
+    var mul = state.sortDir === 'asc' ? 1 : -1;
+    filtered.sort(function (a, b) {
+      var av = state.sortCol === 'monthly' ? calcMonthly(a) : Number(a[state.sortCol] || 0);
+      var bv = state.sortCol === 'monthly' ? calcMonthly(b) : Number(b[state.sortCol] || 0);
+      return (av - bv) * mul;
+    });
+
+    document.querySelectorAll('#pricingHead .th-sort').forEach(function (th) {
+      var k = th.getAttribute('data-sort');
+      th.classList.toggle('sorted', k === state.sortCol);
+      th.classList.toggle('asc', k === state.sortCol && state.sortDir === 'asc');
+      th.classList.toggle('desc', k === state.sortCol && state.sortDir === 'desc');
+    });
+
+    if (badge) badge.textContent = T.shown(filtered.length, all.length);
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="8" class="dim">' + esc(T.empty) + '</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.slice(0, 180).map(function (m) {
+      var monthly = calcMonthly(m);
+      var costCls = monthly === 0 || m.blended <= 0.6 ? 'cheap' : m.blended >= 5 ? 'high' : 'mid';
+      var tags = '';
+      if (m.free) tags += '<span class="mini-tag free">' + esc(T.free) + '</span>';
+      if (m.vision) tags += '<span class="mini-tag vis">' + esc(T.vision) + '</span>';
+      if (m.reasoning) tags += '<span class="mini-tag">' + esc(T.reasoning) + '</span>';
+
+      var linkInfo = (window.AF_OFFERS && window.AF_OFFERS.aiModelUrl)
+        ? window.AF_OFFERS.aiModelUrl(m.id)
+        : { href: 'https://openrouter.ai/' + encodeURI(m.id), sponsored: false };
+      var rel = linkInfo.sponsored ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+
+      return '<tr>' +
+        '<td><div class="model-cell"><span class="model-title" title="' + esc(m.id) + '">' + esc(m.name) + '</span><div class="model-meta">' + tags + '</div></div></td>' +
+        '<td><span class="ex-badge">' + esc(m.providerName) + '</span></td>' +
+        '<td class="num mono-xs">' + esc(fmtPrice1M(m.inPer1M)) + '</td>' +
+        '<td class="num mono-xs">' + esc(fmtPrice1M(m.outPer1M)) + '</td>' +
+        '<td class="num mono-xs dim">' + esc(fmtPrice1M(m.blended)) + '</td>' +
+        '<td class="num"><span class="cost-pill ' + costCls + '">' + esc(fmtMonthly(monthly)) + '</span></td>' +
+        '<td class="num mono-xs dim">' + esc(fmtCtx(m.ctx)) + '</td>' +
+        '<td class="num"><a class="trade-btn" href="' + esc(linkInfo.href) + '" target="_blank" rel="' + rel + '" data-track-model="' + esc(m.provider) + '">' + esc(T.apiBtn) + '</a></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderOfferSlot() {
+    var slot = $('pricingOfferSlot');
+    if (!slot) return;
+    slot.hidden = false;
+    slot.innerHTML =
+      '<div class="offer-card" data-slot="ai_pricing_bottom">' +
+        '<div class="offer-body">' +
+          '<span class="offer-tag">' + esc(T.offerTag) + '</span>' +
+          '<h3 class="offer-title">' + esc(T.offerTitle) + '</h3>' +
+          '<p class="offer-desc">' + esc(T.offerDesc) + '</p>' +
+        '</div>' +
+        '<div class="offer-actions">' +
+          '<a class="btn btn-ok offer-primary" href="' + esc(T.offerUrl) + '">' + esc(T.offerBtn) + '</a>' +
+          '<a class="btn btn-ghost offer-secondary" href="' + esc(T.offerSecondaryUrl) + '">' + esc(T.offerSecondary) + '</a>' +
+        '</div>' +
+      '</div>';
+
+    if (window.AF_OFFERS && window.AF_OFFERS.track) {
+      window.AF_OFFERS.track('view', 'ai_pricing_bottom', 'ai_opt_' + LANG, { lang: LANG });
+      var p = slot.querySelector('.offer-primary');
+      if (p) p.addEventListener('click', function () {
+        window.AF_OFFERS.track('click', 'ai_pricing_bottom', 'ai_opt_' + LANG, { lang: LANG });
+      });
+      var s = slot.querySelector('.offer-secondary');
+      if (s) s.addEventListener('click', function () {
+        window.AF_OFFERS.track('click', 'ai_pricing_bottom', 'ai_to_check_' + LANG, { lang: LANG });
+      });
+    }
+  }
+
+  function load() {
+    var tbody = $('pricingBody');
+    if (tbody) tbody.innerHTML = '<tr><td colspan="8" class="dim">' + esc(T.loading) + '</td></tr>';
+    fetch(API, { mode: 'cors' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) throw new Error('bad_payload');
+        state.data = data;
+        renderKpis();
+        renderTable();
+      })
+      .catch(function () {
+        if (tbody) {
+          tbody.innerHTML = '<tr><td colspan="8"><span class="bad-t">' + esc(T.errTitle) + '</span> <button type="button" class="btn btn-ghost" id="btnPricingRetry">' + esc(T.retry) + '</button></td></tr>';
+          var rb = $('btnPricingRetry');
+          if (rb) rb.addEventListener('click', load);
+        }
+      });
+  }
+
+  function wireControls() {
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.inM = Number(btn.getAttribute('data-in') || 15);
+        state.outM = Number(btn.getAttribute('data-out') || 5);
+        var inEl = $('inTokensInput');
+        var outEl = $('outTokensInput');
+        if (inEl) inEl.value = state.inM;
+        if (outEl) outEl.value = state.outM;
+        document.querySelectorAll('[data-preset]').forEach(function (b) {
+          b.classList.toggle('on', b === btn);
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        renderTable();
+      });
+    });
+
+    var inEl = $('inTokensInput');
+    if (inEl) inEl.addEventListener('input', function () {
+      var v = Number(inEl.value);
+      if (Number.isFinite(v) && v >= 0) { state.inM = v; renderTable(); }
+    });
+
+    var outEl = $('outTokensInput');
+    if (outEl) outEl.addEventListener('input', function () {
+      var v = Number(outEl.value);
+      if (Number.isFinite(v) && v >= 0) { state.outM = v; renderTable(); }
+    });
+
+    var cacheEl = $('cacheToggle');
+    if (cacheEl) cacheEl.addEventListener('change', function () {
+      state.useCache = !!cacheEl.checked;
+      renderTable();
+    });
+
+    document.querySelectorAll('[data-cat]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.filter = btn.getAttribute('data-cat') || 'tier1';
+        document.querySelectorAll('[data-cat]').forEach(function (b) {
+          b.classList.toggle('on', b === btn);
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        renderTable();
+      });
+    });
+
+    var provSel = $('provSelect');
+    if (provSel) provSel.addEventListener('change', function () {
+      state.provider = provSel.value || 'all';
+      renderTable();
+    });
+
+    var search = $('pricingSearch');
+    if (search) search.addEventListener('input', function () {
+      state.query = search.value || '';
+      renderTable();
+    });
+
+    document.querySelectorAll('#pricingHead .th-sort').forEach(function (th) {
+      th.addEventListener('click', function () {
+        var col = th.getAttribute('data-sort');
+        if (state.sortCol === col) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        else { state.sortCol = col; state.sortDir = col === 'ctx' ? 'desc' : 'asc'; }
+        renderTable();
+      });
+    });
+
+    var tbody = $('pricingBody');
+    if (tbody) {
+      tbody.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[data-track-model]') : null;
+        if (!a || !window.AF_OFFERS || !window.AF_OFFERS.track) return;
+        window.AF_OFFERS.track('click', 'ai_pricing_api', a.getAttribute('data-track-model'), { lang: LANG });
+      });
+    }
+  }
+
+  wireTheme();
+  wireControls();
+  renderOfferSlot();
+  load();
+})();
