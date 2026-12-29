@@ -65,7 +65,7 @@
 <script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
 <link rel="stylesheet" href="/depth.css?v=2">
 <link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/check/check.css?v=11">
+<link rel="stylesheet" href="/check/check.css?v=12">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -103,7 +103,7 @@
         <div>
           <div class="kicker">Network diagnostics · 100% in your browser</div>
           <h1>IP &amp; VPN check for <span class="ok">ChatGPT &amp; Claude</span></h1>
-          <p class="lead">See <b>how 18 AI services see you</b> (+ Gemini, Cursor, GitHub), exit IP reputation, split-tunneling, WebRTC, IPv6 and DNS leaks, plus browser consistency. Pure static page — your IP is never sent to our server.</p>
+          <p class="lead">See <b>how 18 AI services see you</b> (+ Gemini, Cursor, GitHub), IP type and reputation, split-tunneling, WebRTC, IPv6 and DNS leaks, plus browser consistency. Runs directly in your browser — your IP is never stored on our server.</p>
           <div class="actions">
             <button id="btnRun" type="button" class="btn btn-ok">
               <svg class="spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
@@ -129,13 +129,20 @@
 
         <div class="hist-box">
           <div class="hist-top">
-            <h2>Recent checks (local only)</h2>
+            <div class="hist-head-l">
+              <h2>Recent checks</h2>
+              <div class="hist-seg" role="group" aria-label="Checks filter">
+                <button type="button" class="hist-seg-btn on" data-hist-mode="all" aria-pressed="true">All</button>
+                <button type="button" class="hist-seg-btn" data-hist-mode="mine" aria-pressed="false">Mine</button>
+              </div>
+            </div>
             <div class="hist-ctrl">
-              <span id="historyCount">empty</span>
-              <button id="btnClearHistory" type="button" class="link-btn">clear</button>
+              <span id="historyCount"></span>
+              <button id="btnClearHistory" type="button" class="link-btn" hidden>clear</button>
             </div>
           </div>
           <ul id="historyList" class="hist-list"></ul>
+          <p class="hist-foot">We never store your IP or personal data — only anonymized check summaries appear in the public feed.</p>
         </div>
       </div>
 
@@ -158,6 +165,7 @@
         </div>
 
         <div class="sum-rows">
+          <div class="sum-row"><span class="k">IP type</span><span id="sumIpType" class="v dim">checking…</span></div>
           <div class="sum-row"><span class="k">ChatGPT sees</span><span id="sumChatgpt" class="v dim">checking…</span></div>
           <div class="sum-row"><span class="k">Claude sees</span><span id="sumClaude" class="v dim">checking…</span></div>
           <div class="sum-row"><span class="k">Direct route (1.1.1.1)</span><span id="sumCfDirect" class="v dim">checking…</span></div>
@@ -406,7 +414,7 @@
   </div>
 </footer>
 
-<script src="/check/check.js?v=13"></script>
+<script src="/check/check.js?v=14"></script>
 <script src="/assistant.js?v=3"></script>
 <script src="/lang-suggest.js?v=3"></script>
 <script defer src="/analytics.js?v=2"></script>

@@ -66,7 +66,7 @@
 <script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
 <link rel="stylesheet" href="/depth.css?v=2">
 <link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/check/check.css?v=11">
+<link rel="stylesheet" href="/check/check.css?v=12">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -104,7 +104,7 @@
         <div>
           <div class="kicker">网络诊断 · 100% 浏览器本地运行</div>
           <h1><span class="ok">ChatGPT 与 Claude</span> 出口 IP 与 VPN 检测</h1>
-          <p class="lead">直接查看 <b>18 项 AI 服务看到的出口 IP</b>（以及 Gemini、Cursor、GitHub 连通性）、IP 纯净度与机房标记、分流状态、WebRTC / IPv6 / DNS 泄露和浏览器一致性。纯静态页面，您的 IP 不会发送给我们的服务器。</p>
+          <p class="lead">直接查看 <b>18 项 AI 服务看到的出口 IP</b>（以及 Gemini、Cursor、GitHub 连通性）、IP 类型与纯净度、分流状态、WebRTC / IPv6 / DNS 泄露和浏览器一致性。全部在浏览器内运行，您的 IP 不会保存在我们的服务器上。</p>
           <div class="actions">
             <button id="btnRun" type="button" class="btn btn-ok">
               <svg class="spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
@@ -130,13 +130,20 @@
 
         <div class="hist-box">
           <div class="hist-top">
-            <h2>最近检测记录（仅本地）</h2>
+            <div class="hist-head-l">
+              <h2>最近检测记录</h2>
+              <div class="hist-seg" role="group" aria-label="筛选检测记录">
+                <button type="button" class="hist-seg-btn on" data-hist-mode="all" aria-pressed="true">全部</button>
+                <button type="button" class="hist-seg-btn" data-hist-mode="mine" aria-pressed="false">我的</button>
+              </div>
+            </div>
             <div class="hist-ctrl">
-              <span id="historyCount">暂无记录</span>
-              <button id="btnClearHistory" type="button" class="link-btn">清空</button>
+              <span id="historyCount"></span>
+              <button id="btnClearHistory" type="button" class="link-btn" hidden>清空</button>
             </div>
           </div>
           <ul id="historyList" class="hist-list"></ul>
+          <p class="hist-foot">我们不保存您的 IP 或任何个人信息 — 公共动态仅展示去标识化的检测摘要。</p>
         </div>
       </div>
 
@@ -159,6 +166,7 @@
         </div>
 
         <div class="sum-rows">
+          <div class="sum-row"><span class="k">IP 类型</span><span id="sumIpType" class="v dim">检测中…</span></div>
           <div class="sum-row"><span class="k">ChatGPT 看到</span><span id="sumChatgpt" class="v dim">检测中…</span></div>
           <div class="sum-row"><span class="k">Claude 看到</span><span id="sumClaude" class="v dim">检测中…</span></div>
           <div class="sum-row"><span class="k">直连路由 (1.1.1.1)</span><span id="sumCfDirect" class="v dim">检测中…</span></div>
@@ -407,8 +415,8 @@
   </div>
 </footer>
 
-<script src="/check/i18n/zh.js?v=3"></script>
-<script src="/check/check.js?v=13"></script>
+<script src="/check/i18n/zh.js?v=4"></script>
+<script src="/check/check.js?v=14"></script>
 <script src="/assistant.js?v=3"></script>
 <script src="/lang-suggest.js?v=3"></script>
 <script defer src="/analytics.js?v=2"></script>

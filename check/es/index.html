@@ -66,7 +66,7 @@
 <script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
 <link rel="stylesheet" href="/depth.css?v=2">
 <link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/check/check.css?v=11">
+<link rel="stylesheet" href="/check/check.css?v=12">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -104,7 +104,7 @@
         <div>
           <div class="kicker">Diagnóstico de red · 100% en tu navegador</div>
           <h1>Test de IP y VPN para <span class="ok">ChatGPT y Claude</span></h1>
-          <p class="lead">Comprueba <b>cómo te ven 18 servicios de IA</b> (+ Gemini, Cursor, GitHub), la reputación de tu IP de salida, split-tunneling, fugas WebRTC, IPv6 y DNS, y la consistencia del navegador. Página estática: tu IP nunca se envía a nuestro servidor.</p>
+          <p class="lead">Comprueba <b>cómo te ven 18 servicios de IA</b> (+ Gemini, Cursor, GitHub), el tipo y la reputación de tu IP de salida, split-tunneling, fugas WebRTC, IPv6 y DNS, y la consistencia del navegador. Se ejecuta en tu navegador: tu IP nunca se guarda en nuestro servidor.</p>
           <div class="actions">
             <button id="btnRun" type="button" class="btn btn-ok">
               <svg class="spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
@@ -130,13 +130,20 @@
 
         <div class="hist-box">
           <div class="hist-top">
-            <h2>Pruebas recientes (solo local)</h2>
+            <div class="hist-head-l">
+              <h2>Pruebas recientes</h2>
+              <div class="hist-seg" role="group" aria-label="Filtro de pruebas">
+                <button type="button" class="hist-seg-btn on" data-hist-mode="all" aria-pressed="true">Todas</button>
+                <button type="button" class="hist-seg-btn" data-hist-mode="mine" aria-pressed="false">Mías</button>
+              </div>
+            </div>
             <div class="hist-ctrl">
-              <span id="historyCount">vacío</span>
-              <button id="btnClearHistory" type="button" class="link-btn">limpiar</button>
+              <span id="historyCount"></span>
+              <button id="btnClearHistory" type="button" class="link-btn" hidden>limpiar</button>
             </div>
           </div>
           <ul id="historyList" class="hist-list"></ul>
+          <p class="hist-foot">Nunca guardamos tu IP ni datos personales: en el feed solo aparece el resumen anónimo de cada prueba.</p>
         </div>
       </div>
 
@@ -159,6 +166,7 @@
         </div>
 
         <div class="sum-rows">
+          <div class="sum-row"><span class="k">Tipo de IP</span><span id="sumIpType" class="v dim">comprobando…</span></div>
           <div class="sum-row"><span class="k">ChatGPT ve</span><span id="sumChatgpt" class="v dim">comprobando…</span></div>
           <div class="sum-row"><span class="k">Claude ve</span><span id="sumClaude" class="v dim">comprobando…</span></div>
           <div class="sum-row"><span class="k">Ruta directa (1.1.1.1)</span><span id="sumCfDirect" class="v dim">comprobando…</span></div>
@@ -407,8 +415,8 @@
   </div>
 </footer>
 
-<script src="/check/i18n/es.js?v=3"></script>
-<script src="/check/check.js?v=13"></script>
+<script src="/check/i18n/es.js?v=4"></script>
+<script src="/check/check.js?v=14"></script>
 <script src="/assistant.js?v=3"></script>
 <script src="/lang-suggest.js?v=3"></script>
 <script defer src="/analytics.js?v=2"></script>

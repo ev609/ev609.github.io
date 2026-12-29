@@ -165,14 +165,18 @@
   })();
 
   const HISTORY_KEY = 'af_netcheck_history_v1';
+  const OWN_FEED_IDS_KEY = 'af_netcheck_own_ids_v1';
+  const FEED_API = 'https://alfafond-check-feed.9690000.workers.dev';
 
   const state = {
     running: false,
     hideIp: false,
     tab: 'simple',
     svcFilter: 'all',
+    histMode: 'all',
     activeTerm: null,
-    result: null
+    result: null,
+    feed: { loaded: false, stats: null, items: [], error: false }
   };
 
   const $ = (id) => document.getElementById(id);
@@ -180,7 +184,7 @@
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   function countryName(code) {
-    if (!code) return T('неизвестно', 'unknown');
+    if (!code || code === '--' || code === '—') return T('неизвестно', 'unknown');
     const c = String(code).toUpperCase();
     if (regionNames) {
       try {
@@ -189,6 +193,93 @@
       } catch (_) {}
     }
     return c;
+  }
+
+  function countryShortName(code) {
+    if (!code || code === '--' || code === '—') return T('неизвестно', 'unknown');
+    const c = String(code).toUpperCase();
+    if (regionNames) {
+      try {
+        const label = regionNames.of(c);
+        if (label && label !== c) return label;
+      } catch (_) {}
+    }
+    return c;
+  }
+
+  function classifyIpType(rep) {
+    if (!rep) return 'unknown';
+    if (rep.isTor || rep.torConfirmed) return 'tor';
+    if (rep.isProxy) return 'proxy';
+    if (rep.isVpn || rep.ptrHeuristicVpn || rep.asnHeuristicVpn) return 'vpn';
+    if (rep.isDatacenter || rep.asnHeuristicHosting || rep.companyType === 'hosting') return 'datacenter';
+    if (rep.isMobile) return 'mobile';
+    if (Array.isArray(rep.sources) && rep.sources.length > 0) return 'residential';
+    return 'unknown';
+  }
+
+  function ipTypeLabel(code) {
+    switch (code) {
+      case 'residential': return T('домашний интернет', 'residential ISP');
+      case 'mobile': return T('мобильная сеть', 'mobile carrier');
+      case 'datacenter': return T('сервер', 'datacenter');
+      case 'vpn': return 'VPN';
+      case 'proxy': return T('прокси', 'proxy');
+      case 'tor': return 'Tor';
+      default: return T('сеть', 'network');
+    }
+  }
+
+  function ipTypeTone(code) {
+    if (code === 'residential' || code === 'mobile') return 'ok';
+    if (code === 'datacenter' || code === 'vpn') return 'warn';
+    if (code === 'proxy' || code === 'tor') return 'bad';
+    return '';
+  }
+
+  function pickSummaryCode(findings) {
+    if (!findings || !findings.length) return 'clean';
+    let top = findings[0];
+    for (let i = 1; i < findings.length; i += 1) {
+      if ((findings[i].penalty || 0) > (top.penalty || 0)) top = findings[i];
+    }
+    return top.code || 'other';
+  }
+
+  function summaryLabel(code) {
+    switch (code) {
+      case 'clean': return T('Мешать нечему', 'Nothing in the way');
+      case 'geo_block': return T('Регион заблокирован', 'Unsupported region');
+      case 'unreachable': return T('ИИ-сервис недоступен', 'AI service unreachable');
+      case 'tor': return T('Выходной узел Tor', 'Tor exit node');
+      case 'proxy': return T('Открытый прокси', 'Open proxy');
+      case 'abuse': return T('Адрес в чёрных списках', 'IP in abuse lists');
+      case 'vpn': return T('Адрес в базах VPN', 'IP in VPN databases');
+      case 'datacenter': return T('Адрес дата-центра', 'Datacenter IP');
+      case 'webrtc': return T('Утечка WebRTC', 'WebRTC leak');
+      case 'ipv6': return T('Утечка IPv6', 'IPv6 leak');
+      case 'dns': return T('DNS уходит не туда', 'DNS leak or mismatch');
+      case 'split_ai': return T('Разные IP у одного ИИ', 'Multiple IPs per AI');
+      case 'browser': return T('Часовой пояс или браузер', 'Timezone or browser mismatch');
+      default: return T('Есть замечания', 'Some warnings');
+    }
+  }
+
+  function formatFindingSummary(code, findingsCount) {
+    const cnt = Number(findingsCount) || 0;
+    if (cnt === 0) return summaryLabel('clean');
+    const first = summaryLabel(code || 'other');
+    if (cnt === 1) return first;
+    return TF('{first} и ещё {rest}', '{first} +{rest} more', { first, rest: cnt - 1 });
+  }
+
+  function formatRelativeTime(ts) {
+    const diffSec = Math.max(0, Math.round((Date.now() - Number(ts || 0)) / 1000));
+    if (diffSec < 90) return T('только что', 'just now');
+    if (diffSec < 3600) return TF('{n} мин', '{n}m ago', { n: Math.max(1, Math.round(diffSec / 60)) });
+    if (diffSec < 86400) return TF('{n} ч', '{n}h ago', { n: Math.max(1, Math.round(diffSec / 3600)) });
+    const d = new Date(ts);
+    return d.toLocaleDateString(LOCALE, { day: '2-digit', month: '2-digit' });
   }
 
   function isIPv6(ip) {
@@ -380,7 +471,7 @@
     const rep = {
       ip, version: isIPv6(ip) ? 'IPv6' : 'IPv4', sources: [],
       countryCode: null, country: null, city: null, timezone: null,
-      asn: null, org: null, isp: null, ptr: null, vpnService: null,
+      asn: null, org: null, isp: null, ptr: null, vpnService: null, companyType: null,
       isVpn: false, isProxy: false, isTor: false, isDatacenter: false, isMobile: false, isAbuser: false,
       torConfirmed: false, dnsblHits: [],
       riskScore: null, asnHeuristicHosting: false, asnHeuristicVpn: false, ptrHeuristicVpn: false, disagreement: false
@@ -454,6 +545,7 @@
           if (d.is_mobile) rep.isMobile = true;
           if (d.is_abuser) rep.isAbuser = true;
           if (d.vpn && d.vpn.service) rep.vpnService = d.vpn.service;
+          if (!rep.companyType) rep.companyType = d.company?.type || d.asn?.type || null;
           const abScore = parseFloat(d.company?.abuser_score) || parseFloat(d.asn?.abuser_score) || 0;
           if (abScore > 0) {
             const scaled = Math.min(100, Math.round(abScore * 1000));
@@ -685,8 +777,8 @@
 
   function evaluateAll({ services, ipProto, reputations, webrtc, dns, browser }) {
     const findings = [];
-    const addFinding = (severity, penalty, title, detail, fix) => {
-      findings.push({ severity, penalty, title, detail, fix });
+    const addFinding = (severity, penalty, title, detail, fix, code = 'other') => {
+      findings.push({ severity, penalty, title, detail, fix, code });
     };
 
     const byId = Object.fromEntries(services.map((s) => [s.id, s]));
@@ -699,7 +791,8 @@
       addFinding('bad', 100,
         T('Нет ответа от сети — VPN ещё подключается или офлайн', 'No network response — VPN is still connecting or offline'),
         T('Ни один из 18 сервисов и IP-датчиков не ответил. Обычно так бывает в первые 2–5 секунд после запуска или переключения VPN.', 'None of the 18 services or IP probes responded. This typically happens during the first 2–5 seconds after starting or switching a VPN.'),
-        T('Подождите 3–5 секунд, пока туннель установится, и нажмите «Проверить» ещё раз.', 'Wait 3–5 seconds for the tunnel to settle and click Check again.')
+        T('Подождите 3–5 секунд, пока туннель установится, и нажмите «Проверить» ещё раз.', 'Wait 3–5 seconds for the tunnel to settle and click Check again.'),
+        'unreachable'
       );
       const simpleCards = buildSimpleCards({
         byId, ipProto, primaryReps: [], reputations, webrtc, dns, browser,
@@ -721,13 +814,15 @@
       addFinding('bad', 50,
         TF('ChatGPT видит неподдерживаемую страну: {country}', 'ChatGPT sees an unsupported country: {country}', { country: countryName(chatgpt.loc) }),
         T('OpenAI не обслуживает эту страну — вход и API будут заблокированы даже с оплаченной подпиской.', 'OpenAI does not serve this country — login and API calls will be blocked even on a paid plan.'),
-        T('Переключите VPN/прокси на поддерживаемую страну (Нидерланды, Германия, США, Финляндия).', 'Switch your VPN/proxy to a supported country (e.g., US, Netherlands, Germany, Finland).')
+        T('Переключите VPN/прокси на поддерживаемую страну (Нидерланды, Германия, США, Финляндия).', 'Switch your VPN/proxy to a supported country (e.g., US, Netherlands, Germany, Finland).'),
+        'geo_block'
       );
     } else if (chatgpt && !chatgpt.ok) {
       addFinding('bad', 35,
         T('ChatGPT недоступен из текущей сети', 'ChatGPT is unreachable from this network'),
         TF('Запрос к chatgpt.com завершился ошибкой ({err}).', 'Request to chatgpt.com failed ({err}).', { err: chatgpt.error || T('нет ответа', 'no response') }),
-        T('Проверьте, что домен chatgpt.com идёт через рабочий VPN/прокси.', 'Ensure chatgpt.com is routed through a working VPN/proxy.')
+        T('Проверьте, что домен chatgpt.com идёт через рабочий VPN/прокси.', 'Ensure chatgpt.com is routed through a working VPN/proxy.'),
+        'unreachable'
       );
     }
 
@@ -735,13 +830,15 @@
       addFinding('bad', 50,
         TF('Claude видит неподдерживаемую страну: {country}', 'Claude sees an unsupported country: {country}', { country: countryName(claude.loc) }),
         T('Anthropic ограничивает доступ из этой страны и может заблокировать аккаунт при входе.', 'Anthropic restricts access from this country and may flag or suspend accounts.'),
-        T('Направьте домены claude.ai, api.anthropic.com и platform.claude.com через поддерживаемую страну.', 'Route claude.ai, api.anthropic.com, and platform.claude.com through a supported country.')
+        T('Направьте домены claude.ai, api.anthropic.com и platform.claude.com через поддерживаемую страну.', 'Route claude.ai, api.anthropic.com, and platform.claude.com through a supported country.'),
+        'geo_block'
       );
     } else if (claude && !claude.ok) {
       addFinding('bad', 35,
         T('Claude недоступен из текущей сети', 'Claude is unreachable from this network'),
         TF('Запрос к claude.ai завершился ошибкой ({err}).', 'Request to claude.ai failed ({err}).', { err: claude.error || T('нет ответа', 'no response') }),
-        T('Проверьте маршрутизацию claude.ai и api.anthropic.com в вашем VPN.', 'Check your VPN routing rules for claude.ai and api.anthropic.com.')
+        T('Проверьте маршрутизацию claude.ai и api.anthropic.com в вашем VPN.', 'Check your VPN routing rules for claude.ai and api.anthropic.com.'),
+        'unreachable'
       );
     }
 
@@ -751,7 +848,8 @@
       addFinding('warn', 5,
         TF('Домены OpenAI видят разные IP ({count} адреса)', 'OpenAI domains see different IPs ({count} addresses)', { count: openaiIps.size }),
         TF('Сайты OpenAI выходят через разные узлы ({locs}). Для антифрода это похоже на вход из разных мест сразу.', 'OpenAI endpoints exit via multiple nodes ({locs}), which looks like simultaneous logins from different places.', { locs: Array.from(openaiLocs).join(', ') }),
-        T('Пустите chatgpt.com, api.openai.com, auth.openai.com и sora.chatgpt.com через один сервер.', 'Route chatgpt.com, api.openai.com, auth.openai.com, and sora.chatgpt.com through one exit server.')
+        T('Пустите chatgpt.com, api.openai.com, auth.openai.com и sora.chatgpt.com через один сервер.', 'Route chatgpt.com, api.openai.com, auth.openai.com, and sora.chatgpt.com through one exit server.'),
+        'split_ai'
       );
     }
 
@@ -761,7 +859,8 @@
       addFinding('warn', 5,
         TF('Домены Anthropic видят разные IP ({count} адреса)', 'Anthropic domains see different IPs ({count} addresses)', { count: anthropicIps.size }),
         TF('Сайты Claude выходят с разных адресов ({locs}).', 'Claude endpoints exit via multiple nodes ({locs}).', { locs: Array.from(anthropicLocs).join(', ') }),
-        T('Пустите claude.ai, api.anthropic.com и platform.claude.com через один сервер VPN.', 'Route claude.ai, api.anthropic.com, and platform.claude.com through a single exit server.')
+        T('Пустите claude.ai, api.anthropic.com и platform.claude.com через один сервер VPN.', 'Route claude.ai, api.anthropic.com, and platform.claude.com through a single exit server.'),
+        'split_ai'
       );
     }
 
@@ -780,21 +879,24 @@
       addFinding('bad', 40,
         T('Выходной адрес относится к сети Tor', 'Exit IP belongs to the Tor network'),
         T('Почти все ИИ-сервисы блокируют выходные узлы Tor или требуют бесконечную капчу.', 'Most AI platforms block Tor exit nodes or trigger endless captchas.'),
-        T('Используйте обычный VPN или выделенный прокси вместо Tor.', 'Use a regular VPN or private proxy instead of Tor.')
+        T('Используйте обычный VPN или выделенный прокси вместо Tor.', 'Use a regular VPN or private proxy instead of Tor.'),
+        'tor'
       );
     }
     if (anyProxy) {
       addFinding('bad', 30,
         T('Адрес помечен как открытый прокси', 'IP is flagged as an open proxy'),
         T('Базы репутации видят открытый прокси на выходном адресе — высокий риск блокировки.', 'Reputation databases flag this address as an open proxy — high block risk.'),
-        T('Смените сервер или провайдера VPN на приватный/выделенный IP.', 'Switch to a private VPN server or dedicated IP.')
+        T('Смените сервер или провайдера VPN на приватный/выделенный IP.', 'Switch to a private VPN server or dedicated IP.'),
+        'proxy'
       );
     }
     if (highRisk) {
       addFinding('bad', 25,
         TF('Повышенный риск-скор адреса ({score}/100)', 'Elevated IP risk score ({score}/100)', { score: highRisk.riskScore }),
         T('С этого адреса фиксировались злоупотребления или массовый бот-трафик.', 'Recent abuse or automated traffic has been linked to this exit IP.'),
-        T('Переключитесь на другой сервер или менее загруженную локацию.', 'Switch to another server or less crowded exit location.')
+        T('Переключитесь на другой сервер или менее загруженную локацию.', 'Switch to another server or less crowded exit location.'),
+        'abuse'
       );
     } else if (anyAbuser) {
       const abSrc = anyAbuser.dnsblHits?.length ? anyAbuser.dnsblHits.join(', ') : 'ipapi.is';
@@ -802,20 +904,23 @@
       addFinding('bad', abPenalty,
         TF('Адрес числится в базах злоупотреблений / DNSBL ({src})', 'IP is listed in abuse / DNSBL databases ({src})', { src: abSrc }),
         T('С этого адреса фиксировались бот-активность, спам или открытые прокси — повышенный риск блокировок и капч.', 'Automated traffic, spam, or open-proxy abuse has been reported from this IP — elevated risk of blocks and captchas.'),
-        T('Смените сервер или используйте чистый выделенный IP.', 'Switch to a different server or a clean dedicated IP.')
+        T('Смените сервер или используйте чистый выделенный IP.', 'Switch to a different server or a clean dedicated IP.'),
+        'abuse'
       );
     }
     if (anyVpn) {
       addFinding('warn', 15,
         T('Адрес числится в базах VPN', 'Exit IP is listed in VPN databases'),
         T('Антифрод видит, что это публичный VPN-сервер. Само по себе не всегда блокирует, но повышает риск проверок.', 'Anti-fraud detects a public VPN exit. Not always an instant block, but increases challenge rate.'),
-        T('При частых капчах попробуйте свой VPS, менее популярную локацию или резидентный выход.', 'If you hit frequent challenges, try a private VPS, less crowded location, or residential exit.')
+        T('При частых капчах попробуйте свой VPS, менее популярную локацию или резидентный выход.', 'If you hit frequent challenges, try a private VPS, less crowded location, or residential exit.'),
+        'vpn'
       );
     } else if (ptrVpn) {
       addFinding('warn', 15,
         TF('Обратный DNS (PTR) указывает на VPN/туннель ({ptr})', 'Reverse DNS (PTR) indicates a VPN/tunnel ({ptr})', { ptr: ptrVpn.ptr }),
         T('Имя хоста явно выдаёт VPN-сервер или туннель. Антифрод и детекторы прокси учитывают PTR-записи даже при чистых публичных базах.', 'The hostname explicitly points to a VPN or tunnel endpoint. Anti-fraud systems inspect PTR records even when public lists are clean.'),
-        T('Для своего VPS задайте нейтральную PTR-запись; если это общий VPN — выберите менее заметный сервер.', 'Set a neutral PTR record on a private VPS, or switch to a less crowded server if using a shared VPN.')
+        T('Для своего VPS задайте нейтральную PTR-запись; если это общий VPN — выберите менее заметный сервер.', 'Set a neutral PTR record on a private VPS, or switch to a less crowded server if using a shared VPN.'),
+        'vpn'
       );
     }
     if (anyDc) {
@@ -823,14 +928,16 @@
       addFinding('warn', 15,
         T('Выходной IP принадлежит хостингу / дата-центру', 'Exit IP belongs to a hosting / datacenter ASN'),
         TF('Организация: {org}. К адресам хостингов антифрод относится строже, чем к домашним ISP.', 'Provider: {org}. Anti-fraud scrutinizes hosting ranges more than residential ISPs.', { org: dcOrg }),
-        T('Для стабильной работы держите чистый выделенный VPS (не шаренный VPN) и не допускайте утечек WebRTC/DNS.', 'Keep a clean dedicated VPS (not a shared VPN) and ensure no WebRTC/DNS leaks.')
+        T('Для стабильной работы держите чистый выделенный VPS (не шаренный VPN) и не допускайте утечек WebRTC/DNS.', 'Keep a clean dedicated VPS (not a shared VPN) and ensure no WebRTC/DNS leaks.'),
+        'datacenter'
       );
     } else if (anyDisagreeDc) {
       const hOrg = primaryReps.find((r) => r.asnHeuristicHosting)?.org || '—';
       addFinding('warn', 8,
         T('Источники расходятся: ASN похож на дата-центр', 'Sources disagree: ASN looks like hosting'),
         TF('База рисков не отметила хостинг, но ASN ({org}) относится к хостинг-провайдерам.', 'The risk API did not flag datacenter, but ASN ({org}) matches hosting providers.', { org: hOrg }),
-        T('Обычно это нормально для своего VPS, но стоит следить за отсутствием утечек.', 'Usually fine for a personal VPS as long as there are no leaks.')
+        T('Обычно это нормально для своего VPS, но стоит следить за отсутствием утечек.', 'Usually fine for a personal VPS as long as there are no leaks.'),
+        'datacenter'
       );
     }
 
@@ -853,20 +960,23 @@
         addFinding('bad', 15,
           TF('Утечка WebRTC в другую страну ({country})', 'WebRTC leaks an IP from another country ({country})', { country: countryName(rep.countryCode) }),
           T('Браузер через STUN (UDP) раскрывает адрес из другой страны мимо VPN.', 'STUN over UDP exposes a public IP from a different country bypassing your VPN.'),
-          T('Включите проксирование UDP в VPN-клиенте или ограничьте WebRTC в настройках браузера.', 'Enable UDP tunneling in your VPN client or restrict WebRTC IP handling in browser settings.')
+          T('Включите проксирование UDP в VPN-клиенте или ограничьте WebRTC в настройках браузера.', 'Enable UDP tunneling in your VPN client or restrict WebRTC IP handling in browser settings.'),
+          'webrtc'
         );
       } else if (leakSameCountry) {
         addFinding('warn', 5,
           T('WebRTC раскрывает дополнительный публичный IP', 'WebRTC exposes an additional public IP'),
           T('STUN возвращает публичный адрес, отличный от адреса ИИ-сервисов.', 'STUN returns a public address different from the AI exit IP.'),
-          T('Проверьте настройки WebRTC IP Handling Policy в браузере (disable_non_proxied_udp).', 'Set browser WebRTC IP handling policy to disable_non_proxied_udp.')
+          T('Проверьте настройки WebRTC IP Handling Policy в браузере (disable_non_proxied_udp).', 'Set browser WebRTC IP handling policy to disable_non_proxied_udp.'),
+          'webrtc'
         );
       }
       if (webrtcV6) {
         addFinding('warn', 10,
           T('Браузер раскрывает публичный IPv6 через WebRTC', 'Browser exposes a public IPv6 via WebRTC'),
           T('Публичный IPv6-адрес виден сайтам напрямую через WebRTC.', 'A public IPv6 address is directly visible to sites via WebRTC.'),
-          T('Отключите IPv6 на интерфейсе или заверните IPv6 и UDP полностью в VPN.', 'Disable IPv6 on the interface or tunnel both IPv6 and UDP through your VPN.')
+          T('Отключите IPv6 на интерфейсе или заверните IPv6 и UDP полностью в VPN.', 'Disable IPv6 on the interface or tunnel both IPv6 and UDP through your VPN.'),
+          'webrtc'
         );
       }
     }
@@ -878,7 +988,8 @@
       addFinding('bad', 15,
         TF('IPv6 идёт мимо VPN ({v6} вместо {v4})', 'IPv6 bypasses VPN ({v6} vs IPv4 {v4})', { v6: countryName(v6Rep.countryCode), v4: countryName(v4Rep.countryCode) }),
         T('IPv4 и IPv6 выходят из разных стран — сервисы с поддержкой IPv6 могут видеть ваш реальный адрес.', 'IPv4 and IPv6 exit in different countries — dual-stack sites may see your real location.'),
-        T('Включите IPv6-туннель в VPN либо отключите IPv6 в системе/клиенте.', 'Enable IPv6 tunneling in your VPN or disable IPv6 on your system.')
+        T('Включите IPv6-туннель в VPN либо отключите IPv6 в системе/клиенте.', 'Enable IPv6 tunneling in your VPN or disable IPv6 on your system.'),
+        'ipv6'
       );
     }
 
@@ -889,13 +1000,15 @@
         addFinding('warn', 10,
           TF('DNS-запросы идут через Россию ({resolver}) при зарубежном VPN', 'DNS queries resolve in Russia ({resolver}) while exiting abroad', { resolver: dns.provider || dns.geo || 'RU' }),
           T('Домашний провайдер видит запрашиваемые домены, а несовпадение страны DNS и IP заметно антифроду.', 'Your local ISP can see queried domains, and DNS/IP country mismatch is visible to anti-fraud.'),
-          T('Включите DNS-over-HTTPS (DoH) в браузере или проксирование DNS (FakeIP / remote DNS) в VPN-клиенте.', 'Enable DNS-over-HTTPS (DoH) in browser or remote DNS / FakeIP in your VPN client.')
+          T('Включите DNS-over-HTTPS (DoH) в браузере или проксирование DNS (FakeIP / remote DNS) в VPN-клиенте.', 'Enable DNS-over-HTTPS (DoH) in browser or remote DNS / FakeIP in your VPN client.'),
+          'dns'
         );
       } else if (dnsC !== aiC && !dns.isPublicAnycast) {
         addFinding('warn', 5,
           TF('DNS-резолвер стороннего провайдера в другой стране ({dnsCountry} vs {aiCountry})', 'Non-anycast DNS resolver in another country ({dnsCountry} vs {aiCountry})', { dnsCountry: countryName(dnsC), aiCountry: countryName(aiC) }),
           TF('Резолвер: {resolver}.', 'Resolver: {resolver}.', { resolver: dns.geo || dns.provider || dnsC }),
-          T('Настройте DNS внутри VPN-туннеля или включите Cloudflare/Google DoH.', 'Route DNS inside your VPN tunnel or enable Cloudflare/Google DoH.')
+          T('Настройте DNS внутри VPN-туннеля или включите Cloudflare/Google DoH.', 'Route DNS inside your VPN tunnel or enable Cloudflare/Google DoH.'),
+          'dns'
         );
       }
     }
@@ -904,21 +1017,24 @@
       addFinding('warn', 10,
         T('Флаг navigator.webdriver = true (управление автоматизацией)', 'navigator.webdriver = true (automation detected)'),
         T('Сайты видят, что браузер запущен под управлением скрипта или headless-драйвера.', 'Websites detect that the browser is driven by automation or headless mode.'),
-        T('Для обычной работы используйте стандартный профиль браузера; при запуске через check.sh этот флаг ожидаем.', 'Use a regular browser profile for normal sessions; this flag is expected when running check.sh.')
+        T('Для обычной работы используйте стандартный профиль браузера; при запуске через check.sh этот флаг ожидаем.', 'Use a regular browser profile for normal sessions; this flag is expected when running check.sh.'),
+        'browser'
       );
     }
     if (browser.tzCountryHint && aiCountry && browser.tzCountryHint !== aiCountry.toUpperCase()) {
       addFinding('warn', 5,
         TF('Часовой пояс браузера ({tz}) не совпадает со страной IP ({country})', 'Browser timezone ({tz}) does not match exit country ({country})', { tz: browser.tz, country: countryName(aiCountry) }),
         T('Несоответствие таймзоны и IP — слабый вторичный признак VPN.', 'Timezone/IP mismatch is a mild secondary VPN signal.'),
-        T('Обычно не мешает работе, менять системное время не обязательно — достаточно отсутствия утечек.', 'Usually harmless on its own; no need to change system time if there are no leaks.')
+        T('Обычно не мешает работе, менять системное время не обязательно — достаточно отсутствия утечек.', 'Usually harmless on its own; no need to change system time if there are no leaks.'),
+        'browser'
       );
     }
     if (browser.uaMismatch) {
       addFinding('warn', 5,
         T('Браузер называет разную ОС в User-Agent и Client Hints', 'User-Agent and Client Hints report conflicting OS'),
         TF('User-Agent и userAgentData ({platform}) противоречат друг другу.', 'User-Agent conflicts with userAgentData ({platform}).', { platform: browser.uaDataPlatform }),
-        T('Отключите расширения, подменяющие только строку User-Agent без Client Hints.', 'Disable extensions that spoof User-Agent without updating Client Hints.')
+        T('Отключите расширения, подменяющие только строку User-Agent без Client Hints.', 'Disable extensions that spoof User-Agent without updating Client Hints.'),
+        'browser'
       );
     }
     if (browser.clockDriftSec !== null && Math.abs(browser.clockDriftSec) > 120) {
@@ -926,7 +1042,8 @@
       addFinding('warn', 5,
         TF('Системные часы сбиты на {mins} мин', 'System clock is off by {mins} min', { mins }),
         T('Сильное расхождение времени ломает токены авторизации, 2FA и вызывает подозрения антифрода.', 'Large clock skew breaks auth tokens, 2FA, and raises anti-fraud flags.'),
-        T('Включите автоматическую синхронизацию времени по NTP в настройках ОС.', 'Enable automatic NTP time synchronization in your OS settings.')
+        T('Включите автоматическую синхронизацию времени по NTP в настройках ОС.', 'Enable automatic NTP time synchronization in your OS settings.'),
+        'browser'
       );
     }
 
@@ -1201,25 +1318,51 @@
     } catch (_) { return []; }
   }
 
+  function getOwnFeedIds() {
+    try {
+      const raw = localStorage.getItem(OWN_FEED_IDS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) { return new Set(); }
+  }
+
+  function rememberOwnFeedId(id) {
+    if (!id) return;
+    try {
+      const arr = Array.from(getOwnFeedIds());
+      const next = [id, ...arr.filter((x) => x !== id)].slice(0, 20);
+      localStorage.setItem(OWN_FEED_IDS_KEY, JSON.stringify(next));
+    } catch (_) {}
+  }
+
+  function buildCheckSummaryRecord(res) {
+    if (res.noNetwork) return null;
+    const cg = res.services.find((s) => s.id === 'chatgpt');
+    const primaryRep = cg?.ip ? res.reputations[cg.ip] : Object.values(res.reputations)[0];
+    const loc = cg?.loc || res.aiCountry || '—';
+    const provider = primaryRep?.org || primaryRep?.isp || '—';
+    if (loc === '—' && provider === '—') return null;
+    return {
+      ts: res.timestamp,
+      score: res.score,
+      tone: res.tone,
+      loc,
+      ipType: classifyIpType(primaryRep),
+      provider,
+      summaryCode: pickSummaryCode(res.findings),
+      findings: res.findings.length
+    };
+  }
+
   function saveHistoryItem(res) {
     try {
-      if (res.noNetwork) return;
-      const cg = res.services.find((s) => s.id === 'chatgpt');
-      const primaryRep = cg?.ip ? res.reputations[cg.ip] : Object.values(res.reputations)[0];
-      const loc = cg?.loc || res.aiCountry || '—';
-      const provider = primaryRep?.org || primaryRep?.isp || '—';
-      if (loc === '—' && provider === '—') return;
-      const item = {
-        ts: res.timestamp,
-        score: res.score,
-        tone: res.tone,
-        loc,
-        provider,
-        findings: res.findings.length
-      };
+      const item = buildCheckSummaryRecord(res);
+      if (!item) return null;
       const arr = loadHistory();
       const top = arr[0];
-      if (top && top.score === item.score && top.loc === item.loc && top.provider === item.provider && top.findings === item.findings) {
+      if (top && top.score === item.score && top.loc === item.loc && top.provider === item.provider &&
+          top.findings === item.findings && (top.ipType || 'unknown') === item.ipType &&
+          (top.summaryCode || 'other') === item.summaryCode) {
         top.ts = item.ts;
         top.hits = (top.hits || 1) + 1;
       } else {
@@ -1227,32 +1370,128 @@
         arr.unshift(item);
       }
       localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(0, 8)));
+      return item;
+    } catch (_) { return null; }
+  }
+
+  async function loadGlobalFeed() {
+    const r = await fetchTimeout(`${FEED_API}/feed?limit=20`, { cache: 'no-store' }, 4500);
+    if (!r.ok || !r.text) {
+      state.feed.error = true;
+      renderHistory();
+      return;
+    }
+    try {
+      const d = JSON.parse(r.text);
+      if (d && d.ok && Array.isArray(d.items)) {
+        state.feed = { loaded: true, stats: d.stats || null, items: d.items, error: false };
+        renderHistory();
+      }
+    } catch (_) {
+      state.feed.error = true;
+    }
+  }
+
+  async function publishToGlobalFeed(item) {
+    if (!item) return;
+    const payload = {
+      score: item.score,
+      tone: item.tone,
+      loc: /^[A-Z]{2}$/i.test(String(item.loc || '')) ? String(item.loc).toUpperCase() : '--',
+      ipType: item.ipType || 'unknown',
+      provider: item.provider || '—',
+      summaryCode: item.summaryCode || 'other',
+      findings: item.findings || 0
+    };
+    const r = await fetchTimeout(`${FEED_API}/check`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }, 5000);
+    if (!r.ok || !r.text) return;
+    try {
+      const d = JSON.parse(r.text);
+      if (d && d.ok) {
+        if (d.id) rememberOwnFeedId(d.id);
+        if (Array.isArray(d.items)) {
+          state.feed = { loaded: true, stats: d.stats || null, items: d.items, error: false };
+          renderHistory();
+        }
+      }
     } catch (_) {}
+  }
+
+  function renderHistoryRow(it, { isOwn = false, showHits = false } = {}) {
+    const parts = [countryShortName(it.loc)];
+    if (it.ipType && it.ipType !== 'unknown') parts.push(ipTypeLabel(it.ipType));
+    if (it.provider && it.provider !== '—') parts.push(it.provider);
+    const title = parts.join(' · ');
+    const sub = it.summaryCode
+      ? formatFindingSummary(it.summaryCode, it.findings)
+      : (Number(it.findings) === 0 ? summaryLabel('clean') : `${T('находок', 'findings')}: ${it.findings}`);
+    const timeStr = formatRelativeTime(it.ts);
+    const youBadge = isOwn ? `<span class="hist-you">${T('ВЫ', 'YOU')}</span>` : '';
+    const hitsBadge = showHits && it.hits > 1 ? `<span class="hist-cnt">×${it.hits}</span>` : '';
+    return `<li>
+      <span class="hist-score ${esc(it.tone)}">${it.score}</span>
+      <div class="hist-meta">
+        <b>${esc(title)}</b>
+        <span>${esc(sub)}</span>
+      </div>
+      <div class="hist-right">
+        <span class="hist-time">${hitsBadge}${esc(timeStr)}</span>
+        ${youBadge}
+      </div>
+    </li>`;
   }
 
   function renderHistory() {
     const list = $('historyList');
     const count = $('historyCount');
+    const clearBtn = $('btnClearHistory');
     if (!list) return;
-    const arr = loadHistory();
-    if (count) count.textContent = arr.length ? TF('{n} сохр.', '{n} saved', { n: arr.length }) : T('пусто', 'empty');
-    if (!arr.length) {
+
+    document.querySelectorAll('[data-hist-mode]').forEach((b) => {
+      const on = b.dataset.histMode === state.histMode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+
+    const localArr = loadHistory();
+    const useGlobal = state.histMode === 'all' && state.feed.loaded && state.feed.items.length > 0;
+
+    if (clearBtn) clearBtn.hidden = state.histMode !== 'mine' || !localArr.length;
+
+    if (useGlobal) {
+      const st = state.feed.stats;
+      if (count && st) {
+        if (st.total >= 50) {
+          count.textContent = TF('всего {total} · за сутки {day} · средний {avg}', 'total {total} · 24h {day} · avg {avg}', {
+            total: st.total.toLocaleString(LOCALE),
+            day: st.last24h.toLocaleString(LOCALE),
+            avg: st.avgScore
+          });
+        } else if (st.total > 0) {
+          count.textContent = TF('средний балл {avg}', 'avg score {avg}', { avg: st.avgScore });
+        } else {
+          count.textContent = '';
+        }
+      }
+      const ownIds = getOwnFeedIds();
+      list.innerHTML = state.feed.items
+        .map((it) => renderHistoryRow(it, { isOwn: ownIds.has(it.id), showHits: false }))
+        .join('');
+      return;
+    }
+
+    if (count) count.textContent = localArr.length ? TF('{n} сохр.', '{n} saved', { n: localArr.length }) : T('пусто', 'empty');
+    if (!localArr.length) {
       list.innerHTML = `<li class="hist-empty">${esc(T('История хранится только в вашем браузере — после первой проверки здесь появится запись для сравнения разных VPN-серверов.', 'History stays strictly in your browser — compare scores before and after switching VPN servers.'))}</li>`;
       return;
     }
-    list.innerHTML = arr.map((it) => {
-      const d = new Date(it.ts);
-      const t = d.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' });
-      const day = d.toLocaleDateString(LOCALE, { day: '2-digit', month: '2-digit' });
-      return `<li>
-        <span class="hist-score ${esc(it.tone)}">${it.score}</span>
-        <div class="hist-meta">
-          <b>${esc(countryName(it.loc))}</b>
-          <span>${esc(it.provider)} · ${T('находок', 'findings')}: ${it.findings}</span>
-        </div>
-        <span class="hist-time">${it.hits > 1 ? `<span class="hist-cnt">×${it.hits}</span>` : ''}${day} ${t}</span>
-      </li>`;
-    }).join('');
+    list.innerHTML = localArr
+      .map((it) => renderHistoryRow(it, { isOwn: state.histMode === 'all', showHits: state.histMode === 'mine' }))
+      .join('');
   }
 
   function setStep(id, text, cls = '') {
@@ -1354,6 +1593,19 @@
     $('sumDns').innerHTML = res.dns.ok
       ? `${res.dns.isPublicAnycast ? '<span class="badge ok">anycast</span>' : ''}${esc(res.dns.geo || res.dns.provider || countryName(res.dns.countryCode))}`
       : `<span class="dim">${T('не определён', 'unknown')}</span>`;
+    const ipTypeEl = $('sumIpType');
+    if (ipTypeEl) {
+      const mainIp = cg?.ip || cl?.ip || res.ipProto.ipv4;
+      const mainRep = (mainIp && res.reputations[mainIp]) || Object.values(res.reputations)[0] || null;
+      if (mainRep) {
+        const tCode = classifyIpType(mainRep);
+        const tTone = ipTypeTone(tCode);
+        const prov = mainRep.org || mainRep.isp || '';
+        ipTypeEl.innerHTML = `<span class="badge ${tTone}">${esc(ipTypeLabel(tCode))}</span>${prov ? esc(prov) : ''}`;
+      } else {
+        ipTypeEl.innerHTML = `<span class="dim">${T('не определён', 'unknown')}</span>`;
+      }
+    }
 
     const flist = $('findingsList');
     if (!res.findings.length) {
@@ -1420,7 +1672,7 @@
       if (r.isDatacenter) badges.push(`<span class="badge warn">${T('Хостинг', 'Hosting')}</span>`);
       else if (r.asnHeuristicHosting) badges.push(`<span class="badge warn">${T('Хостинг (спорно)', 'Hosting (disputed)')}</span>`);
       if (r.isMobile) badges.push(`<span class="badge ok">${T('Мобильный', 'Mobile')}</span>`);
-      if (!badges.length) badges.push(`<span class="badge ok">${T('Чисто', 'Clean')}</span>`);
+      if (!badges.length) badges.push(`<span class="badge ok">${T('Домашний ISP', 'Residential ISP')}</span>`);
       return `<tr>
         <td class="mono-xs">${esc(maskIp(r.ip))}<br><span class="dim">${esc(r.version)}${r.ptr ? ` · ${esc(r.ptr)}` : ''}</span></td>
         <td>${esc(countryName(r.countryCode))}<br><span class="dim">${esc(r.city || '—')}</span></td>
@@ -1581,9 +1833,10 @@
     };
 
     state.result = fullResult;
-    saveHistoryItem(fullResult);
+    const histItem = saveHistoryItem(fullResult);
     renderHistory();
     renderAll(fullResult);
+    publishToGlobalFeed(histItem);
 
     btn.disabled = false;
     btn.classList.remove('loading');
@@ -2104,6 +2357,14 @@
   function initUI() {
     initTheme();
     renderHistory();
+    loadGlobalFeed();
+
+    document.querySelectorAll('[data-hist-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.histMode = btn.dataset.histMode;
+        renderHistory();
+      });
+    });
 
     $('btnRun').addEventListener('click', runCheck);
 
