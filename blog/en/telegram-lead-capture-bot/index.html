@@ -35,14 +35,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0a0b0e;
-    --card:rgba(255,255,255,.025); --card-h:rgba(255,255,255,.045);
-    --line:rgba(255,255,255,.08); --line-h:rgba(255,255,255,.18);
-    --txt:#f4f5f7; --sub:#a0a6b0; --dim:#8a909b;
-    --ok:#3ecf8e; --ok-dim:rgba(62,207,142,.14);
-    --disp:'Geologica',sans-serif; --body:'Golos Text',sans-serif; --mono:'IBM Plex Mono',monospace;
-  }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:78px}
   body{background:var(--bg);color:var(--txt);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
@@ -122,8 +114,8 @@
   a:focus-visible{outline:2px solid var(--ok);outline-offset:3px;border-radius:6px}
   @media (prefers-reduced-motion: reduce){.btn{transition:none}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="/depth.css?v=2">
-<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/depth.css?v=3">
+<link rel="stylesheet" href="/tokens.css?v=2">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -138,6 +130,7 @@
       <nav aria-label="Navigation">
         <a href="/dev/">Engineering</a><a href="/dev/#cases">Cases</a><a href="/check/en/">Net check</a><a href="/blog/en/" class="on">Blog</a>
       </nav>
+      <a class="mob-link" href="/blog/en/">Blog</a>
       <div class="lang" role="group" aria-label="Language">
         <a href="/blog/telegram-bot-priem-zayavok/" hreflang="ru">RU</a><a href="/blog/en/telegram-lead-capture-bot/" hreflang="en" class="on" aria-current="true">EN</a>
       </div>
@@ -225,7 +218,7 @@
     </div>
   </div>
 </footer>
-<script src="/assistant.js?v=3"></script>
+<script src="/assistant.js?v=4"></script>
 <script src="/lang-suggest.js?v=3"></script>
 <script defer src="/analytics.js?v=2"></script>
 </body>

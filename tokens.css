@@ -11,6 +11,8 @@
   --card-h: rgba(255,255,255,.045);
   --line: rgba(255,255,255,.08);
   --line-h: rgba(255,255,255,.18);
+  --seg-bg: rgba(255,255,255,.045);
+  --tbl-head: #151820;
   /* текст */
   --txt: #f4f5f7;           /* основной (off-white, не #fff — меньше halation) */
   --sub: #a0a6b0;           /* вторичный */
@@ -24,4 +26,16 @@
   --disp: 'Geologica', sans-serif;   /* логотип + заголовки (лого 700, h1/h2 600) */
   --body: 'Golos Text', sans-serif;  /* основной текст */
   --mono: 'IBM Plex Mono', monospace;/* лейблы, числа, футер */
+}
+
+/* Универсальный фокус-индикатор для доступности с клавиатуры на всех страницах */
+:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+
+/* Запрещаем произвольный ресайз textarea в формах по дизайн-стандарту */
+textarea { resize: none; }
+
+/* Корректный системный CJK-стек для китайских страниц (не перебивается инлайн :root) */
+html[lang^="zh"] {
+  --disp: 'Geologica', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --body: 'Golos Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
 }

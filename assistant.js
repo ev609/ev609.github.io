@@ -603,7 +603,7 @@ html[data-theme='light'] .afa-foot{color:#64748b}\
                 close();
                 var c = document.getElementById("contact") || document.getElementById("hire");
                 if (c) c.scrollIntoView({ behavior: "smooth" });
-                else location.href = LANG === "ru" ? "/dev/ru/#contact" : "/dev/#hire";
+                else location.href = LANG === "ru" ? "/dev/ru/#hire" : "/dev/#hire";
               }
             }]
           });
@@ -669,9 +669,9 @@ html[data-theme='light'] .afa-foot{color:#64748b}\
     form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); input.value = ""; });
     nudge.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".afa-x")) { hideNudge(); return; } open(); });
 
-    // Проактивный пузырь — по поведению (≥12с + скролл/короткая страница, ИЛИ exit-intent), один раз, НЕ на load и НЕ на инструментальной /check
+    // Проактивный пузырь — по поведению (≥12с + скролл/короткая страница, ИЛИ exit-intent), один раз, НЕ на load, НЕ на /check и НЕ на кейсах со встроенным демо-ботом
     function showNudge() {
-      if (location.pathname.indexOf("/check") === 0) return;
+      if (location.pathname.indexOf("/check") === 0 || document.getElementById("tg-form")) return;
       if (!greeted && !nudged) {
         nudged = true; document.body.appendChild(nudge);
         requestAnimationFrame(function () { requestAnimationFrame(function () { nudge.classList.add("show"); }); });
@@ -718,6 +718,10 @@ html[data-theme='light'] .afa-foot{color:#64748b}\
     });
   }
 
-  function boot() { init(); wireForms(); }
+  function boot() {
+    // На странице кейса ИИ-чатбота уже встроен живой RAG-чат — не дублируем плавающий виджет поверх демо
+    if (!document.getElementById("rag-form")) init();
+    wireForms();
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

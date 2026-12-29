@@ -20,15 +20,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0a0b0e;
-    --card:rgba(255,255,255,.025); --card-h:rgba(255,255,255,.045);
-    --line:rgba(255,255,255,.08); --line-h:rgba(255,255,255,.18);
-    --txt:#f4f5f7; --sub:#a0a6b0; --dim:#8a909b;
-    --ok:#3ecf8e; --ok-dim:rgba(62,207,142,.14);
-    --warn:#e0a23c; --bad:#e0675b;
-    --disp:'Geologica',sans-serif; --body:'Golos Text',sans-serif; --mono:'IBM Plex Mono',monospace;
-  }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:78px}  /* якорь не заезжает под липкую шапку */
   body{background:var(--bg);color:var(--txt);font-family:var(--body);font-size:16px;line-height:1.65;
@@ -272,8 +263,8 @@
     .btn,.cell{transition:none}
     html{scroll-behavior:auto}
   }
-</style>  <link rel="stylesheet" href="/depth.css?v=2">
-  <link rel="stylesheet" href="/tokens.css">
+</style>  <link rel="stylesheet" href="/depth.css?v=3">
+  <link rel="stylesheet" href="/tokens.css?v=2">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -288,6 +279,7 @@
       <nav aria-label="Разделы">
         <a href="#what">Что это</a><a href="#tech">Инженерия</a><a href="#proof">Живой продукт</a><a href="#build">Что построим вам</a><a href="#contact">Заказать</a>
       </nav>
+      <a class="mob-link" href="#contact">Заказать</a>
       <div class="lang" role="group" aria-label="Язык">
         <a href="/cases/saas-crm/" hreflang="ru" class="on" aria-current="true">RU</a><a href="/cases/en/saas-crm/" hreflang="en">EN</a>
       </div>
@@ -420,7 +412,7 @@
     <input type="hidden" name="from_name" value="alfafond.com /cases/saas-crm">
     <input type="text" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
     <div class="f-row">
-      <input type="text" name="contact" placeholder="Как с вами связаться: e-mail или @telegram" required aria-label="Контакт">
+      <input type="text" name="contact" placeholder="e-mail или @telegram" required aria-label="Контакт">
       <input type="text" name="task" placeholder="Какой сервис нужен?" aria-label="Задача">
     </div>
     <textarea name="message" rows="2" placeholder="Бизнес, ключевые функции, интеграции (необязательно)" aria-label="Сообщение"></textarea>
@@ -440,7 +432,7 @@
     </div>
   </div>
 </footer>
-<script src="/assistant.js?v=3"></script>
+<script src="/assistant.js?v=4"></script>
   <script src="/lang-suggest.js?v=3"></script>
 <script defer src="/analytics.js?v=2"></script>
 </body>
