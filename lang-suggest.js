@@ -21,9 +21,24 @@
       return href + location.hash;
     };
 
+    // Липкая шапка (.bar или body > header): наверху прозрачная без полосы,
+    // при прокрутке (> 8px) плавно получает стекло и нижний разделитель.
+    var wireStickyBar = function () {
+      var headerEl = document.querySelector('.bar') || document.querySelector('body > header');
+      if (!headerEl || headerEl.dataset.afScrollWired) return;
+      headerEl.dataset.afScrollWired = '1';
+      var sync = function () {
+        var y = window.scrollY || window.pageYOffset || 0;
+        headerEl.classList.toggle('scrolled', y > 8);
+      };
+      sync();
+      window.addEventListener('scroll', sync, { passive: true });
+    };
+
     // Всегда слушаем ручное переключение языка в шапке (.lang a[hreflang]):
     // обновляем выбор в localStorage и переносим #r=... (снимок результата на /check/*).
     var wireSwitchers = function () {
+      wireStickyBar();
       document.querySelectorAll('.lang a[hreflang]').forEach(function (a) {
         if (a.dataset.afLangWired) return;
         a.dataset.afLangWired = '1';

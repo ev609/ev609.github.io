@@ -38,8 +38,12 @@
       radial-gradient(1100px 480px at 50% -12%, rgba(255,255,255,.04), transparent 70%);}
   .wrap{max-width:1120px;margin:0 auto;padding:0 28px;width:100%;position:relative;z-index:1}
 
-  header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);
-    background:rgba(16,18,23,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  header{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;
+    background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+    transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+  header.scrolled{background:rgba(16,18,23,.84);border-bottom-color:var(--line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 4px 20px -12px rgba(0,0,0,.55)}
   header .wrap{display:flex;justify-content:space-between;align-items:center;height:58px;gap:12px}
   .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.12rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
   .logo svg{width:26px;height:26px;flex:none}
@@ -128,7 +132,7 @@
   @media (prefers-reduced-motion: reduce){
     .rise{animation:none;opacity:1;transform:none}
     .glow,.chip .v,.chip .w{animation:none;transform:none;opacity:1}
-    .door,.nav a{transition:none}
+    .door,.nav a,header{transition:none}
     html{scroll-behavior:auto}
   }
 </style>
@@ -198,7 +202,7 @@
     <span>research material is not investment advice</span>
   </div>
 </footer>
-  <script src="/lang-suggest.js?v=3"></script>
+  <script src="/lang-suggest.js?v=4"></script>
 <script defer src="/analytics.js?v=2"></script>
 </body>
 </html>

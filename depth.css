@@ -5,15 +5,24 @@
  * специфику инструмента и светлую тему.
  */
 
-/* Единая липкая шапка — высота 58px, контролы 32px, скругление 99px, без переноса строк */
+/* Единая липкая шапка — без полосы наверху страницы; стекло и разделитель появляются при прокрутке */
 .bar {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
   position: sticky;
   top: 0;
   z-index: 20;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.bar.scrolled {
   background: rgba(16, 18, 23, .84);
+  border-bottom-color: var(--line);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 4px 20px -12px rgba(0, 0, 0, .55);
 }
 .bar .wrap {
   display: flex;
@@ -322,4 +331,7 @@ footer.af-foot .disc {
   font-size: .74rem;
   line-height: 1.55;
   color: var(--dim);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar { transition: none; }
 }
