@@ -47,7 +47,7 @@
       offerDesc: 'We engineer production-grade trading bots with WebSocket execution, delta-neutral hedging, and automated risk controls.',
       offerBtn: 'Discuss trading bot →',
       offerUrl: '/dev/?utm_source=funding_screener#hire',
-      offerSecondary: 'Check AI network (/check)',
+      offerSecondary: 'Host bot ($200 credit) →',
       offerSecondaryUrl: '/check/en/',
       thAsset: 'Asset',
       thExchange: 'Exchange',
@@ -88,7 +88,7 @@
       offerDesc: '我们开发生产级 WebSocket 自动执行、Delta 中性对冲与风控系统，全程基于真实交易所 API。',
       offerBtn: '咨询量化开发 →',
       offerUrl: '/dev/?utm_source=funding_screener_zh#hire',
-      offerSecondary: '检测 AI 网络 (/check)',
+      offerSecondary: '部署机器人 ($200 额度) →',
       offerSecondaryUrl: '/check/zh/',
       thAsset: '币种',
       thExchange: '交易所',
@@ -129,7 +129,7 @@
       offerDesc: 'Desarrollamos bots de trading en producción con ejecución WebSocket, cobertura delta-neutral y control de riesgo.',
       offerBtn: 'Hablar sobre un bot →',
       offerUrl: '/dev/?utm_source=funding_screener_es#hire',
-      offerSecondary: 'Test de red para IA (/check)',
+      offerSecondary: 'Servidor bot ($200) →',
       offerSecondaryUrl: '/check/es/',
       thAsset: 'Activo',
       thExchange: 'Exchange',
@@ -170,7 +170,7 @@
       offerDesc: 'Разрабатываем торговые системы на реальных API бирж с WebSocket-исполнением, дельта-нейтральным хеджированием и риск-контролем.',
       offerBtn: 'Обсудить разработку →',
       offerUrl: '/dev/ru/?utm_source=funding_screener_ru#hire',
-      offerSecondary: 'Проверка сети для ИИ (/check)',
+      offerSecondary: 'Сервер для бота ($200) →',
       offerSecondaryUrl: '/check/',
       thAsset: 'Актив',
       thExchange: 'Биржа',
@@ -490,6 +490,12 @@
   function renderOfferSlot() {
     var slot = $('fundingOfferSlot');
     if (!slot) return;
+    var urls = (window.AF_OFFERS && window.AF_OFFERS.PARTNER_URLS) || {};
+    var doUrl = urls.digitalocean_ref || T.offerSecondaryUrl;
+    var doExt = !!urls.digitalocean_ref;
+    var doRel = doExt ? ' rel="sponsored noopener noreferrer" target="_blank"' : '';
+    var sOfferId = doExt ? ('digitalocean_bot_' + LANG) : ('funding_to_check_' + LANG);
+
     slot.hidden = false;
     slot.innerHTML =
       '<div class="offer-card" data-slot="funding_bottom">' +
@@ -500,7 +506,7 @@
         '</div>' +
         '<div class="offer-actions">' +
           '<a class="btn btn-ok offer-primary" href="' + esc(T.offerUrl) + '">' + esc(T.offerBtn) + '</a>' +
-          '<a class="btn btn-ghost offer-secondary" href="' + esc(T.offerSecondaryUrl) + '">' + esc(T.offerSecondary) + '</a>' +
+          '<a class="btn btn-ghost offer-secondary" href="' + esc(doUrl) + '"' + doRel + '>' + esc(T.offerSecondary) + '</a>' +
         '</div>' +
       '</div>';
 
@@ -512,7 +518,7 @@
       });
       var s = slot.querySelector('.offer-secondary');
       if (s) s.addEventListener('click', function () {
-        window.AF_OFFERS.track('click', 'funding_bottom', 'funding_to_check_' + LANG, { lang: LANG });
+        window.AF_OFFERS.track('click', 'funding_bottom', sOfferId, { lang: LANG });
       });
     }
   }

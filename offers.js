@@ -15,10 +15,10 @@
 
   // Единая точка подстановки партнёрских/платёжных ссылок (1 строка → сразу на всём сайте)
   var PARTNER_URLS = {
-    en_residential_proxy: '', // Партнёрка резидентских прокси для EN/ZH/ES при score < 85
+    en_residential_proxy: 'https://www.webshare.io/?referral_code=plsn65p0fpie', // Webshare (EN/ZH/ES при score < 85)
     ru_ai_payment: '',        // Партнёрка оплаты ChatGPT / Claude / Cursor для RU при score >= 85
     en_monitor_saas: '',      // Подписка на 24/7 cron-мониторинг IP/прокси для EN/ZH/ES при score >= 85
-    rating_featured: '',      // Спонсорский/партнёрский слот на странице рейтинга (EN/ZH/ES)
+    rating_featured: 'https://www.webshare.io/?referral_code=plsn65p0fpie',      // Webshare на странице рейтинга (EN/ZH/ES)
     // Партнёрские ссылки криптобирж (RevShare 30–60%) для скринера /funding/
     binance_ref: '',
     bybit_ref: '',
@@ -28,9 +28,10 @@
     mexc_ref: '',
     hyperliquid_ref: '',
     dydx_ref: '',
-    // Партнёрские ссылки для AI API бенчмарка (/ai-pricing/)
+    // Партнёрские ссылки для AI API бенчмарка (/ai-pricing/) и хостинга ботов (/funding/)
     openrouter_ref: '',
-    cloud_gpu_ref: '',
+    cloud_gpu_ref: 'https://runpod.io?ref=fvqzdel6',
+    digitalocean_ref: 'https://m.do.co/c/aaa6b9cd2a8b',
     // Партнёрские ссылки для RU портфеля и акций MOEX (/ru/portfolio/, /ru/stocks/)
     tbank_broker_ref: '',
     finam_broker_ref: '',

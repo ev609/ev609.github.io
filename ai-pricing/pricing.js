@@ -27,12 +27,12 @@
       apiBtn: 'API →',
       themeLight: 'Switch to light theme',
       themeDark: 'Switch to dark theme',
-      offerTag: 'AI cost optimization & engineering',
-      offerTitle: 'Cut your production LLM API bill by 40–70% with smart model routing',
-      offerDesc: 'We build production AI chatbots, coding agents, and multi-model routers with prompt caching, strict grounding, and fallback routing.',
-      offerBtn: 'Discuss AI project →',
+      offerTag: 'Self-host open LLMs & save 50–80%',
+      offerTitle: 'Paying too much for token APIs? Run DeepSeek, Qwen or Llama on dedicated cloud GPUs',
+      offerDesc: 'Deploy serverless or dedicated GPUs on RunPod with pay-per-second billing, or spin up an AI backend server with $200 free cloud credit.',
+      offerBtn: 'Launch GPU on RunPod →',
+      offerSecondary: 'Get $200 cloud credit →',
       offerUrl: '/dev/?utm_source=ai_pricing#hire',
-      offerSecondary: 'Check AI network (/check)',
       offerSecondaryUrl: '/check/en/'
     },
     zh: {
@@ -49,12 +49,12 @@
       apiBtn: 'API →',
       themeLight: '切换为浅色主题',
       themeDark: '切换为深色主题',
-      offerTag: 'AI 成本优化与定制开发',
-      offerTitle: '通过智能模型路由与缓存，将生产环境 LLM API 成本降低 40–70%',
-      offerDesc: '我们构建企业级 AI 助手、多模型路由与 RAG 系统，结合提示词缓存与实时成本控制。',
-      offerBtn: '咨询 AI 定制开发 →',
+      offerTag: '自托管开源大模型 · 节省 50–80% 成本',
+      offerTitle: 'Token API 账单过高？在云端 GPU 上直接部署 DeepSeek / Qwen / Llama',
+      offerDesc: '使用 RunPod 按秒计费的无服务器 GPU 运行开源模型，或领取 $200 云服务器免费额度部署你的 AI 后端。',
+      offerBtn: '使用 RunPod GPU →',
+      offerSecondary: '领取 $200 云额度 →',
       offerUrl: '/dev/?utm_source=ai_pricing_zh#hire',
-      offerSecondary: '检测 AI 网络 (/check)',
       offerSecondaryUrl: '/check/zh/'
     },
     es: {
@@ -71,12 +71,12 @@
       apiBtn: 'API →',
       themeLight: 'Cambiar a tema claro',
       themeDark: 'Cambiar a tema oscuro',
-      offerTag: 'Optimización de costes de IA',
-      offerTitle: 'Reduce tu factura de API LLM entre un 40% y un 70% con enrutamiento inteligente',
-      offerDesc: 'Desarrollamos chatbots, agentes de IA y routers multimodelo con caché de prompts y control de presupuesto.',
-      offerBtn: 'Hablar sobre proyecto IA →',
+      offerTag: 'Auto-hospeda LLMs y ahorra 50–80%',
+      offerTitle: '¿Factura alta en APIs? Ejecuta DeepSeek, Qwen o Llama en GPUs en la nube',
+      offerDesc: 'Despliega GPUs serverless por segundo en RunPod o lanza tu servidor de IA con $200 de crédito gratis en DigitalOcean.',
+      offerBtn: 'Probar GPU en RunPod →',
+      offerSecondary: 'Obtener $200 crédito →',
       offerUrl: '/dev/?utm_source=ai_pricing_es#hire',
-      offerSecondary: 'Test de red para IA (/check)',
       offerSecondaryUrl: '/check/es/'
     },
     ru: {
@@ -93,12 +93,12 @@
       apiBtn: 'API →',
       themeLight: 'Включить светлую тему',
       themeDark: 'Включить тёмную тему',
-      offerTag: 'Оптимизация расходов на ИИ',
-      offerTitle: 'Снизьте бюджет на LLM API на 40–70% за счёт маршрутизации моделей и кэша',
-      offerDesc: 'Проектируем ИИ-ботов, агентов и мультимодельные роутеры с кэшированием промптов, проверкой фактов и резервными моделями.',
-      offerBtn: 'Обсудить ИИ-проект →',
+      offerTag: 'Свои GPU для LLM · экономия 50–80%',
+      offerTitle: 'Высокий чек на токен-API? Запустите DeepSeek, Qwen или Llama на облачных GPU',
+      offerDesc: 'Аренда GPU с посекундной тарификацией на RunPod для open-source моделей или $200 бесплатного кредита на облачный сервер DigitalOcean.',
+      offerBtn: 'Запустить GPU на RunPod →',
+      offerSecondary: 'Получить $200 на сервер →',
       offerUrl: '/dev/ru/?utm_source=ai_pricing_ru#hire',
-      offerSecondary: 'Проверка сети для ИИ (/check)',
       offerSecondaryUrl: '/check/'
     }
   };
@@ -288,6 +288,16 @@
   function renderOfferSlot() {
     var slot = $('pricingOfferSlot');
     if (!slot) return;
+    var urls = (window.AF_OFFERS && window.AF_OFFERS.PARTNER_URLS) || {};
+    var gpuUrl = urls.cloud_gpu_ref || T.offerUrl;
+    var doUrl = urls.digitalocean_ref || T.offerSecondaryUrl;
+    var gpuExt = !!urls.cloud_gpu_ref;
+    var doExt = !!urls.digitalocean_ref;
+    var gpuRel = gpuExt ? ' rel="sponsored noopener noreferrer" target="_blank"' : '';
+    var doRel = doExt ? ' rel="sponsored noopener noreferrer" target="_blank"' : '';
+    var pOfferId = gpuExt ? ('runpod_gpu_' + LANG) : ('ai_opt_' + LANG);
+    var sOfferId = doExt ? ('digitalocean_ai_' + LANG) : ('ai_to_check_' + LANG);
+
     slot.hidden = false;
     slot.innerHTML =
       '<div class="offer-card" data-slot="ai_pricing_bottom">' +
@@ -297,20 +307,20 @@
           '<p class="offer-desc">' + esc(T.offerDesc) + '</p>' +
         '</div>' +
         '<div class="offer-actions">' +
-          '<a class="btn btn-ok offer-primary" href="' + esc(T.offerUrl) + '">' + esc(T.offerBtn) + '</a>' +
-          '<a class="btn btn-ghost offer-secondary" href="' + esc(T.offerSecondaryUrl) + '">' + esc(T.offerSecondary) + '</a>' +
+          '<a class="btn btn-ok offer-primary" href="' + esc(gpuUrl) + '"' + gpuRel + '>' + esc(T.offerBtn) + '</a>' +
+          '<a class="btn btn-ghost offer-secondary" href="' + esc(doUrl) + '"' + doRel + '>' + esc(T.offerSecondary) + '</a>' +
         '</div>' +
       '</div>';
 
     if (window.AF_OFFERS && window.AF_OFFERS.track) {
-      window.AF_OFFERS.track('view', 'ai_pricing_bottom', 'ai_opt_' + LANG, { lang: LANG });
+      window.AF_OFFERS.track('view', 'ai_pricing_bottom', pOfferId, { lang: LANG });
       var p = slot.querySelector('.offer-primary');
       if (p) p.addEventListener('click', function () {
-        window.AF_OFFERS.track('click', 'ai_pricing_bottom', 'ai_opt_' + LANG, { lang: LANG });
+        window.AF_OFFERS.track('click', 'ai_pricing_bottom', pOfferId, { lang: LANG });
       });
       var s = slot.querySelector('.offer-secondary');
       if (s) s.addEventListener('click', function () {
-        window.AF_OFFERS.track('click', 'ai_pricing_bottom', 'ai_to_check_' + LANG, { lang: LANG });
+        window.AF_OFFERS.track('click', 'ai_pricing_bottom', sOfferId, { lang: LANG });
       });
     }
   }
