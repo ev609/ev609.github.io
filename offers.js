@@ -36,8 +36,19 @@
     tbank_broker_ref: '',
     finam_broker_ref: '',
     alfa_broker_ref: '',
-    portfolio_sub_url: ''
+    portfolio_sub_url: 'https://t.me/alfafond_ru',
+    // Публичные Telegram-каналы с ежедневными авто-обзорами
+    telegram_en_url: 'https://t.me/alfafond_markets',
+    telegram_ru_url: 'https://t.me/alfafond_ru'
   };
+
+  function telegramChannel(lang) {
+    var l = (lang || document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+    if (l === 'ru') {
+      return { href: PARTNER_URLS.telegram_ru_url || 'https://t.me/alfafond_ru', handle: '@alfafond_ru', id: 'tg_alfafond_ru' };
+    }
+    return { href: PARTNER_URLS.telegram_en_url || 'https://t.me/alfafond_markets', handle: '@alfafond_markets', id: 'tg_alfafond_markets' };
+  }
 
   function aiModelUrl(modelId) {
     if (PARTNER_URLS.openrouter_ref) {
@@ -360,6 +371,35 @@
     }
   }
 
+  function wireFooterTelegram() {
+    try {
+      var nav = document.querySelector('.af-foot-nav');
+      if (!nav) return;
+      var l = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+      if (['ru', 'en', 'zh', 'es'].indexOf(l) === -1) l = 'en';
+      var ch = telegramChannel(l);
+      var existing = nav.querySelector('a[href*="t.me/"]');
+      var link = existing;
+      if (!link) {
+        link = document.createElement('a');
+        link.href = ch.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Telegram';
+        nav.appendChild(link);
+      }
+      link.addEventListener('click', function () {
+        track('click', 'footer_telegram', ch.id, { lang: l });
+      });
+    } catch (e) { /* no-op */ }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', wireFooterTelegram);
+  } else {
+    wireFooterTelegram();
+  }
+
   window.AF_OFFERS = {
     PARTNER_URLS: PARTNER_URLS,
     track: track,
@@ -368,6 +408,7 @@
     exchangeTradeUrl: exchangeTradeUrl,
     aiModelUrl: aiModelUrl,
     ruBrokerUrl: ruBrokerUrl,
+    telegramChannel: telegramChannel,
     renderCheckOffer: renderCheckOffer
   };
 })();

@@ -33,6 +33,7 @@
       next8h: 'Next 8h UTC',
       refreshing: 'Refreshing…',
       refresh: 'Refresh',
+      tgBtn: 'Telegram · Daily',
       allExchanges: 'All exchanges',
       shown: function (n, total) { return 'Showing ' + n + ' of ' + total; },
       stratCarry: 'Short Perp',
@@ -74,6 +75,7 @@
       next8h: '下次 8h 结算',
       refreshing: '刷新中…',
       refresh: '刷新',
+      tgBtn: 'Telegram 每日播报',
       allExchanges: '全部交易所',
       shown: function (n, total) { return '显示 ' + n + ' / ' + total + ' 条'; },
       stratCarry: '做空合约',
@@ -115,6 +117,7 @@
       next8h: 'Próximo ciclo 8h UTC',
       refreshing: 'Actualizando…',
       refresh: 'Actualizar',
+      tgBtn: 'Telegram diario',
       allExchanges: 'Todos los exchanges',
       shown: function (n, total) { return 'Mostrando ' + n + ' de ' + total; },
       stratCarry: 'Short Perp',
@@ -156,6 +159,7 @@
       next8h: 'До 8h UTC',
       refreshing: 'Обновляем…',
       refresh: 'Обновить',
+      tgBtn: 'Telegram · Обзоры',
       allExchanges: 'Все биржи',
       shown: function (n, total) { return 'Показано ' + n + ' из ' + total; },
       stratCarry: 'Шорт перп',
@@ -636,7 +640,25 @@
     });
 
     var btnRef = $('btnRefresh');
-    if (btnRef) btnRef.addEventListener('click', function () { load(true); });
+    if (btnRef) {
+      btnRef.addEventListener('click', function () { load(true); });
+      var meta = btnRef.parentElement;
+      if (meta && !meta.querySelector('.fund-tg-btn') && window.AF_OFFERS && window.AF_OFFERS.telegramChannel) {
+        var ch = window.AF_OFFERS.telegramChannel(LANG);
+        var tg = document.createElement('a');
+        tg.className = 'btn btn-ghost fund-tg-btn';
+        tg.href = ch.href;
+        tg.target = '_blank';
+        tg.rel = 'noopener noreferrer';
+        tg.textContent = T.tgBtn;
+        tg.addEventListener('click', function () {
+          if (window.AF_OFFERS && window.AF_OFFERS.track) {
+            window.AF_OFFERS.track('click', 'funding_tg', ch.id, { lang: LANG });
+          }
+        });
+        meta.appendChild(tg);
+      }
+    }
 
     // Делегированный трекинг кликов по кнопкам бирж в таблице
     var tbody = $('fundingBody');
