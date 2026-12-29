@@ -2,6 +2,7 @@
  * Подключается ПОСЛЕ depth.css и tokens.css, чтобы корректно переопределять токены светлой темы. */
 
 :root {
+  color-scheme: dark;
   --warn-dim: rgba(224,162,60,.14);
   --bad-dim: rgba(224,103,91,.15);
 }
@@ -131,7 +132,8 @@ html[data-theme="light"] .shared-banner{border-color:rgba(21,128,61,.32)}
 .hist-ctrl{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.68rem;color:var(--dim)}
 .link-btn{background:none;border:0;color:var(--dim);font-family:var(--mono);font-size:.68rem;cursor:pointer;text-decoration:underline}
 .link-btn:hover{color:var(--txt)}
-.hist-list{list-style:none;max-height:170px;overflow-y:auto;display:grid;gap:6px}
+.hist-list{list-style:none;max-height:196px;overflow-y:auto;display:grid;gap:6px;scrollbar-width:none;-ms-overflow-style:none}
+.hist-list::-webkit-scrollbar{display:none}
 .hist-list li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;
   padding:7px 0;border-top:1px solid var(--line)}
 .hist-list li:first-child{border-top:0;padding-top:0}
@@ -213,7 +215,7 @@ h2.sec-h{font-family:var(--disp);font-weight:600;font-size:clamp(1.3rem,2.6vw,1.
 .filter-pills button{background:none;border:0;color:var(--sub);font-family:var(--mono);font-size:.72rem;padding:6px 11px;border-radius:6px;cursor:pointer}
 .filter-pills button.on{background:var(--ok-dim);color:var(--ok)}
 
-.tbl-wrap{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--card)}
+.tbl-wrap{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--card);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
 table{width:100%;border-collapse:collapse;font-size:.84rem}
 th{text-align:left;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--dim);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -264,6 +266,7 @@ details p{font-size:.86rem;color:var(--sub);margin-top:10px;line-height:1.6}
  * Светлая тема — html[data-theme="light"] (выверенный WCAG AA контраст)
  * ============================================================================ */
 html[data-theme="light"] {
+  color-scheme: light;
   --bg: #f6f7f9;
   --bg2: #eef1f5;
   --card: #ffffff;
@@ -326,6 +329,7 @@ html[data-theme="light"] .filter-pills { background: rgba(15,23,42,.04); }
 html[data-theme="light"] .cmd-line { background: #eef1f5; }
 html[data-theme="light"] .finding.bad { border-color: rgba(185,28,28,.26); }
 html[data-theme="light"] .finding p.f-fix { background: rgba(15,23,42,.035); }
+html[data-theme="light"] .tbl-wrap { scrollbar-color: rgba(15,23,42,.18) transparent; }
 html[data-theme="light"] .tab-btn.on {
   border-color: rgba(21,128,61,.45);
   background: radial-gradient(420px 140px at 90% 0%, rgba(21,128,61,.08), transparent 70%), #ffffff;
