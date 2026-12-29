@@ -254,8 +254,9 @@ h2.sec-h{font-family:var(--disp);font-weight:600;font-size:clamp(1.28rem,2.4vw,1
 .kpi-card b{font-family:var(--disp);font-weight:700;font-size:1.65rem;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--txt)}
 .kpi-card b.ok{color:var(--ok)}
 .kpi-card small{font-size:.76rem;color:var(--dim)}
-.rating-search{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-family:var(--body);font-size:.82rem;min-width:210px}
+.rating-search{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-family:var(--body);font-size:.82rem;min-width:210px;max-width:100%}
 .rating-search:focus{outline:none;border-color:var(--ok)}
+@media(max-width:560px){.rating-search{min-width:0;flex:1 1 180px}}
 .score-pill{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:26px;padding:0 8px;border-radius:8px;font-family:var(--mono);font-weight:600;font-size:.78rem;font-variant-numeric:tabular-nums}
 .score-pill.ok{background:var(--ok-dim);color:var(--ok)}
 .score-pill.warn{background:var(--warn-dim);color:var(--warn)}
@@ -298,7 +299,9 @@ h2.sec-h{font-family:var(--disp);font-weight:600;font-size:clamp(1.28rem,2.4vw,1
 .badges{display:flex;gap:5px;flex-wrap:wrap}
 
 .tbl-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
-.filter-pills button{height:28px;padding:0 12px;font-size:.78rem}
+.filter-pills{max-width:100%;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.filter-pills::-webkit-scrollbar{display:none}
+.filter-pills button{height:28px;padding:0 12px;font-size:.78rem;flex-shrink:0}
 
 .tbl-wrap{margin-top:12px;border:1px solid var(--line);border-radius:14px;max-height:70vh;overflow:auto;background:var(--card);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
 table{width:100%;border-collapse:collapse;font-size:.84rem}
