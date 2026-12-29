@@ -164,19 +164,17 @@ section.block{margin-top:44px}
 h2.sec-h{font-family:var(--disp);font-weight:600;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.15;letter-spacing:-.02em}
 .sec-sub{color:var(--sub);font-size:.88rem;margin-top:8px;max-width:68ch}
 
-.findings{display:grid;gap:10px;margin-top:18px}
-.finding{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:15px 18px}
-.finding.ok{border-left-color:var(--ok)}
-.finding.warn{border-left-color:var(--warn)}
-.finding.bad{border-left-color:var(--bad)}
+.findings{display:grid;gap:12px;margin-top:18px}
+.finding{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.finding.bad{border-color:rgba(224,103,91,.32)}
 .f-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .f-head b{font-family:var(--disp);font-weight:600;font-size:.95rem;color:var(--txt)}
-.f-pen{font-family:var(--mono);font-size:.76rem;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.f-pen{font-family:var(--mono);font-size:.76rem;padding:2px 9px;border-radius:99px;flex-shrink:0;white-space:nowrap}
 .f-pen.ok{background:var(--ok-dim);color:var(--ok)}
 .f-pen.warn{background:var(--warn-dim);color:var(--warn)}
 .f-pen.bad{background:var(--bad-dim);color:var(--bad)}
 .finding p{font-size:.86rem;color:var(--sub);margin-top:6px}
-.finding p.f-fix{color:var(--txt);font-size:.84rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.finding p.f-fix{color:var(--txt);font-size:.84rem;margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03)}
 .finding p.f-fix b{color:var(--ok);font-weight:500}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
@@ -326,6 +324,8 @@ html[data-theme="light"] .term-chip { background: #f8fafc; }
 html[data-theme="light"] .os-tabs,
 html[data-theme="light"] .filter-pills { background: rgba(15,23,42,.04); }
 html[data-theme="light"] .cmd-line { background: #eef1f5; }
+html[data-theme="light"] .finding.bad { border-color: rgba(185,28,28,.26); }
+html[data-theme="light"] .finding p.f-fix { background: rgba(15,23,42,.035); }
 html[data-theme="light"] .tab-btn.on {
   border-color: rgba(21,128,61,.45);
   background: radial-gradient(420px 140px at 90% 0%, rgba(21,128,61,.08), transparent 70%), #ffffff;
