@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Live SVG Price Badges: Cloud GPU, LLM API &amp; Funding Rates · AlfaFond</title>
+<meta name="description" content="Embed real-time SVG price badges for NVIDIA H100/A100/RTX 4090 cloud GPUs, OpenAI/Claude/DeepSeek LLM APIs, and crypto perpetual funding rates into GitHub READMEs, docs, and blogs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfafond.com/widgets/">
+<meta property="og:title" content="Free Live SVG Price Badges: Cloud GPU, LLM API &amp; Funding Rates · AlfaFond">
+<meta property="og:description" content="Zero-JS live SVG badges auto-updated from RunPod, Vast.ai, OpenRouter, and 5 crypto perp exchanges — 1-click Markdown and HTML embed snippets.">
+<meta property="og:image" content="https://alfafond.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alfafond.com/assets/og-en.png">
+<link rel="canonical" href="https://alfafond.com/widgets/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AlfaFond Live SVG Price Badges Builder",
+  "url": "https://alfafond.com/widgets/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "description": "Free live SVG badge builder for embedding real-time cloud GPU rental rates, LLM API token pricing, and crypto perpetual funding APR into GitHub READMEs and documentation."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do these live SVG badges work inside GitHub READMEs and Notion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — every badge is served as a pure static-compatible image/svg+xml response with zero inline JavaScript, so it renders safely in GitHub README.md, GitLab, Notion, Linear, Substack, and static HTML blogs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often do badge prices update?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cloud GPU badges sync from RunPod and Vast.ai every 15 minutes, LLM API badges sync from OpenRouter every 30 minutes, and crypto perpetual funding badges sync across 5 CEX/DEX venues every 60 seconds via Cloudflare Edge cache."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there API keys, rate limits, or tracking cookies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — badges are completely free, require no API keys, set zero cookies, and run behind Cloudflare Workers edge caching for low-latency global delivery."
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234ae39e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2325b876%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2230.5%22%20height%3D%2230.5%22%20rx%3D%227.25%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.22%29%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%208.5H12L16.5%2023.5H13.7L12.75%2020.1H9.25L8.3%2023.5H5.5L10%208.5ZM11%2012.1L9.8%2017.6H12.2L11%2012.1Z%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20d%3D%22M18.2%208.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<link rel="stylesheet" href="/depth.css?v=5">
+<link rel="stylesheet" href="/tokens.css?v=2">
+<link rel="stylesheet" href="/check/check.css?v=18">
+<link rel="stylesheet" href="/funding/funding.css?v=4">
+<link rel="stylesheet" href="/widgets/widgets.css?v=1">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="logo">
+      <a href="/">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g1)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg>
+        <span>ALFAFOND</span>
+        <span class="path">/widgets</span>
+      </a>
+    </div>
+    <div class="bar-right">
+      <nav aria-label="Navigation">
+        <a href="/gpu-pricing/">GPU Cloud</a><a href="/ai-pricing/">AI Pricing</a><a href="/funding/">Funding</a><a href="/widgets/" class="on">Live Badges</a><a href="/check/en/">Net check</a>
+      </nav>
+      <a class="mob-link" href="/gpu-pricing/">GPU Cloud</a>
+      <button id="btnTheme" type="button" class="theme-btn" aria-label="Switch to light theme" title="Switch to light theme"></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">Free live SVG badges · zero JS · edge-cached on Cloudflare</div>
+    <h1>Embed live <span class="ok">GPU, LLM &amp; funding</span> badges</h1>
+    <p class="lead">Drop auto-updating price badges into your <b>GitHub README, documentation, Notion workspace, or newsletter</b>. Backed 100% by real public APIs (RunPod, Vast.ai, OpenRouter, and 5 perp exchanges) with zero keys and zero cookies.</p>
+
+    <div class="wg-hero-strip">
+      <div class="wg-strip-badges" aria-label="Live SVG badge examples">
+        <a href="/gpu-pricing/h100/"><img src="https://alfafond-gpu-pricing.9690000.workers.dev/badge?gpu=H100" alt="H100 Live Cloud GPU Price"></a>
+        <a href="/ai-pricing/deepseek-api-pricing/"><img src="https://alfafond-ai-pricing.9690000.workers.dev/badge?model=deepseek/deepseek-chat" alt="DeepSeek V3 Live API Price"></a>
+        <a href="/funding/btc/"><img src="https://alfafond-funding.9690000.workers.dev/badge?coin=BTC" alt="BTC Live Funding Rate"></a>
+      </div>
+      <button id="btnCopyStrip" type="button" class="btn btn-ok" style="height:34px;padding:0 14px;font-size:.8rem">Copy 3-badge README strip</button>
+    </div>
+  </header>
+
+  <section class="block wg-stack">
+    <article class="wg-card">
+      <div>
+        <div class="wg-head">
+          <h2 class="wg-title">1. Cloud GPU Hourly Price Badge</h2>
+          <span class="badge">15m sync</span>
+        </div>
+        <p class="wg-desc">Shows the lowest live hourly rental rate across RunPod (Secure &amp; Community) and Vast.ai verified hosts for any of 37 GPUs.</p>
+        <div class="wg-form">
+          <div class="wg-field">
+            <label for="gpuSelect">GPU Model</label>
+            <select id="gpuSelect">
+              <option value="H100 SXM" selected>H100 SXM (80 GB)</option>
+              <option value="H100 PCIe">H100 PCIe (80 GB)</option>
+              <option value="A100 PCIe">A100 PCIe (80 GB)</option>
+              <option value="RTX 4090">RTX 4090 (24 GB)</option>
+              <option value="RTX 5090">RTX 5090 (32 GB)</option>
+              <option value="B200">B200 (180 GB)</option>
+              <option value="L40S">L40S (48 GB)</option>
+            </select>
+          </div>
+          <div class="wg-field">
+            <label for="gpuLabel">Custom Label (optional)</label>
+            <input id="gpuLabel" type="text" maxlength="36" placeholder="Leave blank for default GPU + VRAM">
+          </div>
+        </div>
+        <div class="wg-preview-box">
+          <img id="gpuBadgeImg" src="https://alfafond-gpu-pricing.9690000.workers.dev/badge?gpu=H100%20SXM" alt="H100 SXM Live Cloud GPU Price">
+          <a id="gpuBadgeLink" class="wg-preview-link" href="https://alfafond.com/gpu-pricing/h100/">Open live GPU page →</a>
+        </div>
+      </div>
+
+      <div class="wg-code-col">
+        <div class="wg-code-top">
+          <div class="seg filter-pills" role="group" aria-label="GPU badge format">
+            <button type="button" class="on" data-gpu-fmt="md" aria-pressed="true">Markdown</button>
+            <button type="button" data-gpu-fmt="html" aria-pressed="false">HTML</button>
+            <button type="button" data-gpu-fmt="url" aria-pressed="false">SVG URL</button>
+          </div>
+          <button id="btnCopyGpu" type="button" class="btn btn-ok" style="height:32px;padding:0 13px;font-size:.78rem">Copy snippet</button>
+        </div>
+        <pre class="wg-code-pre"><code id="gpuBadgeCode"></code></pre>
+        <div class="wg-meta-row">
+          <span>Source: RunPod GraphQL + Vast.ai Verified</span>
+          <span>GET /badge?gpu=…</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="wg-card">
+      <div>
+        <div class="wg-head">
+          <h2 class="wg-title">2. LLM API Token Price Badge</h2>
+          <span class="badge">30m sync</span>
+        </div>
+        <p class="wg-desc">Displays live per-1M token pricing from OpenRouter's public catalog — either 3:1 blended rate or explicit input / output split.</p>
+        <div class="wg-form">
+          <div class="wg-field">
+            <label for="aiSelect">LLM Model</label>
+            <select id="aiSelect">
+              <option value="deepseek/deepseek-chat" selected>DeepSeek · DeepSeek V3</option>
+              <option value="anthropic/claude-sonnet-4">Anthropic · Claude Sonnet</option>
+              <option value="openai/gpt-4o-mini">OpenAI · GPT-4o Mini</option>
+              <option value="google/gemini-2.5-flash">Google · Gemini 2.5 Flash</option>
+            </select>
+          </div>
+          <div class="wg-row-inline">
+            <div class="seg filter-pills" role="group" aria-label="AI badge metric">
+              <button type="button" class="on" data-ai-mode="blend" aria-pressed="true">3:1 Blended</button>
+              <button type="button" data-ai-mode="io" aria-pressed="false">In / Out Split</button>
+            </div>
+          </div>
+          <div class="wg-field">
+            <label for="aiLabel">Custom Label (optional)</label>
+            <input id="aiLabel" type="text" maxlength="36" placeholder="Leave blank for model name">
+          </div>
+        </div>
+        <div class="wg-preview-box">
+          <img id="aiBadgeImg" src="https://alfafond-ai-pricing.9690000.workers.dev/badge?model=deepseek/deepseek-chat" alt="DeepSeek Live API Price">
+          <a id="aiBadgeLink" class="wg-preview-link" href="https://alfafond.com/ai-pricing/deepseek-api-pricing/">Open live API page →</a>
+        </div>
+      </div>
+
+      <div class="wg-code-col">
+        <div class="wg-code-top">
+          <div class="seg filter-pills" role="group" aria-label="AI badge format">
+            <button type="button" class="on" data-ai-fmt="md" aria-pressed="true">Markdown</button>
+            <button type="button" data-ai-fmt="html" aria-pressed="false">HTML</button>
+            <button type="button" data-ai-fmt="url" aria-pressed="false">SVG URL</button>
+          </div>
+          <button id="btnCopyAi" type="button" class="btn btn-ok" style="height:32px;padding:0 13px;font-size:.78rem">Copy snippet</button>
+        </div>
+        <pre class="wg-code-pre"><code id="aiBadgeCode"></code></pre>
+        <div class="wg-meta-row">
+          <span>Source: OpenRouter Live Public Catalog</span>
+          <span>GET /badge?model=…&amp;mode=blend|io</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="wg-card">
+      <div>
+        <div class="wg-head">
+          <h2 class="wg-title">3. Crypto Perpetual Funding Rate Badge</h2>
+          <span class="badge">60s sync</span>
+        </div>
+        <p class="wg-desc">Live annualized funding APR (emerald for positive, crimson for negative) or cross-exchange arbitrage spread across Gate, KuCoin, MEXC, Hyperliquid &amp; dYdX.</p>
+        <div class="wg-form">
+          <div class="wg-field">
+            <label for="fundSelect">Coin Ticker</label>
+            <select id="fundSelect">
+              <option value="BTC" selected>BTC Perpetual Funding</option>
+              <option value="ETH">ETH Perpetual Funding</option>
+              <option value="SOL">SOL Perpetual Funding</option>
+              <option value="HYPE">HYPE Perpetual Funding</option>
+              <option value="BNB">BNB Perpetual Funding</option>
+              <option value="DOGE">DOGE Perpetual Funding</option>
+            </select>
+          </div>
+          <div class="wg-row-inline">
+            <div class="seg filter-pills" role="group" aria-label="Funding badge mode">
+              <button type="button" class="on" data-fund-mode="apr" aria-pressed="true">Peak APR</button>
+              <button type="button" data-fund-mode="spread" aria-pressed="false">Arb Spread</button>
+            </div>
+          </div>
+          <div class="wg-field">
+            <label for="fundLabel">Custom Label (optional)</label>
+            <input id="fundLabel" type="text" maxlength="36" placeholder="Leave blank for coin label">
+          </div>
+        </div>
+        <div class="wg-preview-box">
+          <img id="fundBadgeImg" src="https://alfafond-funding.9690000.workers.dev/badge?coin=BTC" alt="BTC Live Funding Rate">
+          <a id="fundBadgeLink" class="wg-preview-link" href="https://alfafond.com/funding/btc/">Open live funding page →</a>
+        </div>
+      </div>
+
+      <div class="wg-code-col">
+        <div class="wg-code-top">
+          <div class="seg filter-pills" role="group" aria-label="Funding badge format">
+            <button type="button" class="on" data-fund-fmt="md" aria-pressed="true">Markdown</button>
+            <button type="button" data-fund-fmt="html" aria-pressed="false">HTML</button>
+            <button type="button" data-fund-fmt="url" aria-pressed="false">SVG URL</button>
+          </div>
+          <button id="btnCopyFund" type="button" class="btn btn-ok" style="height:32px;padding:0 13px;font-size:.78rem">Copy snippet</button>
+        </div>
+        <pre class="wg-code-pre"><code id="fundBadgeCode"></code></pre>
+        <div class="wg-meta-row">
+          <span>Source: 5 live CEX/DEX perpetual feeds</span>
+          <span>GET /badge?coin=…&amp;mode=apr|spread</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="block">
+    <div class="sec-label">02 · Embed FAQ</div>
+    <h2 class="sec-h">Using live badges in GitHub, docs &amp; blogs</h2>
+    <div class="faq">
+      <details open>
+        <summary>Do these live SVG badges work inside GitHub READMEs and Notion?</summary>
+        <p>Yes — every badge is returned as clean <code>image/svg+xml</code> with no inline JavaScript or external font calls, so GitHub Camo, GitLab, Notion, and static sites render them natively.</p>
+      </details>
+      <details>
+        <summary>How often do the numbers refresh?</summary>
+        <p>GPU badges refresh every <b>15 minutes</b> from RunPod &amp; Vast.ai, AI API badges every <b>30 minutes</b> from OpenRouter, and crypto funding badges every <b>60 seconds</b> across 5 CEX/DEX venues.</p>
+      </details>
+      <details>
+        <summary>Are there rate limits or tracking cookies?</summary>
+        <p>No — all badge endpoints run on Cloudflare Workers edge cache with CORS enabled, zero cookies, and no API key required.</p>
+      </details>
+    </div>
+  </section>
+
+  <div id="widgetsOfferSlot" class="offer-slot" style="margin-top:28px" hidden></div>
+</main>
+
+<footer class="af-foot">
+  <div class="wrap">
+    <div class="af-foot-row">
+      <div class="af-foot-brand">
+        <a class="af-foot-logo" href="/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/widgets</span></span></a>
+        <span class="af-foot-copy">© 2026 AlfaFond · free live SVG badges for developers</span>
+      </div>
+      <nav class="af-foot-nav" aria-label="Footer navigation"><a href="/gpu-pricing/">GPU Pricing</a><a href="/ai-pricing/">AI Pricing</a><a href="/funding/">Funding</a><a href="/check/en/">Net check</a><a href="/dev/">Engineering</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/offers.js?v=6"></script>
+<script src="/widgets/widgets.js?v=1"></script>
+<script defer src="/analytics.js?v=2"></script>
+</body>
+</html>

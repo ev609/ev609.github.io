@@ -62,18 +62,52 @@
     }
   }
 
+  var body = document.body;
+  var rawScopeTokens = (body && body.getAttribute('data-gpu-filter')) || '';
+  var scopeTokens = rawScopeTokens
+    .split(',')
+    .map(function (s) { return s.trim().toLowerCase(); })
+    .filter(Boolean);
+  var pageSlug = (body && body.getAttribute('data-page-slug')) || 'all';
+  var scopedKpi = !!(body && body.hasAttribute('data-scoped-kpi'));
+
+  var urlParams = (function () {
+    try { return new URLSearchParams(window.location.search || ''); } catch (e) { return null; }
+  })();
+
+  function initNum(paramKey, attrName, fallback, min, max) {
+    var raw = urlParams && urlParams.get(paramKey);
+    if (raw == null || raw === '') raw = body && body.getAttribute(attrName);
+    var n = Number(raw);
+    if (!Number.isFinite(n)) return fallback;
+    if (min != null && n < min) n = min;
+    if (max != null && n > max) n = max;
+    return n;
+  }
+
   var state = {
     data: null,
     aiModels: [],
-    gpuClass: 'all',     // 'all' | 'datacenter' | 'workstation' | 'consumer'
-    minVram: 0,
-    query: '',
-    hoursMo: 176,        // 8h/day * 22 workdays default
-    gpuCount: 1,
-    apiBillMo: 1500,
+    scopeTokens: scopeTokens,
+    scopeActive: scopeTokens.length > 0,
+    gpuClass: (urlParams && urlParams.get('class')) || (body && body.getAttribute('data-gpu-class')) || 'all',
+    minVram: initNum('vram', 'data-min-vram', 0, 0, 512),
+    query: (urlParams && urlParams.get('q')) || '',
+    hoursMo: initNum('hours', 'data-hours', 176, 1, 744),
+    gpuCount: initNum('gpus', 'data-gpu-count', 1, 1, 8),
+    apiBillMo: initNum('bill', 'data-api-bill', 1500, 0, 1000000),
     sortCol: 'bestHourly',
     sortDir: 'asc'
   };
+
+  function matchesScope(g) {
+    if (!state.scopeActive || !state.scopeTokens.length) return true;
+    var hay = (g.name + ' ' + g.llmFit + ' ' + g.vramGb + 'gb').toLowerCase();
+    for (var i = 0; i < state.scopeTokens.length; i++) {
+      if (hay.indexOf(state.scopeTokens[i]) !== -1) return true;
+    }
+    return false;
+  }
 
   function calcMonthly(g) {
     var hrs = Math.max(1, Number(state.hoursMo) || 176);
@@ -103,6 +137,54 @@
 
   function renderKpis() {
     if (!state.data || !state.data.summary) return;
+    if (scopedKpi) {
+      var all = state.data.gpus || [];
+      var subset = all.filter(function (g) {
+        if (!matchesScope(g)) return false;
+        if (state.minVram > 0 && g.vramGb < state.minVram) return false;
+        return true;
+      });
+      if (!subset.length) subset = all;
+
+      var best = subset.slice().sort(function (a, b) { return a.bestHourly - b.bestHourly; })[0];
+      var rpCandidates = subset
+        .map(function (g) {
+          var vals = [g.runpodSecure, g.runpodCommunity].filter(function (x) { return typeof x === 'number' && x > 0; });
+          return vals.length ? { gpu: g, px: Math.min.apply(null, vals) } : null;
+        })
+        .filter(Boolean)
+        .sort(function (a, b) { return a.px - b.px; });
+      var bestRp = rpCandidates[0] || null;
+      var vastCandidates = subset
+        .filter(function (g) { return typeof g.vastMin === 'number' && g.vastMin > 0; })
+        .sort(function (a, b) { return a.vastMin - b.vastMin; });
+      var bestVast = vastCandidates[0] || null;
+
+      var k1 = $('kpiScopeBest'), k1s = $('kpiScopeBestSub');
+      var k2 = $('kpiScopeRunpod'), k2s = $('kpiScopeRunpodSub');
+      var k3 = $('kpiScopeVast'), k3s = $('kpiScopeVastSub');
+      var k4 = $('kpiScopeMonthly'), k4s = $('kpiScopeMonthlySub');
+
+      if (k1 && best) {
+        k1.textContent = fmtHr(best.bestHourly) + '/hr';
+        if (k1s) k1s.textContent = best.name + ' · ' + best.vramGb + ' GB VRAM';
+      }
+      if (k2) {
+        k2.textContent = bestRp ? fmtHr(bestRp.px) + '/hr' : '—';
+        if (k2s) k2s.textContent = bestRp ? bestRp.gpu.name + ' (RunPod live)' : 'No active RunPod tier';
+      }
+      if (k3) {
+        k3.textContent = bestVast ? fmtHr(bestVast.vastMin) + '/hr' : '—';
+        if (k3s) k3s.textContent = bestVast ? bestVast.name + ' · ' + (bestVast.vastOffers || 1) + ' verified hosts' : 'No active Vast.ai host';
+      }
+      if (k4 && best) {
+        var estMo = calcMonthly(best);
+        k4.textContent = fmtUsd(estMo) + '/mo';
+        if (k4s) k4s.textContent = state.gpuCount + '× · ' + state.hoursMo + 'h/mo · ' + best.name;
+      }
+      return;
+    }
+
     var s = state.data.summary;
     var e1 = $('kpiH100');
     var e1s = $('kpiH100Sub');
@@ -146,6 +228,7 @@
     var all = state.data.gpus || [];
     var q = state.query.trim().toLowerCase();
     var filtered = all.filter(function (g) {
+      if (!matchesScope(g)) return false;
       if (state.gpuClass !== 'all' && g.gpuClass !== state.gpuClass) return false;
       if (state.minVram > 0 && g.vramGb < state.minVram) return false;
       if (q && (g.name + ' ' + g.llmFit + ' ' + g.gpuClass).toLowerCase().indexOf(q) === -1) return false;
@@ -264,7 +347,7 @@
           .slice(0, 20);
         if (!picked.length) return;
         state.aiModels = picked;
-        var html = '<option value="">Fill API bill from live model (100M tok/mo)…</option>';
+        var html = '<option value="">Pick live LLM API (100M tok/mo)…</option>';
         picked.forEach(function (m) {
           var mo100 = Math.round(75 * m.inPer1M + 25 * m.outPer1M);
           html += '<option value="' + esc(mo100) + '">' + esc(m.providerName + ' · ' + m.name + ' (~$' + mo100 + '/mo)') + '</option>';
@@ -305,7 +388,58 @@
       });
   }
 
+  function buildShareUrl() {
+    var base = window.location.origin + window.location.pathname;
+    var p = new URLSearchParams();
+    if (state.hoursMo !== 176) p.set('hours', String(state.hoursMo));
+    if (state.gpuCount !== 1) p.set('gpus', String(state.gpuCount));
+    if (state.apiBillMo !== 1500) p.set('bill', String(state.apiBillMo));
+    if (state.minVram > 0) p.set('vram', String(state.minVram));
+    if (state.gpuClass !== 'all') p.set('class', state.gpuClass);
+    if (state.query.trim()) p.set('q', state.query.trim());
+    var qs = p.toString();
+    return qs ? base + '?' + qs : base;
+  }
+
+  function syncInitialInputs() {
+    var hrsEl = $('hoursInput');
+    if (hrsEl) hrsEl.value = String(state.hoursMo);
+    document.querySelectorAll('[data-hours-preset]').forEach(function (b) {
+      var on = Number(b.getAttribute('data-hours-preset')) === state.hoursMo;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var cntEl = $('gpuCountSelect');
+    if (cntEl) cntEl.value = String(state.gpuCount);
+    var apiEl = $('apiBillInput');
+    if (apiEl) apiEl.value = String(state.apiBillMo);
+    var vramSel = $('vramSelect');
+    if (vramSel) vramSel.value = String(state.minVram);
+    var searchEl = $('gpuSearch');
+    if (searchEl && state.query) searchEl.value = state.query;
+    document.querySelectorAll('[data-gpu-class]').forEach(function (b) {
+      var on = (b.getAttribute('data-gpu-class') || 'all') === state.gpuClass;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function wireControls() {
+    syncInitialInputs();
+
+    var scopeBtn = $('btnScopeToggle');
+    if (scopeBtn && state.scopeTokens.length) {
+      scopeBtn.addEventListener('click', function () {
+        state.scopeActive = !state.scopeActive;
+        scopeBtn.classList.toggle('off', !state.scopeActive);
+        scopeBtn.textContent = state.scopeActive
+          ? (scopeBtn.getAttribute('data-label-on') || 'Filtered view · Show all GPUs')
+          : (scopeBtn.getAttribute('data-label-off') || 'Showing all GPUs · Filter back');
+        renderKpis();
+        renderTable();
+      });
+    }
+
     document.querySelectorAll('[data-hours-preset]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.hoursMo = Number(btn.getAttribute('data-hours-preset') || 176);
@@ -316,6 +450,7 @@
           b.classList.toggle('on', on);
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        if (scopedKpi) renderKpis();
         renderTable();
       });
     });
@@ -323,12 +458,17 @@
     var hrsEl = $('hoursInput');
     if (hrsEl) hrsEl.addEventListener('input', function () {
       var v = Number(hrsEl.value);
-      if (Number.isFinite(v) && v >= 1) { state.hoursMo = Math.min(744, v); renderTable(); }
+      if (Number.isFinite(v) && v >= 1) {
+        state.hoursMo = Math.min(744, v);
+        if (scopedKpi) renderKpis();
+        renderTable();
+      }
     });
 
     var cntEl = $('gpuCountSelect');
     if (cntEl) cntEl.addEventListener('change', function () {
       state.gpuCount = Number(cntEl.value) || 1;
+      if (scopedKpi) renderKpis();
       renderTable();
     });
 
@@ -363,6 +503,7 @@
     var vramSel = $('vramSelect');
     if (vramSel) vramSel.addEventListener('change', function () {
       state.minVram = Number(vramSel.value) || 0;
+      if (scopedKpi) renderKpis();
       renderTable();
     });
 
@@ -386,6 +527,26 @@
     if (btnRef) {
       btnRef.addEventListener('click', function () { load(true); });
       var meta = btnRef.parentElement;
+      if (meta && !meta.querySelector('.gpu-copy-link')) {
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-ghost gpu-copy-link';
+        copyBtn.style.cssText = 'height:32px;padding:0 12px;font-size:.78rem';
+        copyBtn.textContent = 'Copy link';
+        copyBtn.addEventListener('click', function () {
+          var shareUrl = buildShareUrl();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function () {
+              copyBtn.textContent = 'Copied!';
+              setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 1600);
+            }).catch(function () {});
+          }
+          if (window.AF_OFFERS && window.AF_OFFERS.track) {
+            window.AF_OFFERS.track('click', 'gpu_share_link', pageSlug, { lang: 'en' });
+          }
+        });
+        meta.appendChild(copyBtn);
+      }
       if (meta && !meta.querySelector('.fund-tg-btn') && window.AF_OFFERS && window.AF_OFFERS.telegramChannel) {
         var ch = window.AF_OFFERS.telegramChannel('en');
         var tg = document.createElement('a');

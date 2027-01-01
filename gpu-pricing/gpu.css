@@ -116,7 +116,38 @@ html[data-theme="light"] .vram-pill.dc {
 }
 
 .gpu-api-ref select {
-  max-width: 280px;
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gpu-scope-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 99px;
+  border: 1px solid rgba(62, 207, 142, .35);
+  background: var(--ok-dim);
+  color: var(--ok);
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s;
+}
+
+.gpu-scope-pill:hover {
+  background: rgba(62, 207, 142, .22);
+}
+
+.gpu-scope-pill.off {
+  border-color: var(--line);
+  background: var(--surface-soft);
+  color: var(--sub);
 }
 
 @media (max-width: 640px) {

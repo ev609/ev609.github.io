@@ -78,7 +78,7 @@
 <link rel="stylesheet" href="/check/check.css?v=18">
 <link rel="stylesheet" href="/funding/funding.css?v=4">
 <link rel="stylesheet" href="/ai-pricing/pricing.css?v=1">
-<link rel="stylesheet" href="/gpu-pricing/gpu.css?v=1">
+<link rel="stylesheet" href="/gpu-pricing/gpu.css?v=2">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -125,13 +125,18 @@
       <div class="kpi-card"><span>Best $/GB VRAM</span><b id="kpiBestVram">—</b><small id="kpiBestVramSub">hourly cost per GB</small></div>
     </div>
 
-    <div class="seo-links-row" aria-label="Related AI cost tools">
-      <span class="seo-links-label">Compare APIs:</span>
-      <a class="seo-chip" href="/ai-pricing/">All 450+ LLM APIs</a>
-      <a class="seo-chip" href="/ai-pricing/deepseek-api-pricing/">DeepSeek API</a>
-      <a class="seo-chip" href="/ai-pricing/claude-api-pricing/">Claude API</a>
-      <a class="seo-chip" href="/ai-pricing/openai-api-pricing/">OpenAI API</a>
-      <a class="seo-chip" href="/ai-pricing/qwen-api-pricing/">Qwen API</a>
+    <div class="seo-links-row" aria-label="Popular GPU pricing guides">
+      <span class="seo-links-label">GPU guides:</span>
+      <a class="seo-chip on" href="/gpu-pricing/">All 37 GPUs</a>
+      <a class="seo-chip" href="/gpu-pricing/h100/">H100 80GB</a>
+      <a class="seo-chip" href="/gpu-pricing/a100/">A100 80GB/40GB</a>
+      <a class="seo-chip" href="/gpu-pricing/rtx-4090/">RTX 4090 / 5090</a>
+      <a class="seo-chip" href="/gpu-pricing/b200/">B200 / H200</a>
+      <a class="seo-chip" href="/gpu-pricing/l40s/">L40S / 48GB</a>
+      <a class="seo-chip" href="/gpu-pricing/runpod-vs-vast/">RunPod vs Vast.ai</a>
+      <a class="seo-chip" href="/gpu-pricing/deepseek-gpu-cost/">DeepSeek Self-Host</a>
+      <a class="seo-chip" href="/gpu-pricing/llama-70b-gpu-cost/">Llama 70B Cost</a>
+      <a class="seo-chip" href="/widgets/">Live SVG Badges</a>
     </div>
   </header>
 
@@ -165,9 +170,9 @@
       </div>
       <div class="gpu-api-ref">
         <div class="gpu-api-ref-left">
-          <span>Benchmark against a live LLM API (100M tokens/mo, 3:1 mix):</span>
-          <select id="apiBenchSelect" class="fund-select" aria-label="Fill API spend from live OpenRouter model">
-            <option value="">Loading live LLM API benchmarks…</option>
+          <span>Benchmark vs live LLM API (100M tok/mo):</span>
+          <select id="apiBenchSelect" class="fund-select" aria-label="Pick live LLM API spend benchmark">
+            <option value="">Pick live LLM API (100M tok/mo)…</option>
           </select>
         </div>
         <a href="/ai-pricing/" class="badge" style="text-decoration:none">Open full AI API calculator →</a>
@@ -246,13 +251,13 @@
         <a class="af-foot-logo" href="/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/gpu-pricing</span></span></a>
         <span class="af-foot-copy">© 2026 AlfaFond · live RunPod &amp; Vast.ai GPU tracker</span>
       </div>
-      <nav class="af-foot-nav" aria-label="Footer navigation"><a href="/gpu-pricing/">GPU Pricing</a><a href="/ai-pricing/">AI Pricing</a><a href="/funding/">Funding</a><a href="/check/en/">Net check</a><a href="/dev/">Engineering</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
+      <nav class="af-foot-nav" aria-label="Footer navigation"><a href="/gpu-pricing/">GPU Pricing</a><a href="/ai-pricing/">AI Pricing</a><a href="/funding/">Funding</a><a href="/widgets/">Live Badges</a><a href="/check/en/">Net check</a><a href="/dev/">Engineering</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
     </div>
   </div>
 </footer>
 
 <script src="/offers.js?v=6"></script>
-<script src="/gpu-pricing/gpu.js?v=1"></script>
+<script src="/gpu-pricing/gpu.js?v=2"></script>
 <script defer src="/analytics.js?v=2"></script>
 </body>
 </html>

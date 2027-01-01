@@ -1,0 +1,194 @@
+/* AlfaFond /widgets — конструктор живых SVG-бейджей для GitHub README, документации и блогов.
+ * Наследует токены из /tokens.css, /depth.css, /check/check.css и /funding/funding.css.
+ */
+
+.wg-hero-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.wg-strip-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wg-strip-badges img {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
+.wg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wg-card {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.25fr);
+  gap: 20px;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .wg-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.wg-title {
+  font-family: var(--disp);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--txt);
+  letter-spacing: -.015em;
+}
+
+.wg-desc {
+  font-size: .84rem;
+  color: var(--sub);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.wg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wg-field label {
+  font-family: var(--mono);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--dim);
+}
+
+.wg-field select,
+.wg-field input {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--txt);
+  font-family: var(--body);
+  font-size: .84rem;
+}
+
+.wg-field select:focus,
+.wg-field input:focus {
+  outline: none;
+  border-color: var(--ok);
+}
+
+.wg-row-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wg-preview-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.wg-preview-box img {
+  display: block;
+  height: 24px;
+  width: auto;
+  max-width: 100%;
+}
+
+.wg-preview-link {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--ok);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wg-preview-link:hover {
+  text-decoration: underline;
+}
+
+.wg-code-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wg-code-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wg-code-pre {
+  margin: 0;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--txt);
+  font-family: var(--mono);
+  font-size: .75rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.wg-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: .7rem;
+  color: var(--dim);
+}
