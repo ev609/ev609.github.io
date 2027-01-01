@@ -157,6 +157,13 @@
     return '/check/rating/';
   }
 
+  function aiPricingPath(lang) {
+    if (lang === 'zh') return '/ai-pricing/zh/';
+    if (lang === 'es') return '/ai-pricing/es/';
+    if (lang === 'ru') return '/ai-pricing/ru/';
+    return '/ai-pricing/';
+  }
+
   function guidePath(lang) {
     if (lang === 'en') return '/blog/why-chatgpt-and-claude-block-vpns/';
     if (lang === 'zh') return '/blog/zh-chatgpt-claude-vpn/';
@@ -197,14 +204,14 @@
         offerIdFallback: 'en_fix_rating'
       },
       high: {
-        tag: 'Clean route · 24/7 check',
-        title: 'Keep this IP clean: automated monitoring & live provider benchmark',
-        desc: 'Run scheduled checks via CLI/JSON for your team servers or compare your provider against the live benchmark.',
+        tag: 'Clean route · Ready for AI',
+        title: 'Your connection is clean — now cut your AI API & GPU bill',
+        desc: 'Compare live token prices across 450+ OpenAI, Claude, Gemini & DeepSeek models and check when self-hosting on cloud GPUs saves 50%+.',
         ctaPrimaryPartner: 'Enable 24/7 IP monitoring →',
-        ctaPrimaryFallback: 'Try CLI / agent monitoring →',
+        ctaPrimaryFallback: 'Compare AI API & GPU prices →',
         ctaSecondary: 'Live provider rating',
         offerIdPartner: 'en_monitor_partner',
-        offerIdFallback: 'en_monitor_demand_test'
+        offerIdFallback: 'en_clean_to_ai_pricing'
       }
     },
     zh: {
@@ -219,14 +226,14 @@
         offerIdFallback: 'zh_fix_rating'
       },
       high: {
-        tag: '网络已就绪',
-        title: '持续保持纯净 IP：自动化 CLI 监控与实时运营商排行',
-        desc: '使用 CLI/JSON 定时检测团队节点是否进入风控名单，或查看实时全球运营商评分。',
+        tag: '网络已就绪 · 节省 AI 成本',
+        title: '网络纯净可用 — 立即对比 450+ 模型 AI API 与云 GPU 实时价格',
+        desc: '实时对比 OpenAI、Claude、DeepSeek 与 Gemini 百万 Token 价格与 Prompt 缓存折扣，快速算出月度最优方案。',
         ctaPrimaryPartner: '开启 24/7 IP 监控 →',
-        ctaPrimaryFallback: '使用 CLI / Agent 监控 →',
+        ctaPrimaryFallback: '对比 AI API 实时价格 →',
         ctaSecondary: '实时运营商榜单',
         offerIdPartner: 'zh_monitor_partner',
-        offerIdFallback: 'zh_monitor_demand_test'
+        offerIdFallback: 'zh_clean_to_ai_pricing'
       }
     },
     es: {
@@ -241,14 +248,14 @@
         offerIdFallback: 'es_fix_rating'
       },
       high: {
-        tag: 'Conexión lista',
-        title: 'Mantén esta IP limpia: monitoreo CLI y ranking en vivo',
-        desc: 'Automatiza comprobaciones periódicas con CLI/JSON o compara tu proveedor en el ranking global en vivo.',
+        tag: 'Conexión lista · Ahorra en IA',
+        title: 'Tu red está limpia — ahora optimiza tu gasto en APIs de IA y GPUs',
+        desc: 'Compara precios en vivo por millón de tokens en 450+ modelos (OpenAI, Claude, DeepSeek, Gemini) y estima tu presupuesto mensual.',
         ctaPrimaryPartner: 'Activar monitoreo 24/7 →',
-        ctaPrimaryFallback: 'Probar monitoreo CLI / agente →',
+        ctaPrimaryFallback: 'Comparar precios de API IA →',
         ctaSecondary: 'Ranking en vivo',
         offerIdPartner: 'es_monitor_partner',
-        offerIdFallback: 'es_monitor_demand_test'
+        offerIdFallback: 'es_clean_to_ai_pricing'
       }
     }
   };
@@ -321,7 +328,7 @@
       desc: pack.high.desc,
       primary: hasMon
         ? { label: pack.high.ctaPrimaryPartner, href: PARTNER_URLS.en_monitor_saas, external: true, sponsored: true }
-        : { label: pack.high.ctaPrimaryFallback, href: '#agent', external: false, sponsored: false },
+        : { label: pack.high.ctaPrimaryFallback, href: aiPricingPath(l) + '?utm_source=check_clean', external: false, sponsored: false },
       secondary: { label: pack.high.ctaSecondary, href: rUrl, offerId: l + '_high_rating' }
     };
   }

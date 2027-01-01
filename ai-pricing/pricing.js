@@ -264,6 +264,7 @@
       if (state.filter === 'free' && !m.free) return false;
       if (state.filter === 'cheap' && (m.free || m.blended > 1)) return false;
       if (state.filter === 'vision' && !m.vision) return false;
+      if (state.filter === 'reasoning' && !m.reasoning) return false;
       if (state.filter === 'ctx1m' && m.ctx < 1000000) return false;
       if (state.provider !== 'all' && m.provider !== state.provider) return false;
       if (q && (m.name + ' ' + m.id + ' ' + m.providerName).toLowerCase().indexOf(q) === -1) return false;
