@@ -37,10 +37,23 @@
     finam_broker_ref: '',
     alfa_broker_ref: '',
     portfolio_sub_url: 'https://t.me/alfafond_ru',
-    // Публичные Telegram-каналы с ежедневными авто-обзорами
+    // Публичные Telegram-каналы с ежедневными авто-обзорами и Pro-бот Telegram Stars
     telegram_en_url: 'https://t.me/alfafond_markets',
-    telegram_ru_url: 'https://t.me/alfafond_ru'
+    telegram_ru_url: 'https://t.me/alfafond_ru',
+    tg_bot_url: 'https://t.me/alfafond_daily_bot',
+    tg_pro_channel_url: 'https://t.me/+5kdhTWiZCSE1YjYy'
   };
+
+  function proAlertsUrl(topic, lang) {
+    var l = (lang || document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+    if (['en', 'zh', 'es', 'ru'].indexOf(l) === -1) l = 'en';
+    var t = String(topic || 'alerts').toLowerCase().replace(/[^a-z0-9]/g, '') || 'alerts';
+    return (PARTNER_URLS.tg_bot_url || 'https://t.me/alfafond_daily_bot') + '?start=' + t + '_' + l;
+  }
+
+  function proChannelUrl() {
+    return PARTNER_URLS.tg_pro_channel_url || '';
+  }
 
   function telegramChannel(lang) {
     var l = (lang || document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
@@ -414,6 +427,119 @@
     wireFooterTelegram();
   }
 
+  var STARS_COPY = {
+    en: {
+      tag: 'Telegram Stars · Live Alerts',
+      titles: {
+        funding: '15-min Funding & Arbitrage Alerts + CSV/JSON API',
+        gpu: 'Cloud GPU Price Drop Alerts + CSV/JSON API',
+        ai: 'LLM API Price Change Alerts + CSV/JSON API'
+      },
+      desc: 'Track custom APR, GPU $/hr & token price targets in @alfafond_daily_bot (1 alert free; 25 alerts + API for 350 Stars/mo) or join AlfaFond Pro Signals (250 Stars/mo).',
+      btnBot: 'Open Alerts Bot →',
+      btnVip: 'Pro Signals · ⭐250/mo',
+      topBtn: 'Alerts'
+    },
+    zh: {
+      tag: 'Telegram Stars · 实时提醒',
+      titles: {
+        funding: '每 15 分钟资金费率套利提醒 + CSV/JSON API',
+        gpu: '云 GPU 降价实时提醒 + CSV/JSON API',
+        ai: '大模型 API 调价提醒 + CSV/JSON API'
+      },
+      desc: '在 @alfafond_daily_bot 设定自定义年化、GPU 小时价或 Token 阈值（免费 1 个；350 Stars/月解锁 25 个提醒与 API），或加入 VIP 信号频道（250 Stars/月）。',
+      btnBot: '开启提醒机器人 →',
+      btnVip: 'Pro 频道 · ⭐250/月',
+      topBtn: '实时提醒'
+    },
+    es: {
+      tag: 'Telegram Stars · Alertas en vivo',
+      titles: {
+        funding: 'Alertas de Funding y Arbitraje cada 15 min + API',
+        gpu: 'Alertas de bajada de GPU en la nube + API CSV/JSON',
+        ai: 'Alertas de precios LLM API + Exportación CSV/JSON'
+      },
+      desc: 'Configura umbrales en @alfafond_daily_bot (1 alerta gratis; 25 alertas + API por 350 Stars/mes) o únete a AlfaFond Pro Signals (250 Stars/mes).',
+      btnBot: 'Abrir bot de alertas →',
+      btnVip: 'Pro Signals · ⭐250/mes',
+      topBtn: 'Alertas'
+    },
+    ru: {
+      tag: 'Telegram Stars · Живые алерты',
+      titles: {
+        funding: 'Алерты по фандингу и спредам каждые 15 мин + API',
+        gpu: 'Алерты падения цен GPU + выгрузки CSV и JSON API',
+        ai: 'Алерты цен LLM API + выгрузки CSV и JSON API'
+      },
+      desc: 'Задайте пороги в @alfafond_daily_bot (1 алерт бесплатно; 25 алертов + CSV и API за 350 Stars/мес) или подпишитесь на закрытый канал AlfaFond Pro Signals (250 Stars/мес).',
+      btnBot: 'Открыть бот алертов →',
+      btnVip: 'VIP-канал · ⭐250/мес',
+      topBtn: 'Алерты'
+    }
+  };
+
+  function starsCopy(lang) {
+    var l = (lang || document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+    return STARS_COPY[l] || STARS_COPY.en;
+  }
+
+  function appendStarsProCard(slotEl, topic, lang) {
+    if (!slotEl || slotEl.querySelector('.offer-stars')) return;
+    var l = (lang || document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+    if (['en', 'zh', 'es', 'ru'].indexOf(l) === -1) l = 'en';
+    var t = String(topic || 'funding').toLowerCase();
+    var c = starsCopy(l);
+    var botHref = proAlertsUrl(t, l);
+    var vipHref = proChannelUrl();
+    var title = (c.titles && c.titles[t]) || c.titles.funding;
+
+    var existingCard = slotEl.querySelector('.offer-card');
+    var grid = slotEl.querySelector('.offer-grid');
+    if (!grid) {
+      grid = document.createElement('div');
+      grid.className = 'offer-grid';
+      if (existingCard) {
+        slotEl.innerHTML = '';
+        grid.appendChild(existingCard);
+      }
+      slotEl.appendChild(grid);
+    }
+
+    var wrap = document.createElement('div');
+    wrap.innerHTML =
+      '<div class="offer-card offer-stars" data-slot="' + escHtml(t + '_stars_pro') + '">' +
+        '<div class="offer-body">' +
+          '<span class="offer-tag">' + escHtml(c.tag) + '</span>' +
+          '<h3 class="offer-title">' + escHtml(title) + '</h3>' +
+          '<p class="offer-desc">' + escHtml(c.desc) + '</p>' +
+        '</div>' +
+        '<div class="offer-actions">' +
+          '<a class="btn btn-ok offer-stars-bot" href="' + escHtml(botHref) + '" target="_blank" rel="noopener noreferrer">' + escHtml(c.btnBot) + '</a>' +
+          (vipHref
+            ? '<a class="btn btn-ghost offer-stars-vip" href="' + escHtml(vipHref) + '" target="_blank" rel="noopener noreferrer">' + escHtml(c.btnVip) + '</a>'
+            : '') +
+        '</div>' +
+      '</div>';
+
+    var starsCard = wrap.firstElementChild;
+    if (!starsCard) return;
+    grid.appendChild(starsCard);
+
+    track('view', t + '_stars_pro', 'tg_pro_bot_' + t, { lang: l });
+    var bBtn = starsCard.querySelector('.offer-stars-bot');
+    if (bBtn) {
+      bBtn.addEventListener('click', function () {
+        track('click', t + '_stars_pro', 'tg_pro_bot_' + t, { lang: l });
+      });
+    }
+    var vBtn = starsCard.querySelector('.offer-stars-vip');
+    if (vBtn) {
+      vBtn.addEventListener('click', function () {
+        track('click', t + '_stars_pro', 'tg_pro_channel_' + t, { lang: l });
+      });
+    }
+  }
+
   window.AF_OFFERS = {
     PARTNER_URLS: PARTNER_URLS,
     track: track,
@@ -425,6 +551,10 @@
     aiModelUrl: aiModelUrl,
     ruBrokerUrl: ruBrokerUrl,
     telegramChannel: telegramChannel,
+    proAlertsUrl: proAlertsUrl,
+    proChannelUrl: proChannelUrl,
+    starsCopy: starsCopy,
+    appendStarsProCard: appendStarsProCard,
     renderCheckOffer: renderCheckOffer
   };
 })();

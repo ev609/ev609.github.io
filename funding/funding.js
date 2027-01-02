@@ -542,6 +542,9 @@
         window.AF_OFFERS.track('click', 'funding_bottom', sOfferId, { lang: LANG });
       });
     }
+    if (window.AF_OFFERS && window.AF_OFFERS.appendStarsProCard) {
+      window.AF_OFFERS.appendStarsProCard(slot, 'funding', LANG);
+    }
   }
 
   function load(forceFresh) {
@@ -643,6 +646,21 @@
     if (btnRef) {
       btnRef.addEventListener('click', function () { load(true); });
       var meta = btnRef.parentElement;
+      if (meta && !meta.querySelector('.fund-alert-btn') && window.AF_OFFERS && window.AF_OFFERS.proAlertsUrl) {
+        var al = document.createElement('a');
+        var sc = window.AF_OFFERS.starsCopy ? window.AF_OFFERS.starsCopy(LANG) : { topBtn: 'Alerts' };
+        al.className = 'btn btn-ghost fund-alert-btn';
+        al.href = window.AF_OFFERS.proAlertsUrl('funding', LANG);
+        al.target = '_blank';
+        al.rel = 'noopener noreferrer';
+        al.textContent = '★ ' + sc.topBtn;
+        al.addEventListener('click', function () {
+          if (window.AF_OFFERS && window.AF_OFFERS.track) {
+            window.AF_OFFERS.track('click', 'funding_top_alert', 'tg_pro_bot_funding', { lang: LANG });
+          }
+        });
+        meta.appendChild(al);
+      }
       if (meta && !meta.querySelector('.fund-tg-btn') && window.AF_OFFERS && window.AF_OFFERS.telegramChannel) {
         var ch = window.AF_OFFERS.telegramChannel(LANG);
         var tg = document.createElement('a');

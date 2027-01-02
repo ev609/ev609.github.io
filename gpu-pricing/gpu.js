@@ -488,6 +488,9 @@
         window.AF_OFFERS.track('click', 'gpu_pricing_bottom', 'digitalocean_gpu_bench', { lang: LANG });
       });
     }
+    if (window.AF_OFFERS && window.AF_OFFERS.appendStarsProCard) {
+      window.AF_OFFERS.appendStarsProCard(slot, 'gpu', LANG);
+    }
   }
 
   function populateApiBenchmark() {
@@ -702,6 +705,21 @@
           }
         });
         meta.appendChild(copyBtn);
+      }
+      if (meta && !meta.querySelector('.fund-alert-btn') && window.AF_OFFERS && window.AF_OFFERS.proAlertsUrl) {
+        var al = document.createElement('a');
+        var sc = window.AF_OFFERS.starsCopy ? window.AF_OFFERS.starsCopy(LANG) : { topBtn: 'Alerts' };
+        al.className = 'btn btn-ghost fund-alert-btn';
+        al.href = window.AF_OFFERS.proAlertsUrl('gpu', LANG);
+        al.target = '_blank';
+        al.rel = 'noopener noreferrer';
+        al.textContent = '★ ' + sc.topBtn;
+        al.addEventListener('click', function () {
+          if (window.AF_OFFERS && window.AF_OFFERS.track) {
+            window.AF_OFFERS.track('click', 'gpu_top_alert', 'tg_pro_bot_gpu', { lang: LANG });
+          }
+        });
+        meta.appendChild(al);
       }
       if (meta && !meta.querySelector('.fund-tg-btn') && window.AF_OFFERS && window.AF_OFFERS.telegramChannel) {
         var ch = window.AF_OFFERS.telegramChannel(LANG);

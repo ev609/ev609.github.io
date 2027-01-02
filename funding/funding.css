@@ -474,6 +474,91 @@ html[data-theme="light"] .ex-badge.dex {
   white-space: nowrap;
 }
 
+.fund-alert-btn {
+  height: 32px;
+  padding: 0 12px;
+  font-size: .78rem;
+  white-space: nowrap;
+  border-color: rgba(74, 227, 158, .38);
+  color: var(--ok);
+}
+
+.fund-alert-btn:hover {
+  border-color: var(--ok);
+  background: var(--ok-dim);
+  color: var(--ok);
+}
+
+html[data-theme="light"] .fund-alert-btn {
+  border-color: rgba(21, 128, 61, .34);
+  color: #15803d;
+}
+
+.seo-chip-pro {
+  border-color: rgba(74, 227, 158, .4);
+  color: var(--ok);
+  background: var(--ok-dim);
+}
+
+.seo-chip-pro:hover {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+html[data-theme="light"] .seo-chip-pro {
+  border-color: rgba(21, 128, 61, .3);
+  color: #15803d;
+}
+
+/* Двухколоночная витрина офферов (одинаковая высота и ровные базовые линии) */
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.offer-grid .offer-card {
+  height: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.offer-grid .offer-body {
+  flex: 1 1 auto;
+}
+
+.offer-grid .offer-actions {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.offer-card.offer-stars {
+  border-color: rgba(245, 184, 65, .34);
+  background: radial-gradient(480px 180px at 92% 0%, rgba(245, 184, 65, .10), transparent 65%), var(--card);
+}
+
+.offer-card.offer-stars .offer-tag {
+  color: #f5b841;
+}
+
+html[data-theme="light"] .offer-card.offer-stars {
+  border-color: rgba(180, 83, 9, .26);
+  background: radial-gradient(520px 200px at 90% 0%, rgba(245, 158, 11, .08), transparent 65%), #ffffff;
+}
+
+html[data-theme="light"] .offer-card.offer-stars .offer-tag {
+  color: #b45309;
+}
+
+@media (max-width: 900px) {
+  .offer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .fund-mode-seg {
     display: grid;

@@ -355,6 +355,9 @@
         window.AF_OFFERS.track('click', 'ai_pricing_bottom', sOfferId, { lang: LANG });
       });
     }
+    if (window.AF_OFFERS && window.AF_OFFERS.appendStarsProCard) {
+      window.AF_OFFERS.appendStarsProCard(slot, 'ai', LANG);
+    }
   }
 
   function load() {
@@ -446,6 +449,23 @@
         renderTable();
       });
     });
+
+    var seoRow = document.querySelector('.seo-links-row');
+    if (seoRow && !seoRow.querySelector('.seo-chip-pro') && window.AF_OFFERS && window.AF_OFFERS.proAlertsUrl) {
+      var sc = window.AF_OFFERS.starsCopy ? window.AF_OFFERS.starsCopy(LANG) : { topBtn: 'Alerts' };
+      var chip = document.createElement('a');
+      chip.className = 'seo-chip seo-chip-pro';
+      chip.href = window.AF_OFFERS.proAlertsUrl('ai', LANG);
+      chip.target = '_blank';
+      chip.rel = 'noopener noreferrer';
+      chip.textContent = '★ ' + sc.topBtn;
+      chip.addEventListener('click', function () {
+        if (window.AF_OFFERS && window.AF_OFFERS.track) {
+          window.AF_OFFERS.track('click', 'ai_top_alert', 'tg_pro_bot_ai', { lang: LANG });
+        }
+      });
+      seoRow.appendChild(chip);
+    }
 
     var tbody = $('pricingBody');
     if (tbody) {
