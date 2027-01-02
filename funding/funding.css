@@ -384,22 +384,22 @@ html[data-theme="light"] .ex-badge.dex {
 
 .tbl-wrap td {
   vertical-align: middle;
-  padding: 9px 10px;
+  padding: 9px 8px;
 }
 
 .tbl-wrap thead th {
-  padding: 10px 10px;
+  padding: 10px 8px;
   font-size: .64rem;
-  letter-spacing: .08em;
+  letter-spacing: .07em;
 }
 
 .tbl-wrap table {
-  font-size: .81rem;
+  font-size: .8rem;
 }
 
 .leg-pill {
-  padding: 3px 7px;
-  font-size: .69rem;
+  padding: 2px 6px;
+  font-size: .67rem;
 }
 
 .seo-crumb {

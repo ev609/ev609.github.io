@@ -56,7 +56,7 @@
       thRate8h: '8h equiv.',
       thApr: 'APR',
       thEstDay: 'Est. / day',
-      thNet24h: 'Net 24h (0.2% fee)',
+      thNet24h: 'Net 24h',
       thPrice: 'Mark price',
       thVol: '24h vol',
       thAction: 'Action',
@@ -106,7 +106,7 @@
       thRate8h: '折合 8h',
       thApr: '年化 APR',
       thEstDay: '预估日收益',
-      thNet24h: '24h 净收益 (扣 0.2%)',
+      thNet24h: '24h 净收益',
       thPrice: '标记价格',
       thVol: '24h 成交额',
       thAction: '操作',
@@ -156,7 +156,7 @@
       thRate8h: 'Equiv. 8h',
       thApr: 'APR',
       thEstDay: 'Est. / día',
-      thNet24h: 'Neto 24h (0.2% fee)',
+      thNet24h: 'Neto 24h',
       thPrice: 'Precio mark',
       thVol: 'Vol. 24h',
       thAction: 'Acción',
@@ -206,7 +206,7 @@
       thRate8h: 'Экв. 8ч',
       thApr: 'APR год.',
       thEstDay: 'Оценка / день',
-      thNet24h: 'Чистый 24ч (0.2% ком.)',
+      thNet24h: 'Чистый 24ч',
       thPrice: 'Mark-цена',
       thVol: 'Объём 24ч',
       thAction: 'Биржа',
@@ -809,7 +809,16 @@
     }
   }
 
+  function wireScrollBar() {
+    var bar = document.querySelector('.bar');
+    if (!bar) return;
+    var onScroll = function () { bar.classList.toggle('scrolled', window.scrollY > 10); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   wireTheme();
+  wireScrollBar();
   wireControls();
   renderOfferSlot();
   load(false);

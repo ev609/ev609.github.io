@@ -31,9 +31,10 @@
       themeLight: 'Switch to light theme',
       themeDark: 'Switch to dark theme',
       ccTitle: 'Cash & Carry',
-      ccSub: 'Long Spot + Short Perp · $50,000 allocation',
+      ccSub: 'Long Spot + Short Perp · $50K',
       arbTitle: 'Cross-Exchange Arbitrage',
-      arbSub: 'Short High + Long Low · $50,000 allocation',
+      arbSub: 'Short High + Long Low · $50K',
+      closedShort: 'closed',
       mNav: 'Strategy NAV',
       mFunding: 'Funding PnL',
       mBasis: 'Price / Basis PnL',
@@ -102,9 +103,10 @@
       themeLight: '切换浅色主题',
       themeDark: '切换深色主题',
       ccTitle: '期现套利 Cash & Carry',
-      ccSub: '现货做多 + 永续做空 · $50,000 配额',
+      ccSub: '现货做多 + 永续做空 · $50K',
       arbTitle: '跨交易所套利 Cross-Arb',
-      arbSub: '做空高费率 + 做多低费率 · $50,000 配额',
+      arbSub: '做空高费率 + 做多低费率 · $50K',
+      closedShort: '平仓',
       mNav: '策略净值 NAV',
       mFunding: '资金费率收益',
       mBasis: '基差盈亏',
@@ -173,9 +175,10 @@
       themeLight: 'Cambiar a tema claro',
       themeDark: 'Cambiar a tema oscuro',
       ccTitle: 'Cash & Carry',
-      ccSub: 'Long Spot + Short Perp · $50,000 asignados',
+      ccSub: 'Long Spot + Short Perp · $50K',
       arbTitle: 'Arbitraje entre Exchanges',
-      arbSub: 'Short Alto + Long Bajo · $50,000 asignados',
+      arbSub: 'Short Alto + Long Bajo · $50K',
+      closedShort: 'cerr.',
       mNav: 'NAV Estrategia',
       mFunding: 'PnL Funding',
       mBasis: 'PnL Base precio',
@@ -244,9 +247,10 @@
       themeLight: 'Включить светлую тему',
       themeDark: 'Включить тёмную тему',
       ccTitle: 'Cash & Carry',
-      ccSub: 'Спот Лонг + Перп Шорт · выделено $50 000',
+      ccSub: 'Спот Лонг + Перп Шорт · $50K',
       arbTitle: 'Кросс-биржевой арбитраж',
-      arbSub: 'Шорт высокий + Лонг низкий · выделено $50 000',
+      arbSub: 'Шорт высокий + Лонг низкий · $50K',
+      closedShort: 'закр.',
       mNav: 'NAV стратегии',
       mFunding: 'Фандинг PnL',
       mBasis: 'Базис цены PnL',
@@ -420,7 +424,7 @@
     if (elFeesSub) elFeesSub.textContent = T.kpiSubFees(fmtSignedUsd(s.realizedPnlUsd), fmtSignedUsd(s.unrealizedPnlUsd));
 
     var elPos = $('kpiPos'), elPosSub = $('kpiPosSub');
-    if (elPos) elPos.textContent = String(s.openPositionsCount) + ' / 10 · ' + String(s.tradesCount) + ' closed';
+    if (elPos) elPos.textContent = String(s.openPositionsCount) + ' / 10 · ' + String(s.tradesCount) + ' ' + T.closedShort;
     if (elPosSub) elPosSub.textContent = T.kpiSubRisk(s.winratePct != null ? (s.winratePct.toFixed(0) + '%') : '—', fmtSignedPct(s.maxDrawdownPct, 2));
   }
 
@@ -768,7 +772,16 @@
     }
   }
 
+  function wireScrollBar() {
+    var bar = document.querySelector('.bar');
+    if (!bar) return;
+    var onScroll = function () { bar.classList.toggle('scrolled', window.scrollY > 10); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   wireTheme();
+  wireScrollBar();
   wireControls();
   renderOfferSlot();
   load();
