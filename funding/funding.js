@@ -23,6 +23,17 @@
     dydx: 'dYdX'
   };
 
+  var EX_SHORT = {
+    binance: 'BN',
+    bybit: 'Bybit',
+    bitget: 'Bitget',
+    gate: 'Gate',
+    kucoin: 'KuCoin',
+    mexc: 'MEXC',
+    hyperliquid: 'HL',
+    dydx: 'dYdX'
+  };
+
   var I18N = {
     en: {
       loading: 'Loading live perpetual funding rates…',
@@ -238,6 +249,7 @@
   }
 
   function exName(id) { return EX_NAMES[id] || id; }
+  function exShort(id) { return EX_SHORT[id] || EX_NAMES[id] || id; }
 
   function fmtPct(rate, digits) {
     var v = Number(rate) * 100;
@@ -577,15 +589,15 @@
         var netCls = m.net24hUsd > 0 ? 'ok-t' : 'bad-t';
         return '<tr>' +
           '<td><div class="asset-cell"><span class="asset-base">' + esc(a.base) + '</span></div></td>' +
-          '<td><span class="leg-pill"><span class="dir-s">' + esc(T.shortLbl) + '</span> ' + esc(exName(a.short.exchange)) + ' <span class="dim">' + esc(fmtApr(a.short.apr)) + ' (' + esc(a.short.intervalH) + 'h)</span></span></td>' +
-          '<td><span class="leg-pill"><span class="dir-l">' + esc(T.longLbl) + '</span> ' + esc(exName(a.long.exchange)) + ' <span class="dim">' + esc(fmtApr(a.long.apr)) + ' (' + esc(a.long.intervalH) + 'h)</span></span></td>' +
+          '<td><span class="leg-pill"><span class="leg-dot s"></span><b>' + esc(exShort(a.short.exchange)) + '</b> <span class="dim">' + esc(fmtApr(a.short.apr)) + ' · ' + esc(a.short.intervalH) + 'h</span></span></td>' +
+          '<td><span class="leg-pill"><span class="leg-dot l"></span><b>' + esc(exShort(a.long.exchange)) + '</b> <span class="dim">' + esc(fmtApr(a.long.apr)) + ' · ' + esc(a.long.intervalH) + 'h</span></span></td>' +
           '<td class="num"><span class="apr-big pos">+' + esc(a.spreadApr.toFixed(a.spreadApr >= 100 ? 0 : 1)) + '%</span></td>' +
           '<td class="num mono-xs" title="' + esc(T.feeTip) + '"><div class="net-cell"><span class="' + netCls + '">' + esc(fmtSignedUsd(m.net24hUsd)) + '</span><small class="dim">' + esc(fmtBreakeven(m.breakevenHours)) + '</small></div></td>' +
           '<td class="num mono-xs ' + basisCls + '">' + esc(basisSign + a.priceDiffPct.toFixed(2) + '%') + '</td>' +
           '<td class="num mono-xs dim">' + esc(fmtUsd(a.minVol24h)) + '</td>' +
           '<td class="num"><div class="arb-legs">' +
-            tradeLink(a.short.exchange, a.short.symbol, a.base, 'S: ' + exName(a.short.exchange), 'funding_arb_short') +
-            tradeLink(a.long.exchange, a.long.symbol, a.base, 'L: ' + exName(a.long.exchange), 'funding_arb_long') +
+            tradeLink(a.short.exchange, a.short.symbol, a.base, 'S: ' + exShort(a.short.exchange), 'funding_arb_short') +
+            tradeLink(a.long.exchange, a.long.symbol, a.base, 'L: ' + exShort(a.long.exchange), 'funding_arb_long') +
           '</div></td>' +
         '</tr>';
       }).join('');

@@ -375,6 +375,25 @@ html[data-theme="light"] .ex-badge.dex {
   font-weight: 600;
 }
 
+.leg-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  flex: none;
+}
+
+.leg-dot.s {
+  background: var(--bad);
+}
+
+.leg-dot.l {
+  background: var(--ok);
+}
+
+.arb-legs .trade-btn {
+  padding: 0 8px;
+}
+
 .fund-note {
   margin-top: 12px;
   font-size: .78rem;
