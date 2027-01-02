@@ -510,4 +510,28 @@
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://alfafond.com/fund/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://alfafond.com/fund/zh/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://alfafond.com/fund/es/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://alfafond.com/fund/ru/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>

@@ -56,6 +56,7 @@
       thRate8h: '8h equiv.',
       thApr: 'APR',
       thEstDay: 'Est. / day',
+      thNet24h: 'Net 24h (0.2% fee)',
       thPrice: 'Mark price',
       thVol: '24h vol',
       thAction: 'Action',
@@ -64,7 +65,14 @@
       thSpreadApr: 'Spread APR',
       thBasis: 'Price basis',
       thMinVol: 'Min 24h vol',
-      thOpen: 'Open legs'
+      thOpen: 'Open legs',
+      bePrefix: 'BE',
+      beHours: 'h',
+      beDays: 'd',
+      netFilterBtn: 'Net positive 24h',
+      fundBtn: 'Paper Fund $100K',
+      fundHref: '/fund/',
+      feeTip: 'After 0.20% round-trip taker fees (4 legs × 0.05%) & adverse price basis'
     },
     zh: {
       loading: '正在加载实时永续合约资金费率…',
@@ -98,6 +106,7 @@
       thRate8h: '折合 8h',
       thApr: '年化 APR',
       thEstDay: '预估日收益',
+      thNet24h: '24h 净收益 (扣 0.2%)',
       thPrice: '标记价格',
       thVol: '24h 成交额',
       thAction: '操作',
@@ -106,7 +115,14 @@
       thSpreadApr: '年化价差 APR',
       thBasis: '价差基差',
       thMinVol: '最小 24h 量',
-      thOpen: '直达交易所'
+      thOpen: '直达交易所',
+      bePrefix: '回本',
+      beHours: '小时',
+      beDays: '天',
+      netFilterBtn: '仅看 24h 净正收益',
+      fundBtn: '模拟基金 $100K',
+      fundHref: '/fund/zh/',
+      feeTip: '已扣除 0.20% 双边吃单手续费（4 笔 × 0.05%）与不利价差基差'
     },
     es: {
       loading: 'Cargando tasas de financiamiento perpetuo en vivo…',
@@ -140,6 +156,7 @@
       thRate8h: 'Equiv. 8h',
       thApr: 'APR',
       thEstDay: 'Est. / día',
+      thNet24h: 'Neto 24h (0.2% fee)',
       thPrice: 'Precio mark',
       thVol: 'Vol. 24h',
       thAction: 'Acción',
@@ -148,7 +165,14 @@
       thSpreadApr: 'Spread APR',
       thBasis: 'Base precio',
       thMinVol: 'Vol. mín 24h',
-      thOpen: 'Abrir pares'
+      thOpen: 'Abrir pares',
+      bePrefix: 'BE',
+      beHours: 'h',
+      beDays: 'd',
+      netFilterBtn: 'Solo neto > 0 (24h)',
+      fundBtn: 'Fondo $100K',
+      fundHref: '/fund/es/',
+      feeTip: 'Tras comisiones taker ida/vuelta del 0.20% (4 × 0.05%) y base adversa'
     },
     ru: {
       loading: 'Загружаем живые ставки финансирования с бирж…',
@@ -182,6 +206,7 @@
       thRate8h: 'Экв. 8ч',
       thApr: 'APR год.',
       thEstDay: 'Оценка / день',
+      thNet24h: 'Чистый 24ч (0.2% ком.)',
       thPrice: 'Mark-цена',
       thVol: 'Объём 24ч',
       thAction: 'Биржа',
@@ -190,7 +215,14 @@
       thSpreadApr: 'Спред APR',
       thBasis: 'Базис цены',
       thMinVol: 'Мин. объём 24ч',
-      thOpen: 'Перейти'
+      thOpen: 'Перейти',
+      bePrefix: 'Окуп.',
+      beHours: 'ч',
+      beDays: 'д',
+      netFilterBtn: 'Окупаемые за 24ч',
+      fundBtn: 'Фонд $100K',
+      fundHref: '/fund/ru/',
+      feeTip: 'После комиссий входа/выхода 0.20% (4 × 0.05% taker) и неблагоприятного базиса'
     }
   };
 
@@ -284,17 +316,55 @@
   var PAGE_DS = (document.body && document.body.dataset) || {};
   var FIXED_COIN = PAGE_DS.coin ? String(PAGE_DS.coin).trim().toUpperCase() : '';
 
+  var ROUND_TRIP_FEE_PCT = 0.20;
+
+  function fmtBreakeven(hours) {
+    if (hours == null || !Number.isFinite(hours) || hours <= 0) return '—';
+    if (hours < 48) return T.bePrefix + ' ' + hours.toFixed(hours < 10 ? 1 : 0) + T.beHours;
+    return T.bePrefix + ' ' + (hours / 24).toFixed(1) + T.beDays;
+  }
+
+  function fmtSignedUsd(v) {
+    if (!Number.isFinite(v)) return '—';
+    var sign = v > 0 ? '+' : (v < 0 ? '−' : '');
+    return sign + '$' + Math.abs(v).toFixed(2);
+  }
+
+  function calcRateBreakeven(r) {
+    if (r.breakevenHours != null && Number.isFinite(Number(r.breakevenHours))) return Number(r.breakevenHours);
+    var perH = (Math.abs(Number(r.apr || 0)) / 365) / 24;
+    return perH > 1e-6 ? ROUND_TRIP_FEE_PCT / perH : null;
+  }
+
+  function calcArbMetrics(a, notional) {
+    var gross24hPct = Number(a.spreadApr || 0) / 365;
+    var basis = Number(a.priceDiffPct || 0);
+    var adverseBasisPct = basis < 0 ? Math.abs(basis) : 0;
+    var costPct = ROUND_TRIP_FEE_PCT + adverseBasisPct;
+    var net24hPct = gross24hPct - costPct;
+    var perH = gross24hPct / 24;
+    var beH = perH > 1e-6 ? costPct / perH : null;
+    return {
+      gross24hUsd: (gross24hPct / 100) * notional,
+      net24hUsd: (net24hPct / 100) * notional,
+      net24hPct: net24hPct,
+      costPct: costPct,
+      breakevenHours: beH
+    };
+  }
+
   var state = {
     data: null,
     mode: 'rates',        // 'rates' | 'arb'
     dir: 'all',           // 'all' | 'pos' | 'neg'
     exchange: 'all',
     minVol: FIXED_COIN ? 0 : 1000000,
+    onlyNetPos: false,
     query: '',
     notional: 10000,
     sortCol: 'absApr',    // rates: 'absApr'|'apr'|'rate'|'rate8h'|'volume24h'|'markPrice'
     sortDir: 'desc',
-    arbSortCol: 'spreadApr',
+    arbSortCol: 'net24h',
     arbSortDir: 'desc'
   };
 
@@ -385,7 +455,7 @@
         { k: null, l: T.thShortLeg, num: false },
         { k: null, l: T.thLongLeg, num: false },
         { k: 'spreadApr', l: T.thSpreadApr, num: true },
-        { k: 'estDay', l: T.thEstDay, num: true },
+        { k: 'net24h', l: T.thNet24h, num: true },
         { k: 'priceDiffPct', l: T.thBasis, num: true },
         { k: 'minVol24h', l: T.thMinVol, num: true },
         { k: null, l: T.thOpen, num: true }
@@ -431,6 +501,10 @@
         if (state.dir === 'neg' && r.apr >= 0) return false;
         if (state.exchange !== 'all' && r.exchange !== state.exchange) return false;
         if (r.volume24h < state.minVol) return false;
+        if (state.onlyNetPos) {
+          var g24 = Math.abs(Number(r.apr || 0)) / 365;
+          if (g24 <= ROUND_TRIP_FEE_PCT) return false;
+        }
         if (q && (r.base + ' ' + r.symbol + ' ' + r.exchange).toLowerCase().indexOf(q) === -1) return false;
         return true;
       });
@@ -451,6 +525,9 @@
       tbody.innerHTML = filtered.slice(0, 150).map(function (r) {
         var isPos = r.apr >= 0;
         var dailyUsd = (Math.abs(r.apr) / 100 / 365) * notional;
+        var net24Usd = dailyUsd - (ROUND_TRIP_FEE_PCT / 100) * notional;
+        var beH = calcRateBreakeven(r);
+        var beCls = beH != null && beH <= 24 ? 'ok-t' : 'dim';
         var strat = isPos ? T.stratCarry : T.stratRev;
         return '<tr>' +
           '<td><div class="asset-cell"><div class="asset-top"><span class="asset-base">' + esc(r.base) + '</span><span class="asset-iv">' + esc(r.intervalH) + 'h</span></div><span class="asset-sub">' + esc(strat) + '</span></div></td>' +
@@ -458,7 +535,7 @@
           '<td class="num mono-xs ' + (isPos ? 'apr-pos' : 'apr-neg') + '">' + esc(fmtPct(r.rate, 4)) + '</td>' +
           '<td class="num mono-xs dim">' + esc(fmtPct(r.rate8h, 4)) + '</td>' +
           '<td class="num"><span class="apr-big ' + (isPos ? 'pos' : 'neg') + '">' + esc(fmtApr(r.apr)) + '</span></td>' +
-          '<td class="num mono-xs">+$' + esc(dailyUsd.toFixed(2)) + '</td>' +
+          '<td class="num mono-xs" title="' + esc(T.feeTip) + '"><div class="net-cell"><span>+$' + esc(dailyUsd.toFixed(2)) + '</span><small class="' + beCls + '">' + esc(fmtBreakeven(beH)) + (net24Usd > 0 ? ' · net ' + esc(fmtSignedUsd(net24Usd)) : '') + '</small></div></td>' +
           '<td class="num mono-xs">' + esc(fmtPrice(r.markPrice)) + '</td>' +
           '<td class="num mono-xs dim">' + esc(fmtUsd(r.volume24h)) + '</td>' +
           '<td class="num">' + tradeLink(r.exchange, r.symbol, r.base, T.trade, 'funding_rate_trade') + '</td>' +
@@ -471,14 +548,19 @@
       var fArb = allArb.filter(function (a) {
         if (state.exchange !== 'all' && a.short.exchange !== state.exchange && a.long.exchange !== state.exchange) return false;
         if (a.minVol24h < state.minVol) return false;
+        if (state.onlyNetPos && calcArbMetrics(a, notional).net24hUsd <= 0) return false;
         if (q && (a.base + ' ' + a.short.exchange + ' ' + a.long.exchange).toLowerCase().indexOf(q) === -1) return false;
         return true;
       });
 
       var amul = state.arbSortDir === 'asc' ? 1 : -1;
       fArb.sort(function (a, b) {
-        var av = state.arbSortCol === 'estDay' ? a.spreadApr : Number(a[state.arbSortCol] || 0);
-        var bv = state.arbSortCol === 'estDay' ? b.spreadApr : Number(b[state.arbSortCol] || 0);
+        var av = state.arbSortCol === 'net24h'
+          ? calcArbMetrics(a, notional).net24hPct
+          : Number(a[state.arbSortCol] || 0);
+        var bv = state.arbSortCol === 'net24h'
+          ? calcArbMetrics(b, notional).net24hPct
+          : Number(b[state.arbSortCol] || 0);
         return (av - bv) * amul;
       });
 
@@ -489,15 +571,17 @@
       }
 
       tbody.innerHTML = fArb.map(function (a) {
-        var dailyUsd = (a.spreadApr / 100 / 365) * notional;
+        var m = calcArbMetrics(a, notional);
         var basisSign = a.priceDiffPct > 0 ? '+' : '';
+        var basisCls = a.priceDiffPct < -0.5 ? 'bad-t' : (a.priceDiffPct >= 0.1 ? 'ok-t' : 'dim');
+        var netCls = m.net24hUsd > 0 ? 'ok-t' : 'bad-t';
         return '<tr>' +
           '<td><div class="asset-cell"><span class="asset-base">' + esc(a.base) + '</span></div></td>' +
           '<td><span class="leg-pill"><span class="dir-s">' + esc(T.shortLbl) + '</span> ' + esc(exName(a.short.exchange)) + ' <span class="dim">' + esc(fmtApr(a.short.apr)) + ' (' + esc(a.short.intervalH) + 'h)</span></span></td>' +
           '<td><span class="leg-pill"><span class="dir-l">' + esc(T.longLbl) + '</span> ' + esc(exName(a.long.exchange)) + ' <span class="dim">' + esc(fmtApr(a.long.apr)) + ' (' + esc(a.long.intervalH) + 'h)</span></span></td>' +
           '<td class="num"><span class="apr-big pos">+' + esc(a.spreadApr.toFixed(a.spreadApr >= 100 ? 0 : 1)) + '%</span></td>' +
-          '<td class="num mono-xs ok-t">+$' + esc(dailyUsd.toFixed(2)) + '</td>' +
-          '<td class="num mono-xs ' + (Math.abs(a.priceDiffPct) > 1 ? 'bad-t' : 'dim') + '">' + esc(basisSign + a.priceDiffPct.toFixed(2) + '%') + '</td>' +
+          '<td class="num mono-xs" title="' + esc(T.feeTip) + '"><div class="net-cell"><span class="' + netCls + '">' + esc(fmtSignedUsd(m.net24hUsd)) + '</span><small class="dim">' + esc(fmtBreakeven(m.breakevenHours)) + '</small></div></td>' +
+          '<td class="num mono-xs ' + basisCls + '">' + esc(basisSign + a.priceDiffPct.toFixed(2) + '%') + '</td>' +
           '<td class="num mono-xs dim">' + esc(fmtUsd(a.minVol24h)) + '</td>' +
           '<td class="num"><div class="arb-legs">' +
             tradeLink(a.short.exchange, a.short.symbol, a.base, 'S: ' + exName(a.short.exchange), 'funding_arb_short') +
@@ -622,10 +706,29 @@
     });
 
     var volSel = $('volSelect');
-    if (volSel) volSel.addEventListener('change', function () {
-      state.minVol = Number(volSel.value || 0);
-      renderTable();
-    });
+    if (volSel) {
+      volSel.addEventListener('change', function () {
+        state.minVol = Number(volSel.value || 0);
+        renderTable();
+      });
+      // Добавляем компактный переключатель «Окупаемые за 24ч» в ту же строку фильтров (единая высота 34px)
+      var ctrlLeft = volSel.parentElement;
+      if (ctrlLeft && !ctrlLeft.querySelector('.net-filter-chip')) {
+        var nf = document.createElement('button');
+        nf.type = 'button';
+        nf.className = 'net-filter-chip';
+        nf.setAttribute('aria-pressed', 'false');
+        nf.textContent = T.netFilterBtn;
+        nf.title = T.feeTip;
+        nf.addEventListener('click', function () {
+          state.onlyNetPos = !state.onlyNetPos;
+          nf.classList.toggle('on', state.onlyNetPos);
+          nf.setAttribute('aria-pressed', state.onlyNetPos ? 'true' : 'false');
+          renderTable();
+        });
+        ctrlLeft.appendChild(nf);
+      }
+    }
 
     var search = $('fundingSearch');
     if (search) search.addEventListener('input', function () {
@@ -646,6 +749,18 @@
     if (btnRef) {
       btnRef.addEventListener('click', function () { load(true); });
       var meta = btnRef.parentElement;
+      if (meta && !meta.querySelector('.fund-vault-btn')) {
+        var vb = document.createElement('a');
+        vb.className = 'btn btn-ghost fund-vault-btn';
+        vb.href = T.fundHref;
+        vb.textContent = T.fundBtn + ' →';
+        vb.addEventListener('click', function () {
+          if (window.AF_OFFERS && window.AF_OFFERS.track) {
+            window.AF_OFFERS.track('click', 'funding_top_fund', 'paper_fund_' + LANG, { lang: LANG });
+          }
+        });
+        meta.appendChild(vb);
+      }
       if (meta && !meta.querySelector('.fund-alert-btn') && window.AF_OFFERS && window.AF_OFFERS.proAlertsUrl) {
         var al = document.createElement('a');
         var sc = window.AF_OFFERS.starsCopy ? window.AF_OFFERS.starsCopy(LANG) : { topBtn: 'Alerts' };
