@@ -44,6 +44,8 @@
   .notice{margin-top:28px;padding:22px 24px;border-radius:14px;border:1px solid rgba(62,207,142,.32);background:var(--ok-dim)}
   .notice b{color:var(--txt);font-weight:600}
   .notice p{font-size:.92rem;color:var(--sub);margin-top:6px;text-wrap:pretty}
+  .notice a{color:var(--ok);text-decoration:none}
+  .notice a:hover{text-decoration:underline}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;align-items:stretch}
   @media(max-width:820px){.grid2{grid-template-columns:1fr}}
   .cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
@@ -76,10 +78,10 @@
     <div class="bar-right">
       <nav aria-label="Навигация">
         <a href="/ru/">Аналитика</a>
-        <a href="/dev/ru/">Услуги /dev</a>
-        <a href="/check/">Проверка сети</a>
+        <a href="/fund/ru/">Фонд $100K</a>
         <a href="/funding/ru/">Фандинг</a>
-        <a href="/ai-pricing/ru/">Цены ИИ</a>
+        <a href="/gpu-pricing/ru/">GPU и ИИ</a>
+        <a href="/dev/ru/">Услуги /dev</a>
         <a href="/about/" class="on" aria-current="page">О проекте</a>
       </nav>
       <a class="mob-link" href="/ru/">/ru</a>
@@ -94,11 +96,11 @@
   <header class="hero">
     <div class="kicker">Правовая информация · прозрачность · контакты</div>
     <h1>О проекте <span class="ok">AlfaFond</span></h1>
-    <p class="lead">AlfaFond (<b>alfafond.com</b>) — независимый инженерно-аналитический проект: открытые веб-инструменты для диагностики сетей и анализа публичных рыночных данных, а также заказная разработка ПО и автоматизации.</p>
+    <p class="lead">AlfaFond (<b>alfafond.com</b>) — независимый инженерно-аналитический проект: открытые веб-инструменты для диагностики сетей и анализа публичных рыночных данных, бот уведомлений в Telegram, а также заказная разработка ПО и автоматизации.</p>
 
     <div class="notice" role="note">
       <b>Важное уведомление о независимом статусе проекта</b>
-      <p>Проект <b>AlfaFond (alfafond.com)</b> является полностью независимым информационно-технологическим проектом. Он <b>не является банком, брокером, инвестиционным или паевым фондом, управляющей компанией или форекс-дилером</b>, <b>не связан и не аффилирован с АО «Альфа-Банк», ООО УК «Альфа-Капитал»</b> и какими-либо иными кредитными или финансовыми организациями. Проект не привлекает денежные средства граждан в доверительное управление и не принимает онлайн-оплату на сайте.</p>
+      <p>Проект <b>AlfaFond (alfafond.com)</b> является полностью независимым информационно-технологическим проектом. Он <b>не является банком, брокером, инвестиционным или паевым фондом, управляющей компанией или форекс-дилером</b>, <b>не связан и не аффилирован с АО «Альфа-Банк», ООО УК «Альфа-Капитал»</b> и какими-либо иными кредитными или финансовыми организациями. Проект не привлекает и не хранит денежные средства пользователей и не ведёт доверительное управление: раздел <a href="/fund/ru/">/fund/ru/</a> («Paper Vault $100K») — исключительно виртуальная (бумажная) симуляция на открытых рыночных данных. На самом сайте <code>alfafond.com</code> нет встроенных платёжных форм и привязки банковских карт.</p>
     </div>
   </header>
 
@@ -106,43 +108,43 @@
     <article class="cell">
       <span class="tag">01 · Отказ от ИИР (39-ФЗ)</span>
       <h2>Справочный характер рыночных данных</h2>
-      <p>Разделы <a href="/ru/">/ru/</a>, <a href="/ru/portfolio/">/ru/portfolio/</a>, <a href="/ru/stocks/">/ru/stocks/</a> и <a href="/funding/ru/">/funding/ru/</a> агрегируют открытые данные публичных API (MOEX ISS, публичные API бирж) и носят исключительно информационно-справочный и учебный характер.</p>
+      <p>Разделы <a href="/ru/">/ru/</a>, <a href="/ru/portfolio/">/ru/portfolio/</a>, <a href="/ru/stocks/">/ru/stocks/</a>, <a href="/funding/ru/">/funding/ru/</a>, <a href="/fund/ru/">/fund/ru/</a> и <a href="/polymarket/ru/">/polymarket/ru/</a> агрегируют открытые данные публичных API (MOEX ISS, публичные API криптобирж, Polymarket CLOB) и носят исключительно информационно-справочный и учебный характер.</p>
       <ul>
         <li>Материалы не являются индивидуальной инвестиционной рекомендацией (ФЗ № 39-ФЗ «О рынке ценных бумаг») и не являются публичной офертой.</li>
-        <li>Мы не гарантируем доходность; прошлые результаты модельного портфеля и исторических расчётов не определяют будущие.</li>
+        <li>Раздел <a href="/fund/ru/">Paper Vault ($100K)</a> — виртуальная бумажная симуляция с открытым CSV-журналом без реальных денег клиентов; мы не гарантируем доходность, прошлые и модельные результаты не определяют будущие.</li>
         <li>Все решения о сделках пользователь принимает самостоятельно на собственных брокерских или биржевых счетах.</li>
       </ul>
     </article>
 
     <article class="cell">
-      <span class="tag">02 · Услуги и прозрачность условий</span>
-      <h2>Бесплатные сервисы и заказная разработка</h2>
-      <p>Все публичные инструменты сайта — диагностика сети (<a href="/check/">/check/</a>), скринер фандинга (<a href="/funding/ru/">/funding/ru/</a>), калькулятор цен AI API (<a href="/ai-pricing/ru/">/ai-pricing/ru/</a>), модельный портфель MOEX (<a href="/ru/portfolio/">/ru/portfolio/</a>) и блог — работают бесплатно и без регистрации.</p>
+      <span class="tag">02 · Сервисы, тарифы Telegram Stars и условия</span>
+      <h2>Бесплатные веб-инструменты и прозрачные опции</h2>
+      <p>Все публичные веб-инструменты сайта — скринер фандинга (<a href="/funding/ru/">/funding/ru/</a>), модельный виртуальный счёт (<a href="/fund/ru/">/fund/ru/</a>), радар Polymarket (<a href="/polymarket/ru/">/polymarket/ru/</a>), трекер облачных GPU (<a href="/gpu-pricing/ru/">/gpu-pricing/ru/</a>), калькулятор цен AI API (<a href="/ai-pricing/ru/">/ai-pricing/ru/</a>), портфель MOEX (<a href="/ru/portfolio/">/ru/portfolio/</a>), диагностика сети (<a href="/check/">/check/</a>), живые бейджи (<a href="/widgets/">/widgets/</a>) и блог — работают бесплатно и без регистрации.</p>
       <ul>
-        <li>Услуги разработки ПО (<a href="/dev/ru/">/dev/ru/</a>) и индивидуальных аналитических разборов (<a href="/ru/#access">/ru/#access</a>) оказываются только после письменного согласования объёма, сроков и стоимости.</li>
-        <li>На сайте отсутствуют встроенные платёжные формы, подписки с автосписанием и скрытые платежи.</li>
-        <li>Оплата заказных работ — после согласования ТЗ (через безопасную сделку/эскроу или после готовности разбора с чеком самозанятого).</li>
+        <li><b>Дополнительные уведомления и API в Telegram (Telegram Stars, XTR):</b> в боте <a href="https://t.me/alfafond_daily_bot" target="_blank" rel="noopener noreferrer">@alfafond_daily_bot</a> 1 пользовательский алерт каждые 15 мин доступен бесплатно; тариф <b>AlfaFond Pro</b> — <b>350 Stars / 30 дней</b> (автоподписка или разовый доступ на 30 дней) либо <b>890 Stars за 90-дневный Pro Pass</b> (разово, −15%) — открывает до 25 алертов, экспорт <code>/csv</code> и личный JSON API. Закрытый канал автоматических уведомлений <b>AlfaFond Pro Signals</b> стоит <b>250 Stars / 30 дней</b>.</li>
+        <li><b>Оплата и отмена:</b> оплата цифровых опций проходит исключительно внутри Telegram через официальный платёжный механизм Telegram Stars (XTR); итоговая стоимость и срок показаны до подтверждения платежа. Автопродление отключается в любой момент в Telegram: <i>Настройки → Мои звёзды → Подписки</i>. На сайте <code>alfafond.com</code> нет встроенных платёжных форм и скрытых списаний.</li>
+        <li><b>Заказная разработка ПО (<a href="/dev/ru/">/dev/ru/</a>)</b> и индивидуальные аналитические разборы (<a href="/ru/#access">/ru/#access</a>) выполняются только после письменного согласования ТЗ, сроков и фиксированной стоимости (эскроу/безопасная сделка или поэтапная оплата).</li>
       </ul>
     </article>
 
     <article class="cell">
       <span class="tag">03 · Конфиденциальность (152-ФЗ)</span>
       <h2>Как обрабатываются данные</h2>
-      <p>Сайт работает как статическое веб-приложение без регистрации аккаунтов и без хранения персональных баз пользователей.</p>
+      <p>Сайт работает как статическое веб-приложение без регистрации аккаунтов, без привязки банковских карт и без хранения персональных баз пользователей.</p>
       <ul>
         <li>Инструмент <a href="/check/">/check/</a> выполняет сетевую проверку прямо в браузере; ваш IP-адрес не сохраняется на сервере, в общую статистику отправляется только обезличенный агрегат (страна, тип адреса, провайдер, балл).</li>
-        <li>Данные из форм обратной связи (указанный вами контакт и текст запроса) доставляются через почтовый шлюз Web3Forms и используются исключительно для ответа на ваше обращение.</li>
-        <li>Локальные настройки темы и истории проверок хранятся только в <code>localStorage</code> вашего браузера и очищаются одной кнопкой.</li>
+        <li>В Telegram-боте <code>@alfafond_daily_bot</code> хранятся только технический Telegram ID, выбранный язык, настроенные пороги алертов и срок действия доступа Pro — без сбора паспортных и платёжных реквизитов.</li>
+        <li>Данные из форм обратной связи доставляются через почтовый шлюз Web3Forms и используются исключительно для ответа на ваше обращение; локальные настройки темы и истории проверок хранятся только в <code>localStorage</code> вашего браузера.</li>
       </ul>
     </article>
 
     <article class="cell">
       <span class="tag">04 · Партнёрские ссылки и источники</span>
       <h2>Раскрытие партнёрских отношений</h2>
-      <p>Для поддержания бесплатных инструментов и инфраструктуры на отдельных страницах могут размещаться реферальные ссылки на внешние сервисы (хостинг, прокси-провайдеры, биржи, брокеры).</p>
+      <p>Для поддержания бесплатных инструментов и инфраструктуры на отдельных страницах могут размещаться реферальные ссылки на внешние сервисы (облачные GPU RunPod и Vast.ai, хостинг DigitalOcean, прокси-провайдеры Webshare, биржи и брокеры).</p>
       <ul>
-        <li>Партнёрские ссылки помечаются атрибутом <code>rel="sponsored"</code> и не увеличивают стоимость услуг для пользователя.</li>
-        <li>Наличие партнёрской ссылки не влияет на расчёты рейтингов, котировки MOEX ISS, ставки фандинга и сравнение цен AI API — все таблицы формируются автоматически из открытых источников.</li>
+        <li>Все внешние партнёрские ссылки помечаются атрибутом <code>rel="sponsored"</code> и не увеличивают стоимость услуг для пользователя.</li>
+        <li>Наличие партнёрской ссылки не влияет на расчёты рейтингов, котировки MOEX ISS, ставки фандинга, цены GPU (RunPod/Vast.ai), пулы Polymarket CLOB и сравнение цен AI API (OpenRouter) — таблицы формируются автоматически из открытых источников.</li>
         <li>Исходные данные и открытые демо-проекты публикуются на <a href="https://github.com/ev609" target="_blank" rel="noopener noreferrer">GitHub</a>.</li>
       </ul>
     </article>
@@ -150,14 +152,15 @@
 
   <section class="contact-box" id="contacts">
     <h2>Открытые контакты проекта</h2>
-    <p>По вопросам работы сайта, уточнению данных, исправлению неточностей, удалению обращений или сотрудничеству свяжитесь через публичные каналы или форму обратной связи:</p>
+    <p>По вопросам работы сайта, уточнению данных, исправлению неточностей, поддержке подписок Telegram Stars, удалению обращений или сотрудничеству свяжитесь через публичные каналы или форму обратной связи:</p>
     <div class="contact-links">
       <a class="btn btn-ok" href="/dev/ru/#hire">Форма обратной связи →</a>
       <a class="btn btn-ghost" href="https://t.me/alfafond_ru" target="_blank" rel="noopener noreferrer">Telegram (RU) @alfafond_ru</a>
       <a class="btn btn-ghost" href="https://t.me/alfafond_markets" target="_blank" rel="noopener noreferrer">Telegram (EN) @alfafond_markets</a>
+      <a class="btn btn-ghost" href="https://t.me/alfafond_daily_bot" target="_blank" rel="noopener noreferrer">Бот @alfafond_daily_bot</a>
       <a class="btn btn-ghost" href="https://github.com/ev609" target="_blank" rel="noopener noreferrer">GitHub @ev609</a>
     </div>
-    <p class="meta-line">Последнее обновление правовой информации: 29.12.2026 · alfafond.com</p>
+    <p class="meta-line">Последнее обновление правовой информации: 02.01.2027 · alfafond.com</p>
   </section>
 </main>
 
@@ -166,15 +169,17 @@
     <div class="af-foot-row">
       <div class="af-foot-brand">
         <a class="af-foot-logo" href="/ru/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/about</span></span></a>
-        <span class="af-foot-copy">© 2026 AlfaFond · независимый инженерно-аналитический проект</span>
+        <span class="af-foot-copy">© 2026–2027 AlfaFond · независимый инженерно-аналитический проект</span>
       </div>
       <nav class="af-foot-nav" aria-label="Навигация в подвале">
         <a href="/ru/">Аналитика</a>
-        <a href="/ru/portfolio/">Портфель</a>
-        <a href="/dev/ru/">Услуги /dev</a>
-        <a href="/check/">Проверка сети</a>
+        <a href="/fund/ru/">Фонд $100K</a>
         <a href="/funding/ru/">Фандинг</a>
+        <a href="/polymarket/ru/">Polymarket</a>
+        <a href="/gpu-pricing/ru/">Облако GPU</a>
         <a href="/ai-pricing/ru/">Цены ИИ</a>
+        <a href="/check/">Проверка сети</a>
+        <a href="/dev/ru/">Услуги /dev</a>
         <a href="https://t.me/alfafond_ru" target="_blank" rel="noopener noreferrer">Telegram</a>
       </nav>
     </div>

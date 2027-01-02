@@ -44,6 +44,8 @@
   .notice{margin-top:28px;padding:22px 24px;border-radius:14px;border:1px solid rgba(62,207,142,.32);background:var(--ok-dim)}
   .notice b{color:var(--txt);font-weight:600}
   .notice p{font-size:.92rem;color:var(--sub);margin-top:6px;text-wrap:pretty}
+  .notice a{color:var(--ok);text-decoration:none}
+  .notice a:hover{text-decoration:underline}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;align-items:stretch}
   @media(max-width:820px){.grid2{grid-template-columns:1fr}}
   .cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
@@ -75,10 +77,11 @@
     </a></div>
     <div class="bar-right">
       <nav aria-label="Sections">
-        <a href="/dev/">Engineering</a>
         <a href="/funding/">Funding</a>
+        <a href="/fund/">Paper Fund</a>
+        <a href="/gpu-pricing/">GPU Cloud</a>
         <a href="/ai-pricing/">AI Pricing</a>
-        <a href="/check/en/">Net check</a>
+        <a href="/dev/">Engineering</a>
         <a href="/about/en/" class="on" aria-current="page">About</a>
       </nav>
       <a class="mob-link" href="/dev/">/dev</a>
@@ -93,11 +96,11 @@
   <header class="hero">
     <div class="kicker">Legal disclosures · transparency · contacts</div>
     <h1>About <span class="ok">AlfaFond</span></h1>
-    <p class="lead">AlfaFond (<b>alfafond.com</b>) is an independent software-engineering and open market-data project: browser network diagnostics, public market benchmarks, and build-to-spec engineering.</p>
+    <p class="lead">AlfaFond (<b>alfafond.com</b>) is an independent software-engineering and open market-data project: browser network diagnostics, live public market benchmarks, Telegram alert tooling, and build-to-spec engineering.</p>
 
     <div class="notice" role="note">
       <b>Non-affiliation &amp; independent status</b>
-      <p><b>AlfaFond (alfafond.com)</b> is an independent IT and research project. It is <b>not a bank, broker, investment fund, asset manager, or financial intermediary</b>, and is <b>not affiliated with Alfa-Bank (AO Alfa-Bank), Alfa-Capital, or any financial institution</b>. We never take custody of client funds, never manage capital, and do not process online payments on this website.</p>
+      <p><b>AlfaFond (alfafond.com)</b> is an independent IT and research project. It is <b>not a bank, broker, investment fund, asset manager, or financial intermediary</b>, and is <b>not affiliated with Alfa-Bank (AO Alfa-Bank), Alfa-Capital, or any financial institution</b>. We never take custody of client funds or manage capital: the <a href="/fund/">$100K Paper Vault (/fund/)</a> is a 100% simulated paper portfolio with no user deposits. No card payments or online checkout exist on <code>alfafond.com</code>.</p>
     </div>
   </header>
 
@@ -105,43 +108,43 @@
     <article class="cell">
       <span class="tag">01 · Not Investment Advice</span>
       <h2>Informational market data only</h2>
-      <p>Market pages (<a href="/funding/">/funding/</a>, <a href="/ru/en/">/ru/en/</a>, and public market benchmarks) aggregate open exchange APIs strictly for informational and analytical purposes.</p>
+      <p>Market pages (<a href="/funding/">/funding/</a>, <a href="/fund/">/fund/</a>, <a href="/polymarket/">/polymarket/</a>, <a href="/ru/en/">/ru/en/</a>, and public benchmarks) aggregate open exchange APIs strictly for informational and analytical purposes.</p>
       <ul>
         <li>Nothing on this site constitutes individual investment advice, a solicitation, or an offer to buy or sell financial instruments.</li>
-        <li>We make no return guarantees; historical data and model indices do not predict future performance.</li>
-        <li>All trading and investment decisions remain solely with the user.</li>
+        <li>The <a href="/fund/">$100K Paper Vault</a> is a forward-test paper simulation with an open CSV log and zero external client capital; historical or simulated metrics never guarantee future returns.</li>
+        <li>All trading and investment decisions remain solely with the user on their own accounts.</li>
       </ul>
     </article>
 
     <article class="cell">
-      <span class="tag">02 · Free Tools &amp; Engineering Terms</span>
-      <h2>Transparent terms with no hidden billing</h2>
-      <p>All public utilities on the site — network diagnostics (<a href="/check/en/">/check/en/</a>), funding screener (<a href="/funding/">/funding/</a>), AI API pricing calculator (<a href="/ai-pricing/">/ai-pricing/</a>), and articles — are free without registration.</p>
+      <span class="tag">02 · Free Tools, Telegram Stars &amp; Terms</span>
+      <h2>Transparent pricing and clear cancellation</h2>
+      <p>All public web tools — funding screener (<a href="/funding/">/funding/</a>), Paper Vault (<a href="/fund/">/fund/</a>), Polymarket scanner (<a href="/polymarket/">/polymarket/</a>), cloud GPU pricing (<a href="/gpu-pricing/">/gpu-pricing/</a>), AI API calculator (<a href="/ai-pricing/">/ai-pricing/</a>), network check (<a href="/check/en/">/check/en/</a>), live SVG badges (<a href="/widgets/">/widgets/</a>), and articles — are free without registration.</p>
       <ul>
-        <li>Custom software engineering (<a href="/dev/">/dev/</a>) and custom research reports (<a href="/ru/en/#access">/ru/en/#access</a>) are agreed in writing with clear deliverables, scope, and fixed pricing prior to work.</li>
-        <li>There is no automatic card billing or online checkout on this site.</li>
-        <li>First engineering engagements can use milestone billing or escrow.</li>
+        <li><b>Optional Telegram Stars (XTR) add-ons:</b> <a href="https://t.me/alfafond_daily_bot" target="_blank" rel="noopener noreferrer">@alfafond_daily_bot</a> includes 1 custom 15-minute alert for free; <b>AlfaFond Pro</b> costs <b>350 Stars / 30 days</b> (auto-renewing subscription or one-time 30-day pass) or <b>890 Stars for a one-time 90-Day Pro Pass</b> (−15%) for up to 25 alerts, <code>/csv</code> exports, and a personal JSON API key. The private <b>AlfaFond Pro Signals</b> channel costs <b>250 Stars / 30 days</b>.</li>
+        <li><b>Billing &amp; cancellation:</b> all digital add-on payments are processed exclusively inside Telegram via native Telegram Stars (XTR), with exact price and duration shown before confirmation. Cancel auto-renewal anytime in Telegram: <i>Settings → My Stars → Subscriptions</i>. There is no card billing or hidden recurring charge on <code>alfafond.com</code>.</li>
+        <li><b>Custom engineering (<a href="/dev/">/dev/</a>)</b> and custom research reports (<a href="/ru/en/#access">/ru/en/#access</a>) are agreed in writing with fixed scope, deliverables, and pricing prior to work (milestone billing or escrow supported).</li>
       </ul>
     </article>
 
     <article class="cell">
       <span class="tag">03 · Privacy</span>
       <h2>Minimal data handling</h2>
-      <p>AlfaFond is hosted as a static site without user accounts or personal profile databases.</p>
+      <p>AlfaFond is hosted as a static site without user accounts, card storage, or personal profile databases.</p>
       <ul>
         <li>The <a href="/check/en/">/check/en/</a> diagnostic runs directly in your browser; your IP address is not stored on our server, and only anonymized aggregate results (country, network type, provider, score) are sent to the public feed.</li>
-        <li>Contact form submissions are relayed via Web3Forms solely to reply to your inquiry and are never sold or used for spam.</li>
-        <li>Theme and local check history live strictly in your browser <code>localStorage</code>.</li>
+        <li><code>@alfafond_daily_bot</code> stores only your Telegram user ID, preferred language, alert thresholds, and Pro access expiry — never payment card details or personal identity documents.</li>
+        <li>Contact form submissions are relayed via Web3Forms solely to reply to your inquiry; theme and local check history live strictly in your browser <code>localStorage</code>.</li>
       </ul>
     </article>
 
     <article class="cell">
       <span class="tag">04 · Affiliate Disclosure</span>
       <h2>External links and open methodology</h2>
-      <p>To fund free utilities and infrastructure, selected external links to hosting, proxy, exchange, or broker providers may carry referral parameters.</p>
+      <p>To fund free utilities and infrastructure, selected external links to cloud GPU providers (RunPod, Vast.ai), hosting (DigitalOcean), proxy providers (Webshare), exchanges, or brokers may carry referral parameters.</p>
       <ul>
-        <li>Sponsored links are marked with <code>rel="sponsored"</code> and never add cost to the user.</li>
-        <li>Referral relationships never influence benchmark rankings, AI API prices, or exchange funding data.</li>
+        <li>All sponsored affiliate links are marked with <code>rel="sponsored"</code> and never add cost to the user.</li>
+        <li>Referral relationships never influence benchmark rankings, AI API prices (OpenRouter), cloud GPU rates (RunPod/Vast.ai), Polymarket CLOB scores, or exchange funding data.</li>
         <li>Open-source demos and repositories are published on <a href="https://github.com/ev609" target="_blank" rel="noopener noreferrer">GitHub</a>.</li>
       </ul>
     </article>
@@ -149,14 +152,15 @@
 
   <section class="contact-box" id="contacts">
     <h2>Public contacts</h2>
-    <p>For questions, data corrections, takedown requests, or engineering inquiries, reach out via our public channels or contact form:</p>
+    <p>For questions, data corrections, Telegram Stars billing support, takedown requests, or engineering inquiries, reach out via our public channels or contact form:</p>
     <div class="contact-links">
       <a class="btn btn-ok" href="/dev/#hire">Contact form →</a>
       <a class="btn btn-ghost" href="https://t.me/alfafond_markets" target="_blank" rel="noopener noreferrer">Telegram (EN) @alfafond_markets</a>
       <a class="btn btn-ghost" href="https://t.me/alfafond_ru" target="_blank" rel="noopener noreferrer">Telegram (RU) @alfafond_ru</a>
+      <a class="btn btn-ghost" href="https://t.me/alfafond_daily_bot" target="_blank" rel="noopener noreferrer">Bot @alfafond_daily_bot</a>
       <a class="btn btn-ghost" href="https://github.com/ev609" target="_blank" rel="noopener noreferrer">GitHub @ev609</a>
     </div>
-    <p class="meta-line">Last updated: 2026-12-29 · alfafond.com</p>
+    <p class="meta-line">Last updated: 2027-01-02 · alfafond.com</p>
   </section>
 </main>
 
@@ -165,14 +169,16 @@
     <div class="af-foot-row">
       <div class="af-foot-brand">
         <a class="af-foot-logo" href="/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/about</span></span></a>
-        <span class="af-foot-copy">© 2026 AlfaFond · independent engineering &amp; analytics</span>
+        <span class="af-foot-copy">© 2026–2027 AlfaFond · independent engineering &amp; analytics</span>
       </div>
       <nav class="af-foot-nav" aria-label="Footer navigation">
-        <a href="/dev/">Engineering /dev</a>
         <a href="/funding/">Funding</a>
+        <a href="/fund/">Paper Fund</a>
+        <a href="/polymarket/">Polymarket</a>
+        <a href="/gpu-pricing/">GPU Cloud</a>
         <a href="/ai-pricing/">AI Pricing</a>
         <a href="/check/en/">Network check</a>
-        <a href="/blog/en/">Blog</a>
+        <a href="/dev/">Engineering /dev</a>
         <a href="https://t.me/alfafond_markets" target="_blank" rel="noopener noreferrer">Telegram</a>
       </nav>
     </div>
