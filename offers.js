@@ -164,6 +164,13 @@
     return '/ai-pricing/';
   }
 
+  function gpuPricingPath(lang) {
+    if (lang === 'zh') return '/gpu-pricing/zh/';
+    if (lang === 'es') return '/gpu-pricing/es/';
+    if (lang === 'ru') return '/gpu-pricing/ru/';
+    return '/gpu-pricing/';
+  }
+
   function guidePath(lang) {
     if (lang === 'en') return '/blog/why-chatgpt-and-claude-block-vpns/';
     if (lang === 'zh') return '/blog/zh-chatgpt-claude-vpn/';
@@ -412,6 +419,8 @@
     track: track,
     scoreBandOf: scoreBandOf,
     ratingPath: ratingPath,
+    aiPricingPath: aiPricingPath,
+    gpuPricingPath: gpuPricingPath,
     exchangeTradeUrl: exchangeTradeUrl,
     aiModelUrl: aiModelUrl,
     ruBrokerUrl: ruBrokerUrl,

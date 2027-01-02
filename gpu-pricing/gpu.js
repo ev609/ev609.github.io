@@ -1,5 +1,6 @@
 /* AlfaFond /gpu-pricing — живой бенчмарк цен облачных GPU (RunPod + Vast.ai)
  * и калькулятор окупаемости Self-Host GPU vs AI Token API.
+ * Поддерживает языки EN / ZH / ES / RU (определяется по <html lang="...">).
  * Источники: ТОЛЬКО реальные публичные API (никаких выдуманных цен):
  * - https://alfafond-gpu-pricing.9690000.workers.dev/gpus (RunPod GraphQL + Vast.ai Verified)
  * - https://alfafond-ai-pricing.9690000.workers.dev/models (OpenRouter Public Catalog)
@@ -10,6 +11,160 @@
   var GPU_API = 'https://alfafond-gpu-pricing.9690000.workers.dev/gpus';
   var AI_API = 'https://alfafond-ai-pricing.9690000.workers.dev/models';
   var THEME_KEY = 'af_check_theme';
+
+  var RAW_LANG = (document.documentElement.lang || 'en').toLowerCase();
+  var LANG = RAW_LANG.indexOf('zh') === 0 ? 'zh'
+    : RAW_LANG.indexOf('es') === 0 ? 'es'
+    : RAW_LANG.indexOf('ru') === 0 ? 'ru' : 'en';
+
+  var I18N = {
+    en: {
+      themeLight: 'Switch to light theme',
+      themeDark: 'Switch to dark theme',
+      gpusUnit: 'GPUs',
+      synced: 'Synced',
+      hr: '/hr',
+      mo: '/mo',
+      vramUnit: 'GB VRAM',
+      rtxSub: function (mo) { return '24 GB · ' + mo + '/mo 24/7'; },
+      runpodLive: ' (RunPod live)',
+      noRunpod: 'No active RunPod tier',
+      noVast: 'No active Vast.ai host',
+      verifiedHosts: function (n) { return n + ' verified hosts'; },
+      verifiedShort: function (n) { return n + ' verified'; },
+      scopeSub: function (cnt, hrs, name) { return cnt + '× · ' + hrs + 'h/mo · ' + name; },
+      shown: function (n, total) { return 'Showing ' + n + ' of ' + total; },
+      empty: 'No GPUs match these filters. Try lowering minimum VRAM or clearing search.',
+      loading: 'Loading live GPU prices from RunPod and Vast.ai…',
+      errTitle: 'Failed to load live GPU pricing',
+      retry: 'Retry',
+      refresh: 'Refresh',
+      refreshing: 'Refreshing…',
+      save: function (amt) { return 'Save ' + amt + '/mo'; },
+      more: function (amt) { return '+' + amt + ' vs API'; },
+      benchPick: 'Pick live LLM API (100M tok/mo)…',
+      benchMoSuffix: '/mo)',
+      copyLink: 'Copy link',
+      copied: 'Copied!',
+      tgBtn: 'Telegram · Daily',
+      offerTag: 'Pay-per-second cloud GPUs',
+      offerTitle: 'Deploy DeepSeek, Qwen, or Llama on RunPod with zero idle burn',
+      offerDesc: 'Spin up dedicated H100, A100, L40S, or RTX 4090 pods or autoscaling serverless GPU endpoints in seconds — or pair with a $200 DigitalOcean backend credit.',
+      offerPrimary: 'Launch GPU on RunPod →',
+      offerSecondary: 'Get $200 cloud credit →',
+      aiFallback: '/ai-pricing/'
+    },
+    zh: {
+      themeLight: '切换为浅色主题',
+      themeDark: '切换为深色主题',
+      gpusUnit: '款 GPU',
+      synced: '同步于',
+      hr: '/小时',
+      mo: '/月',
+      vramUnit: 'GB 显存',
+      rtxSub: function (mo) { return '24 GB · 7×24 全天约 ' + mo + '/月'; },
+      runpodLive: '（RunPod 实时）',
+      noRunpod: '暂无 RunPod 报价',
+      noVast: '暂无 Vast.ai 节点',
+      verifiedHosts: function (n) { return n + ' 个认证主机'; },
+      verifiedShort: function (n) { return n + ' 个认证节点'; },
+      scopeSub: function (cnt, hrs, name) { return cnt + '× · ' + hrs + 'h/月 · ' + name; },
+      shown: function (n, total) { return '显示 ' + n + ' / ' + total + ' 款 GPU'; },
+      empty: '当前筛选条件下暂无 GPU，请降低最低显存要求或清空搜索。',
+      loading: '正在加载 RunPod 与 Vast.ai 实时 GPU 价格…',
+      errTitle: '无法加载实时云端 GPU 价格',
+      retry: '重试',
+      refresh: '刷新',
+      refreshing: '刷新中…',
+      save: function (amt) { return '省 ' + amt + '/月'; },
+      more: function (amt) { return '多 ' + amt + ' 对比 API'; },
+      benchPick: '选择实时 LLM API（1亿 token/月）…',
+      benchMoSuffix: '/月)',
+      copyLink: '复制链接',
+      copied: '已复制!',
+      tgBtn: 'Telegram · 每日速报',
+      offerTag: '按秒计费云端 GPU',
+      offerTitle: '在 RunPod 一键部署 DeepSeek / Qwen / Llama，零闲置浪费',
+      offerDesc: '几秒内启动 H100、A100、L40S 或 RTX 4090 独享容器与自动扩缩 Serverless GPU，也可搭配 $200 DigitalOcean 后端免费额度。',
+      offerPrimary: '使用 RunPod 启动 GPU →',
+      offerSecondary: '领取 $200 云额度 →',
+      aiFallback: '/ai-pricing/zh/'
+    },
+    es: {
+      themeLight: 'Cambiar a tema claro',
+      themeDark: 'Cambiar a tema oscuro',
+      gpusUnit: 'GPUs',
+      synced: 'Actualizado',
+      hr: '/h',
+      mo: '/mes',
+      vramUnit: 'GB VRAM',
+      rtxSub: function (mo) { return '24 GB · ' + mo + '/mes 24/7'; },
+      runpodLive: ' (RunPod en vivo)',
+      noRunpod: 'Sin nivel RunPod activo',
+      noVast: 'Sin nodo Vast.ai activo',
+      verifiedHosts: function (n) { return n + ' nodos verificados'; },
+      verifiedShort: function (n) { return n + ' verificados'; },
+      scopeSub: function (cnt, hrs, name) { return cnt + '× · ' + hrs + 'h/mes · ' + name; },
+      shown: function (n, total) { return 'Mostrando ' + n + ' de ' + total; },
+      empty: 'No hay GPUs con estos filtros. Prueba a bajar la VRAM mínima o borrar la búsqueda.',
+      loading: 'Cargando precios en vivo de RunPod y Vast.ai…',
+      errTitle: 'No se pudieron cargar los precios en vivo de GPU',
+      retry: 'Reintentar',
+      refresh: 'Actualizar',
+      refreshing: 'Actualizando…',
+      save: function (amt) { return 'Ahorra ' + amt + '/mes'; },
+      more: function (amt) { return '+' + amt + ' vs API'; },
+      benchPick: 'Elegir API LLM en vivo (100M tok/mes)…',
+      benchMoSuffix: '/mes)',
+      copyLink: 'Copiar enlace',
+      copied: '¡Copiado!',
+      tgBtn: 'Telegram · Diario',
+      offerTag: 'GPUs en la nube por segundo',
+      offerTitle: 'Despliega DeepSeek, Qwen o Llama en RunPod sin pagar por inactividad',
+      offerDesc: 'Lanza pods dedicados H100, A100, L40S o RTX 4090 y endpoints serverless en segundos, o combina con $200 de crédito gratis en DigitalOcean.',
+      offerPrimary: 'Lanzar GPU en RunPod →',
+      offerSecondary: 'Obtener $200 de crédito →',
+      aiFallback: '/ai-pricing/es/'
+    },
+    ru: {
+      themeLight: 'Включить светлую тему',
+      themeDark: 'Включить тёмную тему',
+      gpusUnit: 'GPU',
+      synced: 'Обновлено',
+      hr: '/ч',
+      mo: '/мес',
+      vramUnit: 'ГБ VRAM',
+      rtxSub: function (mo) { return '24 ГБ · ' + mo + '/мес 24/7'; },
+      runpodLive: ' (RunPod онлайн)',
+      noRunpod: 'Нет активного тарифа RunPod',
+      noVast: 'Нет активных хостов Vast.ai',
+      verifiedHosts: function (n) { return n + ' проверенных хостов'; },
+      verifiedShort: function (n) { return n + ' провер.'; },
+      scopeSub: function (cnt, hrs, name) { return cnt + '× · ' + hrs + 'ч/мес · ' + name; },
+      shown: function (n, total) { return 'Показано ' + n + ' из ' + total; },
+      empty: 'По выбранным фильтрам GPU нет. Снизьте минимум VRAM или очистите поиск.',
+      loading: 'Загружаем живые цены GPU с RunPod и Vast.ai…',
+      errTitle: 'Не удалось загрузить живые цены GPU',
+      retry: 'Повторить',
+      refresh: 'Обновить',
+      refreshing: 'Обновляем…',
+      save: function (amt) { return 'Экономия ' + amt + '/мес'; },
+      more: function (amt) { return '+' + amt + ' к API'; },
+      benchPick: 'Выбрать живой LLM API (100M ток./мес)…',
+      benchMoSuffix: '/мес)',
+      copyLink: 'Копировать ссылку',
+      copied: 'Скопировано!',
+      tgBtn: 'Telegram · Обзоры',
+      offerTag: 'Посекундная аренда облачных GPU',
+      offerTitle: 'Запустите DeepSeek, Qwen или Llama на RunPod без переплаты за простой',
+      offerDesc: 'Выделенные H100, A100, L40S и RTX 4090 или serverless GPU с автомасштабированием за секунды — плюс $200 бесплатного кредита на сервер DigitalOcean.',
+      offerPrimary: 'Запустить GPU на RunPod →',
+      offerSecondary: 'Получить $200 на сервер →',
+      aiFallback: '/ai-pricing/ru/'
+    }
+  };
+
+  var T = I18N[LANG] || I18N.en;
 
   var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
   var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -42,7 +197,7 @@
     var btn = $('btnTheme');
     if (btn) {
       btn.innerHTML = isLight ? ICON_MOON : ICON_SUN;
-      var lbl = isLight ? 'Switch to dark theme' : 'Switch to light theme';
+      var lbl = isLight ? T.themeDark : T.themeLight;
       btn.setAttribute('aria-label', lbl);
       btn.setAttribute('title', lbl);
     }
@@ -126,12 +281,12 @@
     if (!box || !state.data || !state.data.sources) return;
     box.innerHTML = state.data.sources.map(function (s) {
       var cls = 'ex-chip' + (s.ok ? '' : ' off');
-      return '<span class="' + cls + '"><span class="dot"></span><b>' + esc(s.name) + '</b> ' + esc(s.count) + ' GPUs</span>';
+      return '<span class="' + cls + '"><span class="dot"></span><b>' + esc(s.name) + '</b> ' + esc(s.count) + ' ' + esc(T.gpusUnit) + '</span>';
     }).join('');
     var upd = $('gpuUpdated');
     if (upd && state.data.ts) {
       var d = new Date(state.data.ts);
-      upd.textContent = 'Synced ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      upd.textContent = T.synced + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     }
   }
 
@@ -166,21 +321,21 @@
       var k4 = $('kpiScopeMonthly'), k4s = $('kpiScopeMonthlySub');
 
       if (k1 && best) {
-        k1.textContent = fmtHr(best.bestHourly) + '/hr';
-        if (k1s) k1s.textContent = best.name + ' · ' + best.vramGb + ' GB VRAM';
+        k1.textContent = fmtHr(best.bestHourly) + T.hr;
+        if (k1s) k1s.textContent = best.name + ' · ' + best.vramGb + ' ' + T.vramUnit;
       }
       if (k2) {
-        k2.textContent = bestRp ? fmtHr(bestRp.px) + '/hr' : '—';
-        if (k2s) k2s.textContent = bestRp ? bestRp.gpu.name + ' (RunPod live)' : 'No active RunPod tier';
+        k2.textContent = bestRp ? fmtHr(bestRp.px) + T.hr : '—';
+        if (k2s) k2s.textContent = bestRp ? bestRp.gpu.name + T.runpodLive : T.noRunpod;
       }
       if (k3) {
-        k3.textContent = bestVast ? fmtHr(bestVast.vastMin) + '/hr' : '—';
-        if (k3s) k3s.textContent = bestVast ? bestVast.name + ' · ' + (bestVast.vastOffers || 1) + ' verified hosts' : 'No active Vast.ai host';
+        k3.textContent = bestVast ? fmtHr(bestVast.vastMin) + T.hr : '—';
+        if (k3s) k3s.textContent = bestVast ? bestVast.name + ' · ' + T.verifiedHosts(bestVast.vastOffers || 1) : T.noVast;
       }
       if (k4 && best) {
         var estMo = calcMonthly(best);
-        k4.textContent = fmtUsd(estMo) + '/mo';
-        if (k4s) k4s.textContent = state.gpuCount + '× · ' + state.hoursMo + 'h/mo · ' + best.name;
+        k4.textContent = fmtUsd(estMo) + T.mo;
+        if (k4s) k4s.textContent = T.scopeSub(state.gpuCount, state.hoursMo, best.name);
       }
       return;
     }
@@ -196,20 +351,20 @@
     var e4s = $('kpiBestVramSub');
 
     if (e1 && s.h100) {
-      e1.textContent = fmtHr(s.h100.bestHourly) + '/hr';
-      if (e1s) e1s.textContent = s.h100.name + ' · ' + s.h100.vramGb + ' GB VRAM';
+      e1.textContent = fmtHr(s.h100.bestHourly) + T.hr;
+      if (e1s) e1s.textContent = s.h100.name + ' · ' + s.h100.vramGb + ' ' + T.vramUnit;
     }
     if (e2 && s.a100) {
-      e2.textContent = fmtHr(s.a100.bestHourly) + '/hr';
-      if (e2s) e2s.textContent = s.a100.name + ' · ' + s.a100.vramGb + ' GB VRAM';
+      e2.textContent = fmtHr(s.a100.bestHourly) + T.hr;
+      if (e2s) e2s.textContent = s.a100.name + ' · ' + s.a100.vramGb + ' ' + T.vramUnit;
     }
     if (e3 && s.rtx4090) {
-      e3.textContent = fmtHr(s.rtx4090.bestHourly) + '/hr';
-      if (e3s) e3s.textContent = '24 GB · ' + fmtUsd(s.rtx4090.bestHourly * 730) + '/mo 24/7';
+      e3.textContent = fmtHr(s.rtx4090.bestHourly) + T.hr;
+      if (e3s) e3s.textContent = T.rtxSub(fmtUsd(s.rtx4090.bestHourly * 730));
     }
     if (e4 && s.bestValueVram) {
       e4.textContent = '$' + s.bestValueVram.usdPerGbHr.toFixed(4);
-      if (e4s) e4s.textContent = s.bestValueVram.name + ' (' + fmtHr(s.bestValueVram.bestHourly) + '/hr)';
+      if (e4s) e4s.textContent = s.bestValueVram.name + ' (' + fmtHr(s.bestValueVram.bestHourly) + T.hr + ')';
     }
   }
 
@@ -247,9 +402,9 @@
       th.classList.toggle('desc', k === state.sortCol && state.sortDir === 'desc');
     });
 
-    if (badge) badge.textContent = 'Showing ' + filtered.length + ' of ' + all.length;
+    if (badge) badge.textContent = T.shown(filtered.length, all.length);
     if (!filtered.length) {
-      tbody.innerHTML = '<tr><td colspan="9" class="dim">No GPUs match these filters. Try lowering minimum VRAM or clearing search.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" class="dim">' + esc(T.empty) + '</td></tr>';
       return;
     }
 
@@ -262,8 +417,8 @@
       var diff = apiBill - mo;
       var deltaHtml = apiBill > 0
         ? (diff >= 0
-            ? '<span class="delta-pill save">Save ' + esc(fmtUsd(diff)) + '/mo</span>'
-            : '<span class="delta-pill more">+' + esc(fmtUsd(Math.abs(diff))) + ' vs API</span>')
+            ? '<span class="delta-pill save">' + esc(T.save(fmtUsd(diff))) + '</span>'
+            : '<span class="delta-pill more">' + esc(T.more(fmtUsd(Math.abs(diff)))) + '</span>')
         : '<span class="dim">—</span>';
 
       var vramCls = 'vram-pill' + (g.gpuClass === 'datacenter' ? ' dc' : '');
@@ -272,7 +427,7 @@
       var vastCls = g.vastMin != null && g.vastMin === g.bestHourly ? 'px-best' : '';
       var vastCell = g.vastMin != null
         ? '<span class="' + vastCls + '">' + esc(fmtHr(g.vastMin)) + '</span>' +
-          (g.vastOffers ? '<span class="vast-sub">' + esc(g.vastOffers) + ' verified</span>' : '')
+          (g.vastOffers ? '<span class="vast-sub">' + esc(T.verifiedShort(g.vastOffers)) + '</span>' : '')
         : '<span class="dim">—</span>';
 
       var hasRunpod = g.runpodSecure != null || g.runpodCommunity != null;
@@ -302,7 +457,7 @@
     if (!slot) return;
     var urls = (window.AF_OFFERS && window.AF_OFFERS.PARTNER_URLS) || {};
     var rp = runpodUrl();
-    var doUrl = urls.digitalocean_ref || '/ai-pricing/';
+    var doUrl = urls.digitalocean_ref || T.aiFallback;
     var doExt = !!urls.digitalocean_ref;
     var rpRel = rp.sponsored ? ' rel="sponsored noopener noreferrer" target="_blank"' : ' target="_blank" rel="noopener noreferrer"';
     var doRel = doExt ? ' rel="sponsored noopener noreferrer" target="_blank"' : '';
@@ -311,25 +466,25 @@
     slot.innerHTML =
       '<div class="offer-card" data-slot="gpu_pricing_bottom">' +
         '<div class="offer-body">' +
-          '<span class="offer-tag">Pay-per-second cloud GPUs</span>' +
-          '<h3 class="offer-title">Deploy DeepSeek, Qwen, or Llama on RunPod with zero idle burn</h3>' +
-          '<p class="offer-desc">Spin up dedicated H100, A100, L40S, or RTX 4090 pods or autoscaling serverless GPU endpoints in seconds — or pair with a $200 DigitalOcean backend credit.</p>' +
+          '<span class="offer-tag">' + esc(T.offerTag) + '</span>' +
+          '<h3 class="offer-title">' + esc(T.offerTitle) + '</h3>' +
+          '<p class="offer-desc">' + esc(T.offerDesc) + '</p>' +
         '</div>' +
         '<div class="offer-actions">' +
-          '<a class="btn btn-ok offer-primary" href="' + esc(rp.href) + '"' + rpRel + '>Launch GPU on RunPod →</a>' +
-          '<a class="btn btn-ghost offer-secondary" href="' + esc(doUrl) + '"' + doRel + '>Get $200 cloud credit →</a>' +
+          '<a class="btn btn-ok offer-primary" href="' + esc(rp.href) + '"' + rpRel + '>' + esc(T.offerPrimary) + '</a>' +
+          '<a class="btn btn-ghost offer-secondary" href="' + esc(doUrl) + '"' + doRel + '>' + esc(T.offerSecondary) + '</a>' +
         '</div>' +
       '</div>';
 
     if (window.AF_OFFERS && window.AF_OFFERS.track) {
-      window.AF_OFFERS.track('view', 'gpu_pricing_bottom', 'runpod_gpu_bench', { lang: 'en' });
+      window.AF_OFFERS.track('view', 'gpu_pricing_bottom', 'runpod_gpu_bench', { lang: LANG });
       var p = slot.querySelector('.offer-primary');
       if (p) p.addEventListener('click', function () {
-        window.AF_OFFERS.track('click', 'gpu_pricing_bottom', 'runpod_gpu_bench', { lang: 'en' });
+        window.AF_OFFERS.track('click', 'gpu_pricing_bottom', 'runpod_gpu_bench', { lang: LANG });
       });
       var s = slot.querySelector('.offer-secondary');
       if (s) s.addEventListener('click', function () {
-        window.AF_OFFERS.track('click', 'gpu_pricing_bottom', 'digitalocean_gpu_bench', { lang: 'en' });
+        window.AF_OFFERS.track('click', 'gpu_pricing_bottom', 'digitalocean_gpu_bench', { lang: LANG });
       });
     }
   }
@@ -347,10 +502,10 @@
           .slice(0, 20);
         if (!picked.length) return;
         state.aiModels = picked;
-        var html = '<option value="">Pick live LLM API (100M tok/mo)…</option>';
+        var html = '<option value="">' + esc(T.benchPick) + '</option>';
         picked.forEach(function (m) {
           var mo100 = Math.round(75 * m.inPer1M + 25 * m.outPer1M);
-          html += '<option value="' + esc(mo100) + '">' + esc(m.providerName + ' · ' + m.name + ' (~$' + mo100 + '/mo)') + '</option>';
+          html += '<option value="' + esc(mo100) + '">' + esc(m.providerName + ' · ' + m.name + ' (~$' + mo100 + T.benchMoSuffix) + '</option>';
         });
         sel.innerHTML = html;
       })
@@ -360,9 +515,9 @@
   function load(forceFresh) {
     var tbody = $('gpuBody');
     var btn = $('btnRefresh');
-    if (btn) { btn.disabled = true; btn.textContent = 'Refreshing…'; }
+    if (btn) { btn.disabled = true; btn.textContent = T.refreshing; }
     if (!state.data && tbody) {
-      tbody.innerHTML = '<tr><td colspan="9" class="dim">Loading live GPU prices from RunPod and Vast.ai…</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" class="dim">' + esc(T.loading) + '</td></tr>';
     }
     fetch(GPU_API + (forceFresh ? '?fresh=1' : ''), { mode: 'cors' })
       .then(function (r) {
@@ -378,13 +533,13 @@
       })
       .catch(function () {
         if (tbody) {
-          tbody.innerHTML = '<tr><td colspan="9"><span class="bad-t">Failed to load live GPU pricing</span> <button type="button" class="btn btn-ghost" id="btnGpuRetry">Retry</button></td></tr>';
+          tbody.innerHTML = '<tr><td colspan="9"><span class="bad-t">' + esc(T.errTitle) + '</span> <button type="button" class="btn btn-ghost" id="btnGpuRetry">' + esc(T.retry) + '</button></td></tr>';
           var rb = $('btnGpuRetry');
           if (rb) rb.addEventListener('click', function () { load(true); });
         }
       })
       .finally(function () {
-        if (btn) { btn.disabled = false; btn.textContent = 'Refresh'; }
+        if (btn) { btn.disabled = false; btn.textContent = T.refresh; }
       });
   }
 
@@ -532,32 +687,32 @@
         copyBtn.type = 'button';
         copyBtn.className = 'btn btn-ghost gpu-copy-link';
         copyBtn.style.cssText = 'height:32px;padding:0 12px;font-size:.78rem';
-        copyBtn.textContent = 'Copy link';
+        copyBtn.textContent = T.copyLink;
         copyBtn.addEventListener('click', function () {
           var shareUrl = buildShareUrl();
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(shareUrl).then(function () {
-              copyBtn.textContent = 'Copied!';
-              setTimeout(function () { copyBtn.textContent = 'Copy link'; }, 1600);
+              copyBtn.textContent = T.copied;
+              setTimeout(function () { copyBtn.textContent = T.copyLink; }, 1600);
             }).catch(function () {});
           }
           if (window.AF_OFFERS && window.AF_OFFERS.track) {
-            window.AF_OFFERS.track('click', 'gpu_share_link', pageSlug, { lang: 'en' });
+            window.AF_OFFERS.track('click', 'gpu_share_link', pageSlug, { lang: LANG });
           }
         });
         meta.appendChild(copyBtn);
       }
       if (meta && !meta.querySelector('.fund-tg-btn') && window.AF_OFFERS && window.AF_OFFERS.telegramChannel) {
-        var ch = window.AF_OFFERS.telegramChannel('en');
+        var ch = window.AF_OFFERS.telegramChannel(LANG);
         var tg = document.createElement('a');
         tg.className = 'btn btn-ghost fund-tg-btn';
         tg.href = ch.href;
         tg.target = '_blank';
         tg.rel = 'noopener noreferrer';
-        tg.textContent = 'Telegram · Daily';
+        tg.textContent = T.tgBtn;
         tg.addEventListener('click', function () {
           if (window.AF_OFFERS && window.AF_OFFERS.track) {
-            window.AF_OFFERS.track('click', 'gpu_tg', ch.id, { lang: 'en' });
+            window.AF_OFFERS.track('click', 'gpu_tg', ch.id, { lang: LANG });
           }
         });
         meta.appendChild(tg);
@@ -569,7 +724,7 @@
       tbody.addEventListener('click', function (ev) {
         var a = ev.target && ev.target.closest ? ev.target.closest('a[data-track-gpu]') : null;
         if (!a || !window.AF_OFFERS || !window.AF_OFFERS.track) return;
-        window.AF_OFFERS.track('click', 'gpu_row_click', a.getAttribute('data-track-gpu'), { lang: 'en' });
+        window.AF_OFFERS.track('click', 'gpu_row_click', a.getAttribute('data-track-gpu'), { lang: LANG });
       });
     }
   }

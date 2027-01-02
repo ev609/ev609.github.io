@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云端 GPU 实时价格对比：H100、A100、B200、RTX 4090 与大模型自托管计算器 · AlfaFond</title>
+<meta name="description" content="实时对比 RunPod 与 Vast.ai 上 H100、H200、B200、A100 80GB、L40S 与 RTX 4090/5090 每小时租用价格，一键测算开源大模型自托管相对 Token API 的月度回本点。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfafond.com/gpu-pricing/zh/">
+<meta property="og:title" content="云端 GPU 实时价格对比：H100、A100、B200 与 RTX 4090 · AlfaFond">
+<meta property="og:description" content="每 15 分钟同步 RunPod 与 Vast.ai 真实每小时云端 GPU 报价，直观对比开源 LLM 自托管与 Token API 月度账单。">
+<meta property="og:image" content="https://alfafond.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alfafond.com/assets/og-en.png">
+<link rel="canonical" href="https://alfafond.com/gpu-pricing/zh/">
+<link rel="alternate" hreflang="en" href="https://alfafond.com/gpu-pricing/">
+<link rel="alternate" hreflang="zh-Hans" href="https://alfafond.com/gpu-pricing/zh/">
+<link rel="alternate" hreflang="es" href="https://alfafond.com/gpu-pricing/es/">
+<link rel="alternate" hreflang="ru" href="https://alfafond.com/gpu-pricing/ru/">
+<link rel="alternate" hreflang="x-default" href="https://alfafond.com/gpu-pricing/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AlfaFond 云端 GPU 实时价格与 LLM 自托管计算器",
+  "url": "https://alfafond.com/gpu-pricing/zh/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "zh-Hans",
+  "isAccessibleForFree": true,
+  "description": "实时聚合 RunPod 与 Vast.ai 的云端 GPU 每小时租用价格，并提供开源大模型自托管与 Token API 月度成本对比计算器。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "云端租用一张 H100 或 A100 GPU 每小时多少钱？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "实时报价随云端等级与库存波动。本工具每 15 分钟直接拉取 RunPod（安全云与社区云）及 Vast.ai 认证主机的公开市场数据——通常 RTX 4090 约 $0.34–$0.90/小时，A100 80GB 约 $0.65–$2.19/小时，H100 80GB 约 $1.99–$4.39/小时。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "什么时候在云端 GPU 自托管开源大模型比调用 Token API 更划算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "当月度 API 账单超过对应运行时长的独享 GPU 租金时（例如单卡或双卡 48GB–80GB GPU 约 $300–$1,500/月），使用 vLLM 或 SGLang 自托管 DeepSeek、Qwen 或 Llama 通常可降低 50–80% 推理成本，同时保证完整数据隐私。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "部署 Llama 70B、Qwen 32B 或 DeepSeek-R1 需要多大显存？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "实用参考：24 GB 显存（RTX 4090 / 3090 / L4）适合 7B–14B 模型或 32B 4-bit 量化；48 GB 显存（L40S / A40 / RTX 6000 Ada）可运行 Qwen 32B FP8 或 Llama 70B Q4；80–96 GB 显存（H100 / A100 80GB / RTX PRO 6000）可流畅运行 70B FP8 并留足 KV-Cache；180–288 GB（B200 / B300 / MI300X）适合 DeepSeek-V3/R1 等超大 MoE 模型。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "这里的 GPU 价格数据来自哪里？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "全部价格直接来自 RunPod 公开 GraphQL API 与 Vast.ai 认证主机 Bundles API，并在边缘节点缓存 15 分钟，无任何人工或模拟价格。"
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234ae39e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2325b876%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2230.5%22%20height%3D%2230.5%22%20rx%3D%227.25%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.22%29%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%208.5H12L16.5%2023.5H13.7L12.75%2020.1H9.25L8.3%2023.5H5.5L10%208.5ZM11%2012.1L9.8%2017.6H12.2L11%2012.1Z%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20d%3D%22M18.2%208.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<link rel="stylesheet" href="/depth.css?v=5">
+<link rel="stylesheet" href="/tokens.css?v=2">
+<link rel="stylesheet" href="/check/check.css?v=18">
+<link rel="stylesheet" href="/funding/funding.css?v=4">
+<link rel="stylesheet" href="/ai-pricing/pricing.css?v=1">
+<link rel="stylesheet" href="/gpu-pricing/gpu.css?v=2">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="logo">
+      <a href="/">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g1)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg>
+        <span>ALFAFOND</span>
+        <span class="path">/gpu-pricing</span>
+      </a>
+    </div>
+    <div class="bar-right">
+      <nav aria-label="导航">
+        <a href="/dev/">开发服务</a><a href="/ai-pricing/zh/">AI 价格</a><a href="/gpu-pricing/zh/" class="on">云 GPU</a><a href="/funding/zh/">资金费率</a><a href="/check/zh/">网络检测</a>
+      </nav>
+      <a class="mob-link" href="/ai-pricing/zh/">AI API</a>
+      <button id="btnTheme" type="button" class="theme-btn" aria-label="切换为浅色主题" title="切换为浅色主题"></button>
+      <div class="lang" role="group" aria-label="语言">
+        <a href="/gpu-pricing/" hreflang="en">EN</a><a href="/gpu-pricing/zh/" hreflang="zh-Hans" class="on" aria-current="true">中文</a><a href="/gpu-pricing/es/" hreflang="es">ES</a><a href="/gpu-pricing/ru/" hreflang="ru">RU</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">云端 GPU 实时追踪 · 每 15 分钟自动同步 · RunPod + Vast.ai</div>
+    <h1>云端 GPU 价格 <span class="ok">与大模型自托管计算器</span></h1>
+    <p class="lead">实时对比 RunPod 与 Vast.ai 的 <b>H100、H200、B200、A100 80GB、L40S 与 RTX 4090/5090</b> 每小时租金，精确测算何时自托管开源大模型比按量调用 Token API 更省钱。</p>
+
+    <div class="fund-status-row">
+      <div id="gpuSources" class="ex-chips" aria-label="已接入的 GPU 算力平台">
+        <span class="ex-chip"><span class="dot"></span><b>正在加载 GPU 算力市场…</b></span>
+      </div>
+      <div class="fund-meta">
+        <span id="gpuUpdated">—</span>
+        <button id="btnRefresh" type="button" class="btn btn-ghost" style="height:32px;padding:0 12px;font-size:.78rem">刷新</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><span>H100 80GB 最低起</span><b id="kpiH100" class="ok">—</b><small id="kpiH100Sub">实时每小时租金</small></div>
+      <div class="kpi-card"><span>A100 80GB 最低起</span><b id="kpiA100" class="ok">—</b><small id="kpiA100Sub">实时每小时租金</small></div>
+      <div class="kpi-card"><span>RTX 4090 24GB 最低起</span><b id="kpi4090">—</b><small id="kpi4090Sub">高性价比入门卡</small></div>
+      <div class="kpi-card"><span>最低 $/GB 显存单价</span><b id="kpiBestVram">—</b><small id="kpiBestVramSub">每 GB 每小时成本</small></div>
+    </div>
+
+    <div class="seo-links-row" aria-label="热门 GPU 价格专题">
+      <span class="seo-links-label">GPU 专题：</span>
+      <a class="seo-chip on" href="/gpu-pricing/zh/">全部 37 款 GPU</a>
+      <a class="seo-chip" href="/gpu-pricing/h100/">H100 80GB</a>
+      <a class="seo-chip" href="/gpu-pricing/a100/">A100 80GB/40GB</a>
+      <a class="seo-chip" href="/gpu-pricing/rtx-4090/">RTX 4090 / 5090</a>
+      <a class="seo-chip" href="/gpu-pricing/b200/">B200 / H200</a>
+      <a class="seo-chip" href="/gpu-pricing/l40s/">L40S / 48GB</a>
+      <a class="seo-chip" href="/gpu-pricing/runpod-vs-vast/">RunPod vs Vast.ai</a>
+      <a class="seo-chip" href="/gpu-pricing/deepseek-gpu-cost/">DeepSeek 自托管</a>
+      <a class="seo-chip" href="/gpu-pricing/llama-70b-gpu-cost/">Llama 70B 成本</a>
+      <a class="seo-chip" href="/widgets/">实时 SVG 徽章</a>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="budget-panel">
+      <div class="budget-top">
+        <div class="budget-presets" role="group" aria-label="GPU 运行时长预设">
+          <button type="button" data-hours-preset="40" aria-pressed="false">开发/微调 · 40h/月</button>
+          <button type="button" class="on" data-hours-preset="176" aria-pressed="true">工作日 · 176h/月</button>
+          <button type="button" data-hours-preset="730" aria-pressed="false">7×24 生产 · 730h/月</button>
+        </div>
+        <div class="budget-inputs">
+          <div class="tok-field">
+            <label for="hoursInput">小时 / 月</label>
+            <input id="hoursInput" type="number" min="1" max="744" step="10" value="176">
+          </div>
+          <div class="tok-field">
+            <label for="gpuCountSelect">卡数</label>
+            <select id="gpuCountSelect" class="fund-select" style="height:28px;padding:0 24px 0 8px;font-size:.8rem">
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+              <option value="8">8×</option>
+            </select>
+          </div>
+          <div class="tok-field">
+            <label for="apiBillInput">月度 API 账单 ($)</label>
+            <input id="apiBillInput" type="number" min="0" step="100" value="1500">
+          </div>
+        </div>
+      </div>
+      <div class="gpu-api-ref">
+        <div class="gpu-api-ref-left">
+          <span>对比实时大模型 API（1 亿 Token/月）：</span>
+          <select id="apiBenchSelect" class="fund-select" aria-label="选择实时 LLM API 成本基准">
+            <option value="">选择实时 LLM API（1亿 token/月）…</option>
+          </select>
+        </div>
+        <a href="/ai-pricing/zh/" class="badge" style="text-decoration:none">打开完整 AI API 计算器 →</a>
+      </div>
+    </div>
+
+    <div class="fund-controls">
+      <div class="fund-controls-left">
+        <div class="seg filter-pills" role="group" aria-label="GPU 级别">
+          <button type="button" class="on" data-gpu-class="all" aria-pressed="true">全部 GPU</button>
+          <button type="button" data-gpu-class="datacenter" aria-pressed="false">数据中心</button>
+          <button type="button" data-gpu-class="workstation" aria-pressed="false">工作站</button>
+          <button type="button" data-gpu-class="consumer" aria-pressed="false">消费级</button>
+        </div>
+        <select id="vramSelect" class="fund-select" aria-label="最低显存">
+          <option value="0">不限显存</option>
+          <option value="24">显存 ≥ 24 GB</option>
+          <option value="48">显存 ≥ 48 GB</option>
+          <option value="80">显存 ≥ 80 GB</option>
+          <option value="140">显存 ≥ 140 GB</option>
+        </select>
+      </div>
+      <div class="fund-controls-right">
+        <input id="gpuSearch" type="search" class="rating-search" placeholder="H100, A100, 4090, 70B…" aria-label="搜索 GPU 或适用模型">
+        <span id="gpuCountBadge" class="badge">加载中…</span>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead id="gpuHead">
+          <tr>
+            <th class="th-sort" data-sort="vramGb">GPU 与显存</th>
+            <th class="num th-sort" data-sort="runpodSecure">RunPod 安全云</th>
+            <th class="num th-sort" data-sort="runpodCommunity">RunPod 社区云</th>
+            <th class="num th-sort" data-sort="vastMin">Vast.ai 最低</th>
+            <th class="num th-sort sorted asc" data-sort="bestHourly">最优 / 小时</th>
+            <th class="num th-sort" data-sort="usdPerGbHr">$/GB-时</th>
+            <th class="num th-sort" data-sort="monthly">预计 / 月</th>
+            <th class="num">对比 API</th>
+            <th class="num">部署</th>
+          </tr>
+        </thead>
+        <tbody id="gpuBody"><tr><td colspan="9" class="dim">正在加载 RunPod 与 Vast.ai 实时 GPU 价格…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="fund-note">全部报价直接拉取自 RunPod GraphQL API（安全云与社区云）及 Vast.ai 认证单卡主机 Bundles API，每 15 分钟自动更新。月度估算不含持久化网络存储与出网流量费。</p>
+  </section>
+
+  <section class="block">
+    <div class="sec-label">02 · 云端 GPU 与自托管常见问题</div>
+    <h2 class="sec-h">如何在 H100、A100、RTX 4090 与 Token API 间抉择</h2>
+    <div class="faq">
+      <details open>
+        <summary>租用 H100 或 A100 GPU 每小时大概需要多少钱？</summary>
+        <p>实时价格取决于云端安全等级与区域库存。本页每 15 分钟同步 RunPod 与 Vast.ai 公开 API，方便您在同一张表中对比 SOC2 数据中心安全云、社区云和认证算力市场报价。</p>
+      </details>
+      <details>
+        <summary>什么时候自托管开源模型比 OpenAI / Claude API 更便宜？</summary>
+        <p>在上方输入您当前的月度 API 支出（或直接选择 1 亿 Token/月 的实时模型基准）。表格中显示绿色<b>省</b>标签的 GPU 意味着独享算力月成本低于按 Token 计费——尤其适合编程 Agent、批量抽取和企业内部高频工具。</p>
+      </details>
+      <details>
+        <summary>主流开源大语言模型分别需要多大显存？</summary>
+        <p><b>24 GB</b>（RTX 4090 / 3090 / L4）适合 7B–14B FP16 或 32B Q4；<b>48 GB</b>（L40S / A40 / RTX 6000 Ada）适合 Qwen 32B FP8 或 Llama 70B Q4；<b>80–96 GB</b>（H100 / A100 80GB / RTX PRO 6000）可运行 70B FP8 并提供充裕 KV-Cache；<b>180–288 GB</b>（B200 / B300 / MI300X）面向 DeepSeek-V3/R1 等旗舰 MoE 模型。</p>
+      </details>
+    </div>
+  </section>
+
+  <div id="gpuOfferSlot" class="offer-slot" style="margin-top:28px" hidden></div>
+</main>
+
+<footer class="af-foot">
+  <div class="wrap">
+    <div class="af-foot-row">
+      <div class="af-foot-brand">
+        <a class="af-foot-logo" href="/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/gpu-pricing</span></span></a>
+        <span class="af-foot-copy">© 2026 AlfaFond · RunPod 与 Vast.ai 实时 GPU 价格追踪</span>
+      </div>
+      <nav class="af-foot-nav" aria-label="页脚导航"><a href="/gpu-pricing/zh/">云 GPU 价格</a><a href="/ai-pricing/zh/">AI API 价格</a><a href="/funding/zh/">资金费率</a><a href="/widgets/">实时徽章</a><a href="/check/zh/">网络检测</a><a href="/dev/">开发服务</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/offers.js?v=6"></script>
+<script src="/gpu-pricing/gpu.js?v=3"></script>
+<script src="/lang-suggest.js?v=4"></script>
+<script defer src="/analytics.js?v=2"></script>
+</body>
+</html>

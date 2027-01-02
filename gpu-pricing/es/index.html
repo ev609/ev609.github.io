@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios en vivo de GPU en la nube: H100, A100, B200 y RTX 4090 vs API LLM · AlfaFond</title>
+<meta name="description" content="Compara tarifas por hora en vivo en RunPod y Vast.ai para H100, H200, B200, A100 80GB, L40S y RTX 4090/5090 — con calculadora de punto de equilibrio entre auto-hospedar LLMs y APIs por token.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfafond.com/gpu-pricing/es/">
+<meta property="og:title" content="Precios en vivo de GPU en la nube: H100, A100, B200 y RTX 4090 · AlfaFond">
+<meta property="og:description" content="Tarifas por hora sincronizadas cada 15 min desde RunPod y Vast.ai para calcular cuándo auto-hospedar modelos abiertos supera a las APIs por token.">
+<meta property="og:image" content="https://alfafond.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alfafond.com/assets/og-en.png">
+<link rel="canonical" href="https://alfafond.com/gpu-pricing/es/">
+<link rel="alternate" hreflang="en" href="https://alfafond.com/gpu-pricing/">
+<link rel="alternate" hreflang="zh-Hans" href="https://alfafond.com/gpu-pricing/zh/">
+<link rel="alternate" hreflang="es" href="https://alfafond.com/gpu-pricing/es/">
+<link rel="alternate" hreflang="ru" href="https://alfafond.com/gpu-pricing/ru/">
+<link rel="alternate" hreflang="x-default" href="https://alfafond.com/gpu-pricing/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AlfaFond Precios en vivo de GPU en la nube y Calculadora LLM",
+  "url": "https://alfafond.com/gpu-pricing/es/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "es",
+  "isAccessibleForFree": true,
+  "description": "Comparador en tiempo real de precios por hora de GPUs en RunPod y Vast.ai con calculadora mensual frente a APIs de tokens LLM."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta alquilar una GPU H100 o A100 por hora en la nube?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las tarifas cambian según el nivel de nube y disponibilidad. Nuestro rastreador consulta cada 15 minutos las APIs en vivo de RunPod (Secure Cloud y Community Cloud) y nodos verificados de Vast.ai — normalmente RTX 4090 entre $0.34–$0.90/h, A100 80GB entre $0.65–$2.19/h y H100 80GB entre $1.99–$4.39/h."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuándo sale más barato auto-hospedar un LLM en GPU que pagar APIs por token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cuando tu factura mensual de API supera el alquiler de una GPU dedicada durante tus horas activas (por ejemplo, $300–$1,500/mes en 1×–2× GPU de 48–80 GB o pods serverless), ejecutar Qwen, Llama o DeepSeek con vLLM o SGLang suele ahorrar entre 50% y 80% con privacidad total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánta VRAM necesito para ejecutar Llama 70B, Qwen 32B o DeepSeek-R1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regla práctica: 24 GB VRAM (RTX 4090 / 3090 / L4) cubre modelos de 7B–14B o 32B en 4-bit; 48 GB VRAM (L40S / A40 / RTX 6000 Ada) corre Qwen 32B FP8 o Llama 70B Q4; 80–96 GB (H100 / A100 80GB / RTX PRO 6000) ejecuta 70B FP8 con amplio KV-cache; y 180–288 GB (B200 / B300 / MI300X) admite modelos MoE masivos como DeepSeek-V3/R1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿De dónde proceden estos precios de GPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Todos los precios se obtienen directamente de las APIs públicas oficiales (RunPod GraphQL API y Vast.ai Verified Bundles API) y se cachean en el edge durante 15 minutos sin valores manuales ni estimados."
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234ae39e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2325b876%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2230.5%22%20height%3D%2230.5%22%20rx%3D%227.25%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.22%29%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%208.5H12L16.5%2023.5H13.7L12.75%2020.1H9.25L8.3%2023.5H5.5L10%208.5ZM11%2012.1L9.8%2017.6H12.2L11%2012.1Z%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20d%3D%22M18.2%208.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<link rel="stylesheet" href="/depth.css?v=5">
+<link rel="stylesheet" href="/tokens.css?v=2">
+<link rel="stylesheet" href="/check/check.css?v=18">
+<link rel="stylesheet" href="/funding/funding.css?v=4">
+<link rel="stylesheet" href="/ai-pricing/pricing.css?v=1">
+<link rel="stylesheet" href="/gpu-pricing/gpu.css?v=2">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="logo">
+      <a href="/">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g1)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg>
+        <span>ALFAFOND</span>
+        <span class="path">/gpu-pricing</span>
+      </a>
+    </div>
+    <div class="bar-right">
+      <nav aria-label="Navegación">
+        <a href="/dev/">Servicios</a><a href="/ai-pricing/es/">Precios IA</a><a href="/gpu-pricing/es/" class="on">GPU Cloud</a><a href="/funding/es/">Funding</a><a href="/check/es/">Test de red</a>
+      </nav>
+      <a class="mob-link" href="/ai-pricing/es/">API IA</a>
+      <button id="btnTheme" type="button" class="theme-btn" aria-label="Cambiar a tema claro" title="Cambiar a tema claro"></button>
+      <div class="lang" role="group" aria-label="Idioma">
+        <a href="/gpu-pricing/" hreflang="en">EN</a><a href="/gpu-pricing/zh/" hreflang="zh-Hans">中文</a><a href="/gpu-pricing/es/" hreflang="es" class="on" aria-current="true">ES</a><a href="/gpu-pricing/ru/" hreflang="ru">RU</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker">Rastreador GPU en vivo · sincronizado cada 15m · RunPod + Vast.ai</div>
+    <h1>Precios de GPU en la nube <span class="ok">y calculadora LLM</span></h1>
+    <p class="lead">Compara precios por hora reales para <b>H100, H200, B200, A100 80GB, L40S y RTX 4090/5090</b> en RunPod y Vast.ai, y calcula exactamente cuándo auto-hospedar modelos abiertos supera tu factura mensual de API.</p>
+
+    <div class="fund-status-row">
+      <div id="gpuSources" class="ex-chips" aria-label="Mercados de GPU conectados">
+        <span class="ex-chip"><span class="dot"></span><b>Cargando mercados GPU…</b></span>
+      </div>
+      <div class="fund-meta">
+        <span id="gpuUpdated">—</span>
+        <button id="btnRefresh" type="button" class="btn btn-ghost" style="height:32px;padding:0 12px;font-size:.78rem">Actualizar</button>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><span>H100 80GB desde</span><b id="kpiH100" class="ok">—</b><small id="kpiH100Sub">tarifa por hora en vivo</small></div>
+      <div class="kpi-card"><span>A100 80GB desde</span><b id="kpiA100" class="ok">—</b><small id="kpiA100Sub">tarifa por hora en vivo</small></div>
+      <div class="kpi-card"><span>RTX 4090 24GB desde</span><b id="kpi4090">—</b><small id="kpi4090Sub">mejor relación inicial</small></div>
+      <div class="kpi-card"><span>Mejor $/GB VRAM</span><b id="kpiBestVram">—</b><small id="kpiBestVramSub">coste por GB y hora</small></div>
+    </div>
+
+    <div class="seo-links-row" aria-label="Guías populares de precios GPU">
+      <span class="seo-links-label">Guías GPU:</span>
+      <a class="seo-chip on" href="/gpu-pricing/es/">Las 37 GPUs</a>
+      <a class="seo-chip" href="/gpu-pricing/h100/">H100 80GB</a>
+      <a class="seo-chip" href="/gpu-pricing/a100/">A100 80GB/40GB</a>
+      <a class="seo-chip" href="/gpu-pricing/rtx-4090/">RTX 4090 / 5090</a>
+      <a class="seo-chip" href="/gpu-pricing/b200/">B200 / H200</a>
+      <a class="seo-chip" href="/gpu-pricing/l40s/">L40S / 48GB</a>
+      <a class="seo-chip" href="/gpu-pricing/runpod-vs-vast/">RunPod vs Vast.ai</a>
+      <a class="seo-chip" href="/gpu-pricing/deepseek-gpu-cost/">DeepSeek Self-Host</a>
+      <a class="seo-chip" href="/gpu-pricing/llama-70b-gpu-cost/">Coste Llama 70B</a>
+      <a class="seo-chip" href="/widgets/">Insignias SVG</a>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="budget-panel">
+      <div class="budget-top">
+        <div class="budget-presets" role="group" aria-label="Escenarios de uso GPU">
+          <button type="button" data-hours-preset="40" aria-pressed="false">Dev / Fine-Tune · 40h/mes</button>
+          <button type="button" class="on" data-hours-preset="176" aria-pressed="true">Jornada · 176h/mes</button>
+          <button type="button" data-hours-preset="730" aria-pressed="false">24/7 Prod · 730h/mes</button>
+        </div>
+        <div class="budget-inputs">
+          <div class="tok-field">
+            <label for="hoursInput">Horas / mes</label>
+            <input id="hoursInput" type="number" min="1" max="744" step="10" value="176">
+          </div>
+          <div class="tok-field">
+            <label for="gpuCountSelect">GPUs</label>
+            <select id="gpuCountSelect" class="fund-select" style="height:28px;padding:0 24px 0 8px;font-size:.8rem">
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+              <option value="8">8×</option>
+            </select>
+          </div>
+          <div class="tok-field">
+            <label for="apiBillInput">Factura API $/mes</label>
+            <input id="apiBillInput" type="number" min="0" step="100" value="1500">
+          </div>
+        </div>
+      </div>
+      <div class="gpu-api-ref">
+        <div class="gpu-api-ref-left">
+          <span>Comparar vs API LLM en vivo (100M tok/mes):</span>
+          <select id="apiBenchSelect" class="fund-select" aria-label="Elegir referencia de gasto API LLM">
+            <option value="">Elegir API LLM en vivo (100M tok/mes)…</option>
+          </select>
+        </div>
+        <a href="/ai-pricing/es/" class="badge" style="text-decoration:none">Abrir calculadora API IA →</a>
+      </div>
+    </div>
+
+    <div class="fund-controls">
+      <div class="fund-controls-left">
+        <div class="seg filter-pills" role="group" aria-label="Categoría de GPU">
+          <button type="button" class="on" data-gpu-class="all" aria-pressed="true">Todas</button>
+          <button type="button" data-gpu-class="datacenter" aria-pressed="false">Datacenter</button>
+          <button type="button" data-gpu-class="workstation" aria-pressed="false">Workstation</button>
+          <button type="button" data-gpu-class="consumer" aria-pressed="false">Consumo</button>
+        </div>
+        <select id="vramSelect" class="fund-select" aria-label="VRAM mínima">
+          <option value="0">Cualquier VRAM</option>
+          <option value="24">VRAM ≥ 24 GB</option>
+          <option value="48">VRAM ≥ 48 GB</option>
+          <option value="80">VRAM ≥ 80 GB</option>
+          <option value="140">VRAM ≥ 140 GB</option>
+        </select>
+      </div>
+      <div class="fund-controls-right">
+        <input id="gpuSearch" type="search" class="rating-search" placeholder="H100, A100, 4090, 70B…" aria-label="Buscar GPU o modelo LLM">
+        <span id="gpuCountBadge" class="badge">cargando…</span>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead id="gpuHead">
+          <tr>
+            <th class="th-sort" data-sort="vramGb">GPU y VRAM</th>
+            <th class="num th-sort" data-sort="runpodSecure">RunPod Sec</th>
+            <th class="num th-sort" data-sort="runpodCommunity">RunPod Comm</th>
+            <th class="num th-sort" data-sort="vastMin">Vast.ai Mín</th>
+            <th class="num th-sort sorted asc" data-sort="bestHourly">Mejor / h</th>
+            <th class="num th-sort" data-sort="usdPerGbHr">$/GB-h</th>
+            <th class="num th-sort" data-sort="monthly">Est. / mes</th>
+            <th class="num">vs API</th>
+            <th class="num">Lanzar</th>
+          </tr>
+        </thead>
+        <tbody id="gpuBody"><tr><td colspan="9" class="dim">Cargando precios en vivo de RunPod y Vast.ai…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="fund-note">Tarifas obtenidas directamente de RunPod GraphQL API (Secure y Community Cloud) y Vast.ai Verified Bundles API (nodos de 1 GPU), actualizadas cada 15 minutos. El cálculo mensual no incluye almacenamiento persistente ni tráfico de salida.</p>
+  </section>
+
+  <section class="block">
+    <div class="sec-label">02 · Preguntas frecuentes de GPU Cloud</div>
+    <h2 class="sec-h">Cómo elegir entre H100, A100, RTX 4090 y APIs por token</h2>
+    <div class="faq">
+      <details open>
+        <summary>¿Cuánto cuesta alquilar una GPU H100 o A100 por hora?</summary>
+        <p>Las tarifas varían según el nivel de seguridad y disponibilidad. Nuestro rastreador se sincroniza cada 15 minutos con RunPod y Vast.ai para comparar Secure Cloud (datacenter SOC2), Community Cloud y hosts verificados en una sola tabla.</p>
+      </details>
+      <details>
+        <summary>¿Cuándo compensa auto-hospedar modelos abiertos frente a OpenAI o Claude?</summary>
+        <p>Introduce tu gasto mensual actual de API (o selecciona arriba un modelo en vivo a 100M tokens/mes). Cualquier fila con insignia verde <b>Ahorra</b> cuesta menos al mes en GPU dedicada que pagar por token — ideal para agentes de código y procesos por lotes.</p>
+      </details>
+      <details>
+        <summary>¿Cuánta VRAM requieren los modelos LLM más populares?</summary>
+        <p><b>24 GB</b> (RTX 4090 / 3090 / L4) corre 7B–14B FP16 o 32B Q4; <b>48 GB</b> (L40S / A40 / RTX 6000 Ada) corre Qwen 32B FP8 o Llama 70B Q4; <b>80–96 GB</b> (H100 / A100 80GB / RTX PRO 6000) admite 70B FP8 con gran KV-cache; <b>180–288 GB</b> (B200 / B300 / MI300X) ejecuta modelos MoE masivos como DeepSeek-V3/R1.</p>
+      </details>
+    </div>
+  </section>
+
+  <div id="gpuOfferSlot" class="offer-slot" style="margin-top:28px" hidden></div>
+</main>
+
+<footer class="af-foot">
+  <div class="wrap">
+    <div class="af-foot-row">
+      <div class="af-foot-brand">
+        <a class="af-foot-logo" href="/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/gpu-pricing</span></span></a>
+        <span class="af-foot-copy">© 2026 AlfaFond · rastreador en vivo RunPod y Vast.ai</span>
+      </div>
+      <nav class="af-foot-nav" aria-label="Navegación pie de página"><a href="/gpu-pricing/es/">GPU Cloud</a><a href="/ai-pricing/es/">Precios IA</a><a href="/funding/es/">Funding</a><a href="/widgets/">Insignias SVG</a><a href="/check/es/">Test de red</a><a href="/dev/">Servicios</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/offers.js?v=6"></script>
+<script src="/gpu-pricing/gpu.js?v=3"></script>
+<script src="/lang-suggest.js?v=4"></script>
+<script defer src="/analytics.js?v=2"></script>
+</body>
+</html>
