@@ -233,6 +233,7 @@
   function initNum(paramKey, attrName, fallback, min, max) {
     var raw = urlParams && urlParams.get(paramKey);
     if (raw == null || raw === '') raw = body && body.getAttribute(attrName);
+    if (raw == null || raw === '') return fallback;
     var n = Number(raw);
     if (!Number.isFinite(n)) return fallback;
     if (min != null && n < min) n = min;
