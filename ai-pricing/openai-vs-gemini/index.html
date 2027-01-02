@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI vs Google Gemini API Pricing Calculator (Live) · AlfaFond</title>
+<meta name="description" content="Compare live OpenAI GPT / o-series API prices against Google Gemini Flash and Pro models per 1M input/output tokens, 1M+ context windows, and monthly budgets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alfafond.com/ai-pricing/openai-vs-gemini/">
+<meta property="og:title" content="OpenAI vs Google Gemini API Pricing Calculator (Live) · AlfaFond">
+<meta property="og:description" content="Compare live OpenAI GPT / o-series API prices against Google Gemini Flash and Pro models per 1M input/output tokens, 1M+ context windows, and monthly budgets.">
+<meta property="og:image" content="https://alfafond.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alfafond.com/assets/og-en.png">
+<link rel="canonical" href="https://alfafond.com/ai-pricing/openai-vs-gemini/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "OpenAI vs Google Gemini API Pricing Calculator (Live)",
+  "url": "https://alfafond.com/ai-pricing/openai-vs-gemini/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "description": "Compare live OpenAI GPT / o-series API prices against Google Gemini Flash and Pro models per 1M input/output tokens, 1M+ context windows, and monthly budgets."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which is cheaper for 1M-token documents: OpenAI or Gemini?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Gemini Flash tiers natively support 1M+ token context windows at low blended rates, whereas OpenAI mini/nano models are often the cheapest choice for short-context high-RPS API calls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often are OpenAI and Gemini API prices refreshed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every 30 minutes automatically from the live public OpenRouter model catalog with zero manual overrides."
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234ae39e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2325b876%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2230.5%22%20height%3D%2230.5%22%20rx%3D%227.25%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.22%29%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%208.5H12L16.5%2023.5H13.7L12.75%2020.1H9.25L8.3%2023.5H5.5L10%208.5ZM11%2012.1L9.8%2017.6H12.2L11%2012.1Z%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20d%3D%22M18.2%208.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<link rel="stylesheet" href="/depth.css?v=5">
+<link rel="stylesheet" href="/tokens.css?v=2">
+<link rel="stylesheet" href="/check/check.css?v=18">
+<link rel="stylesheet" href="/funding/funding.css?v=8">
+<link rel="stylesheet" href="/ai-pricing/pricing.css?v=1">
+</head>
+<body data-default-cat="all" data-allowed-providers="openai,google">
+<div class="glow" aria-hidden="true"></div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="logo">
+      <a href="/">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g1)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg>
+        <span>ALFAFOND</span>
+        <span class="path">/ai-pricing</span>
+      </a>
+    </div>
+    <div class="bar-right">
+      <nav aria-label="Navigation">
+        <a href="/dev/">Engineering</a><a href="/ai-pricing/" class="on">AI Pricing</a><a href="/gpu-pricing/">GPU Cloud</a><a href="/funding/">Funding</a><a href="/check/en/">Net check</a>
+      </nav>
+      <a class="mob-link" href="/ai-pricing/">All models</a>
+      <button id="btnTheme" type="button" class="theme-btn" aria-label="Switch to light theme" title="Switch to light theme"></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="seo-crumb"><a href="/ai-pricing/">← All 450+ AI models</a><span>·</span><span>Live catalog · synced every 30m · <span id="pricingUpdated">—</span></span></div>
+    <h1>OpenAI vs Gemini <span class="ok">API pricing comparison</span></h1>
+    <p class="lead">Real-time side-by-side API token pricing comparing <b>OpenAI</b> GPT/o-series models against <b>Google Gemini</b> Flash and Pro endpoints.</p>
+
+    <div class="kpi-row">
+      <div class="kpi-card"><span>Models compared</span><b id="kpiModels">—</b><small>live public API feed</small></div>
+      <div class="kpi-card"><span>Median blended / 1M</span><b id="kpiMedian" class="ok">—</b><small>3:1 input/output mix</small></div>
+      <div class="kpi-card"><span>Free API models</span><b id="kpiFree" class="ok">—</b><small>$0 input &amp; output</small></div>
+      <div class="kpi-card"><span>Lowest paid / 1M</span><b id="kpiCheapest">—</b><small id="kpiCheapestSub">3:1 blended</small></div>
+    </div>
+
+    <div class="seo-links-row" aria-label="Related AI API comparisons">
+      <span class="seo-links-label">Comparisons:</span>
+      <a class="seo-chip" href="/ai-pricing/">All 450+</a>
+      <a class="seo-chip" href="/gpu-pricing/">Cloud GPUs</a>
+      <a class="seo-chip" href="/ai-pricing/claude-vs-gpt/">Claude vs GPT</a>
+      <a class="seo-chip" href="/ai-pricing/deepseek-vs-openai/">DeepSeek vs OpenAI</a>
+      <a class="seo-chip" href="/ai-pricing/gemini-vs-claude/">Gemini vs Claude</a>
+      <a class="seo-chip" href="/ai-pricing/cheapest-llm-api/">Cheapest &lt; $1/1M</a>
+      <a class="seo-chip" href="/ai-pricing/free-llm-api/">Free LLM APIs</a>
+      <a class="seo-chip" href="/ai-pricing/openai-api-pricing/">OpenAI Pricing</a>
+      <a class="seo-chip" href="/ai-pricing/claude-api-pricing/">Claude Pricing</a>
+      <a class="seo-chip" href="/ai-pricing/deepseek-api-pricing/">DeepSeek Pricing</a>
+      <a class="seo-chip" href="/ai-pricing/gemini-api-pricing/">Gemini Pricing</a>
+      <a class="seo-chip" href="/ai-pricing/qwen-api-pricing/">Qwen Pricing</a>
+      <a class="seo-chip" href="/ai-pricing/grok-api-pricing/">Grok Pricing</a>
+      <a class="seo-chip" href="/ai-pricing/mistral-api-pricing/">Mistral Pricing</a>
+      <a class="seo-chip" href="/ai-pricing/llama-vs-gpt/">Llama vs GPT</a>
+      <a class="seo-chip" href="/ai-pricing/qwen-vs-deepseek/">Qwen vs DeepSeek</a>
+      <a class="seo-chip" href="/ai-pricing/reasoning-llm-api/">Reasoning APIs</a>
+      <a class="seo-chip" href="/ai-pricing/claude-vs-deepseek/">Claude vs DeepSeek</a>
+      <a class="seo-chip on" href="/ai-pricing/openai-vs-gemini/">OpenAI vs Gemini</a>
+      <a class="seo-chip" href="/ai-pricing/coding-agent-cost/">Coding Agent Cost</a>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="budget-panel">
+      <div class="budget-top">
+        <div class="budget-presets" role="group" aria-label="Workload presets">
+          <button type="button" data-preset="light" data-in="5" data-out="1" aria-pressed="false">Startup · 5M/1M</button>
+          <button type="button" class="on" data-preset="chat" data-in="15" data-out="5" aria-pressed="true">Chatbot · 15M/5M</button>
+          <button type="button" data-preset="agent" data-in="90" data-out="12" aria-pressed="false">Coding Agent · 90M/12M</button>
+          <button type="button" data-preset="rag" data-in="300" data-out="15" aria-pressed="false">RAG Scale · 300M/15M</button>
+        </div>
+        <div class="budget-inputs">
+          <div class="tok-field">
+            <label for="inTokensInput">Input M/mo</label>
+            <input id="inTokensInput" type="number" min="0" step="1" value="15">
+          </div>
+          <div class="tok-field">
+            <label for="outTokensInput">Output M/mo</label>
+            <input id="outTokensInput" type="number" min="0" step="1" value="5">
+          </div>
+          <label class="cache-toggle">
+            <input id="cacheToggle" type="checkbox">
+            <span>50% prompt cache</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="fund-controls">
+      <div class="fund-controls-left">
+        <div class="seg filter-pills" role="group" aria-label="Model category">
+          <button type="button" class="on" data-cat="all" aria-pressed="true">All models</button>
+          <button type="button" data-cat="free" aria-pressed="false">Free</button>
+          <button type="button" data-cat="cheap" aria-pressed="false">&lt; $1 / 1M</button>
+          <button type="button" data-cat="reasoning" aria-pressed="false">Reasoning</button>
+          <button type="button" data-cat="vision" aria-pressed="false">Vision</button>
+          <button type="button" data-cat="ctx1m" aria-pressed="false">1M+ ctx</button>
+        </div>
+        <select id="provSelect" class="fund-select" aria-label="Filter by provider">
+          <option value="all">All providers</option>
+        </select>
+      </div>
+      <div class="fund-controls-right">
+        <input id="pricingSearch" type="search" class="rating-search" placeholder="Model or provider…" aria-label="Search model or provider">
+        <span id="pricingCountBadge" class="badge">loading…</span>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead id="pricingHead">
+          <tr>
+            <th>Model</th>
+            <th>Provider</th>
+            <th class="num th-sort" data-sort="inPer1M">Input / 1M</th>
+            <th class="num th-sort" data-sort="outPer1M">Output / 1M</th>
+            <th class="num th-sort" data-sort="blended">3:1 Blend</th>
+            <th class="num th-sort sorted asc" data-sort="monthly">Est. / mo</th>
+            <th class="num th-sort" data-sort="ctx">Context</th>
+            <th class="num">API</th>
+          </tr>
+        </thead>
+        <tbody id="pricingBody"><tr><td colspan="8" class="dim">Loading live AI model prices…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="fund-note">Prices are synced directly from the live OpenRouter public model catalog (USD per 1M tokens). Blended price uses a 3:1 input-to-output ratio. Prompt caching applies each model's published cache-read discount to 50% of input tokens where supported.</p>
+  </section>
+
+  <section class="block">
+    <div class="sec-label">02 · FAQ</div>
+    <h2 class="sec-h">OpenAI vs Gemini — quick answers</h2>
+    <div class="faq">
+      <details open>
+        <summary>Which is cheaper for 1M-token documents: OpenAI or Gemini?</summary>
+        <p>Google Gemini Flash tiers natively support 1M+ token context windows at low blended rates, whereas OpenAI mini/nano models are often the cheapest choice for short-context high-RPS API calls.</p>
+      </details>
+      <details>
+        <summary>How often are OpenAI and Gemini API prices refreshed?</summary>
+        <p>Every 30 minutes automatically from the live public OpenRouter model catalog with zero manual overrides.</p>
+      </details>
+    </div>
+  </section>
+
+  <div id="pricingOfferSlot" class="offer-slot" style="margin-top:28px" hidden></div>
+</main>
+
+<footer class="af-foot">
+  <div class="wrap">
+    <div class="af-foot-row">
+      <div class="af-foot-brand">
+        <a class="af-foot-logo" href="/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/ai-pricing</span></span></a>
+        <span class="af-foot-copy">© 2026 AlfaFond · live public LLM pricing catalog</span>
+      </div>
+      <nav class="af-foot-nav" aria-label="Footer navigation"><a href="/ai-pricing/">All AI Models</a><a href="/gpu-pricing/">GPU Cloud</a><a href="/funding/">Funding</a><a href="/widgets/">Live Badges</a><a href="/check/en/">Net check</a><a href="/dev/">Engineering</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/offers.js?v=8"></script>
+<script src="/ai-pricing/pricing.js?v=5"></script>
+<script defer src="/analytics.js?v=2"></script>
+</body>
+</html>
