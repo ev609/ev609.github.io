@@ -104,9 +104,10 @@
         <a href="/gpu-pricing/h100/"><img src="https://alfafond-gpu-pricing.9690000.workers.dev/badge?gpu=H100" alt="H100 Live Cloud GPU Price"></a>
         <a href="/ai-pricing/deepseek-api-pricing/"><img src="https://alfafond-ai-pricing.9690000.workers.dev/badge?model=deepseek/deepseek-chat" alt="DeepSeek V3 Live API Price"></a>
         <a href="/funding/btc/"><img src="https://alfafond-funding.9690000.workers.dev/badge?coin=BTC" alt="BTC Live Funding Rate"></a>
-        <a href="/fund/"><img src="https://alfafond-paper-fund.9690000.workers.dev/badge" alt="AlfaFond $100K Live Paper Vault"></a>
+        <a href="/polymarket/"><img src="https://alfafond-polymarket.9690000.workers.dev/badge" alt="Polymarket Live Liquidity Rewards Pool"></a>
+        <a href="/fund/"><img src="https://alfafond-paper-fund.9690000.workers.dev/badge" alt="AlfaFond Live Paper Vault"></a>
       </div>
-      <button id="btnCopyStrip" type="button" class="btn btn-ok" style="height:34px;padding:0 14px;font-size:.8rem">Copy 4-badge README strip</button>
+      <button id="btnCopyStrip" type="button" class="btn btn-ok" style="height:34px;padding:0 14px;font-size:.8rem">Copy 5-badge README strip</button>
     </div>
   </header>
 
@@ -216,7 +217,7 @@
           <h2 class="wg-title">3. Crypto Perpetual Funding Rate Badge</h2>
           <span class="badge">60s sync</span>
         </div>
-        <p class="wg-desc">Live annualized funding APR (emerald for positive, crimson for negative) or cross-exchange arbitrage spread across Gate, KuCoin, MEXC, Hyperliquid &amp; dYdX.</p>
+        <p class="wg-desc">Live annualized funding APR (emerald for positive, crimson for negative) or cross-exchange arbitrage spread across 8 CEX &amp; No-KYC DEX venues (Lighter 0%, Hyperliquid, Paradex, dYdX, Gate, KuCoin, MEXC).</p>
         <div class="wg-form">
           <div class="wg-field">
             <label for="fundSelect">Coin Ticker</label>
@@ -266,13 +267,57 @@
     <article class="wg-card">
       <div>
         <div class="wg-head">
-          <h2 class="wg-title">4. Live $100K Paper Vault Badge</h2>
+          <h2 class="wg-title">4. Polymarket Liquidity Rewards Badge</h2>
+          <span class="badge">120s sync</span>
+        </div>
+        <p class="wg-desc">Displays the live daily Polygon USDC Liquidity Rewards pool and active market count across Polymarket CLOB (0% maker fee, incl. Ornn H100/H200 GPU markets).</p>
+        <div class="wg-form">
+          <div class="wg-field">
+            <label for="polyLabel">Custom Label (optional)</label>
+            <input id="polyLabel" type="text" maxlength="36" placeholder="Leave blank for Polymarket Rewards">
+          </div>
+        </div>
+        <div class="wg-preview-box">
+          <img id="polyBadgeImg" src="https://alfafond-polymarket.9690000.workers.dev/badge" alt="Polymarket Live Liquidity Rewards">
+          <a class="wg-preview-link" href="https://alfafond.com/polymarket/">Open live Polymarket radar →</a>
+        </div>
+      </div>
+
+      <div class="wg-code-col">
+        <div class="wg-code-top">
+          <div class="seg filter-pills" role="group" aria-label="Polymarket badge format">
+            <button type="button" class="on" data-poly-fmt="md" aria-pressed="true">Markdown</button>
+            <button type="button" data-poly-fmt="html" aria-pressed="false">HTML</button>
+            <button type="button" data-poly-fmt="url" aria-pressed="false">SVG URL</button>
+          </div>
+          <button id="btnCopyPoly" type="button" class="btn btn-ok" style="height:32px;padding:0 13px;font-size:.78rem">Copy snippet</button>
+        </div>
+        <pre class="wg-code-pre"><code id="polyBadgeCode"></code></pre>
+        <div class="wg-meta-row">
+          <span>Source: Polymarket Gamma + CLOB L2 API</span>
+          <span>GET /badge?label=…</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="wg-card">
+      <div>
+        <div class="wg-head">
+          <h2 class="wg-title">5. Live Paper Vault Badge ($100K Core + $50K No-KYC)</h2>
           <span class="badge">15m cron</span>
         </div>
-        <p class="wg-desc">Real-time NAV return and active position count of the autonomous $100K crypto funding paper-trading vault (Cash &amp; Carry + Cross-Exchange Arbitrage, 0.20% round-trip fees).</p>
+        <p class="wg-desc">Real-time NAV return and active position count of the autonomous crypto paper-trading vaults: Core $100K (Cash &amp; Carry + Cross-Arb) or No-KYC $50K Sleeve (DEX L2 + Polymarket MM).</p>
+        <div class="wg-form">
+          <div class="wg-row-inline">
+            <div class="seg filter-pills" role="group" aria-label="Vault sleeve">
+              <button type="button" class="on" data-vault-sleeve="core" aria-pressed="true">Core + All Vaults</button>
+              <button type="button" data-vault-sleeve="nokyc" aria-pressed="false">No-KYC Sleeve ($50K)</button>
+            </div>
+          </div>
+        </div>
         <div class="wg-preview-box">
-          <img id="vaultBadgeImg" src="https://alfafond-paper-fund.9690000.workers.dev/badge" alt="AlfaFond $100K Live Paper Vault">
-          <a class="wg-preview-link" href="https://alfafond.com/fund/">Open live $100K Paper Vault →</a>
+          <img id="vaultBadgeImg" src="https://alfafond-paper-fund.9690000.workers.dev/badge" alt="AlfaFond Live Paper Vault">
+          <a class="wg-preview-link" href="https://alfafond.com/fund/">Open live Paper Vault →</a>
         </div>
       </div>
 
@@ -287,8 +332,8 @@
         </div>
         <pre class="wg-code-pre"><code id="vaultBadgeCode"></code></pre>
         <div class="wg-meta-row">
-          <span>Source: Cloudflare D1 + live exchange feeds</span>
-          <span>GET /badge</span>
+          <span>Source: Cloudflare D1 + live exchange &amp; CLOB feeds</span>
+          <span>GET /badge?sleeve=core|nokyc</span>
         </div>
       </div>
     </article>
@@ -329,7 +374,7 @@
 </footer>
 
 <script src="/offers.js?v=9"></script>
-<script src="/widgets/widgets.js?v=2"></script>
+<script src="/widgets/widgets.js?v=3"></script>
 <script defer src="/analytics.js?v=2"></script>
 </body>
 </html>

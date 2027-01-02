@@ -7,6 +7,7 @@
   var GPU_ORIGIN = 'https://alfafond-gpu-pricing.9690000.workers.dev';
   var AI_ORIGIN = 'https://alfafond-ai-pricing.9690000.workers.dev';
   var FUND_ORIGIN = 'https://alfafond-funding.9690000.workers.dev';
+  var POLY_ORIGIN = 'https://alfafond-polymarket.9690000.workers.dev';
   var VAULT_ORIGIN = 'https://alfafond-paper-fund.9690000.workers.dev';
   var SITE = 'https://alfafond.com';
   var THEME_KEY = 'af_check_theme';
@@ -115,6 +116,9 @@
     fundMode: 'apr',
     fundLabel: '',
     fundFmt: 'md',
+    polyLabel: '',
+    polyFmt: 'md',
+    vaultSleeve: 'core',
     vaultFmt: 'md'
   };
 
@@ -165,10 +169,26 @@
     if (code) code.textContent = formatSnippet(state.fundFmt, svgUrl, linkUrl, alt);
   }
 
+  function updatePolyCard() {
+    var params = new URLSearchParams();
+    if (state.polyLabel.trim()) params.set('label', state.polyLabel.trim());
+    var qs = params.toString();
+    var svgUrl = POLY_ORIGIN + '/badge' + (qs ? ('?' + qs) : '');
+    var linkUrl = SITE + '/polymarket/';
+    var alt = 'Polymarket Live Liquidity Rewards Pool';
+    var img = $('polyBadgeImg');
+    if (img) { img.src = svgUrl; img.alt = alt; }
+    var code = $('polyBadgeCode');
+    if (code) code.textContent = formatSnippet(state.polyFmt, svgUrl, linkUrl, alt);
+  }
+
   function updateVaultCard() {
-    var svgUrl = VAULT_ORIGIN + '/badge';
+    var isNk = state.vaultSleeve === 'nokyc';
+    var svgUrl = VAULT_ORIGIN + '/badge' + (isNk ? '?sleeve=nokyc' : '');
     var linkUrl = SITE + '/fund/';
-    var alt = 'AlfaFond $100K Live Paper Vault';
+    var alt = isNk ? 'AlfaFond No-KYC $50K Paper Sleeve' : 'AlfaFond Live Paper Vault';
+    var img = $('vaultBadgeImg');
+    if (img) { img.src = svgUrl; img.alt = alt; }
     var code = $('vaultBadgeCode');
     if (code) code.textContent = formatSnippet(state.vaultFmt, svgUrl, linkUrl, alt);
   }
@@ -353,10 +373,19 @@
       copyText($('fundBadgeCode').textContent, fundCopy, 'widget_copy', 'fund_' + state.fundCoin);
     });
 
+    var polyLbl = $('polyLabel');
+    if (polyLbl) polyLbl.addEventListener('input', function () { state.polyLabel = polyLbl.value; updatePolyCard(); });
+    wireTabs('data-poly-fmt', function (v) { state.polyFmt = v; updatePolyCard(); });
+    var polyCopy = $('btnCopyPoly');
+    if (polyCopy) polyCopy.addEventListener('click', function () {
+      copyText($('polyBadgeCode').textContent, polyCopy, 'widget_copy', 'polymarket_rewards');
+    });
+
     var vaultCopy = $('btnCopyVault');
+    wireTabs('data-vault-sleeve', function (v) { state.vaultSleeve = v; updateVaultCard(); });
     wireTabs('data-vault-fmt', function (v) { state.vaultFmt = v; updateVaultCard(); });
     if (vaultCopy) vaultCopy.addEventListener('click', function () {
-      copyText($('vaultBadgeCode').textContent, vaultCopy, 'widget_copy', 'paper_vault_100k');
+      copyText($('vaultBadgeCode').textContent, vaultCopy, 'widget_copy', 'paper_vault_' + state.vaultSleeve);
     });
 
     var stripCopy = $('btnCopyStrip');
@@ -365,9 +394,10 @@
         '[![H100 Live Cloud GPU Price](' + GPU_ORIGIN + '/badge?gpu=H100)](' + SITE + '/gpu-pricing/h100/)',
         '[![DeepSeek V3 Live API Price](' + AI_ORIGIN + '/badge?model=deepseek/deepseek-chat)](' + SITE + '/ai-pricing/deepseek-api-pricing/)',
         '[![BTC Live Funding Rate](' + FUND_ORIGIN + '/badge?coin=BTC)](' + SITE + '/funding/btc/)',
-        '[![AlfaFond $100K Live Paper Vault](' + VAULT_ORIGIN + '/badge)](' + SITE + '/fund/)'
+        '[![Polymarket Liquidity Rewards](' + POLY_ORIGIN + '/badge)](' + SITE + '/polymarket/)',
+        '[![AlfaFond Live Paper Vault](' + VAULT_ORIGIN + '/badge)](' + SITE + '/fund/)'
       ].join(' ');
-      copyText(md, stripCopy, 'widget_copy', 'readme_4pack');
+      copyText(md, stripCopy, 'widget_copy', 'readme_5pack');
     });
   }
 
@@ -377,6 +407,7 @@
   updateGpuCard();
   updateAiCard();
   updateFundCard();
+  updatePolyCard();
   updateVaultCard();
   hydrateLiveDropdowns();
   renderOfferSlot();

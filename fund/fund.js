@@ -14,7 +14,8 @@
 
   var EX_NAMES = {
     binance: 'Binance', bybit: 'Bybit', bitget: 'Bitget', gate: 'Gate.io',
-    kucoin: 'KuCoin', mexc: 'MEXC', hyperliquid: 'Hyperliquid', dydx: 'dYdX', spot: 'Spot'
+    kucoin: 'KuCoin', mexc: 'MEXC', hyperliquid: 'Hyperliquid', lighter: 'Lighter',
+    paradex: 'Paradex', dydx: 'dYdX', spot: 'Spot', polymarket: 'Polymarket'
   };
 
   var I18N = {
@@ -34,6 +35,27 @@
       ccSub: 'Long Spot + Short Perp · $50K',
       arbTitle: 'Cross-Exchange Arbitrage',
       arbSub: 'Short High + Long Low · $50K',
+      dexTitle: 'No-KYC DEX L2 Funding',
+      dexSub: 'Lighter 0% ↔ HL / Paradex · $25K',
+      polyTitle: 'Polymarket Liquidity MM',
+      polySub: 'Polygon USDC · 0% Maker · $25K',
+      serCore: 'Core ($100K)',
+      serNokyc: 'No-KYC ($50K)',
+      serCc: 'Cash & Carry ($50K)',
+      serArb: 'Cross-Arb ($50K)',
+      serDex: 'DEX L2 ($25K)',
+      serPoly: 'Poly MM ($25K)',
+      rDexTrade: '$5K / trade',
+      rDexFee: '0.09% + live L2 slip',
+      rDexFilt: 'Vol ≥ $500K · BE ≤ 48h',
+      rPolyTrade: '$5K / market',
+      rPolyFee: '0% maker fee',
+      rPolyFilt: 'Pool ≥ $35/d · Mid 14–86¢',
+      rPolyAdv: 'Adverse-fill model',
+      rPolySl: 'SL −2.0%',
+      mRewards: 'Rewards PnL',
+      mAdverse: 'Adverse / Skew',
+      mMakerFee: 'Maker fee (0%)',
       closedShort: 'closed',
       mNav: 'Strategy NAV',
       mFunding: 'Funding PnL',
@@ -106,6 +128,27 @@
       ccSub: '现货做多 + 永续做空 · $50K',
       arbTitle: '跨交易所套利 Cross-Arb',
       arbSub: '做空高费率 + 做多低费率 · $50K',
+      dexTitle: '免 KYC 链上 DEX L2 套利',
+      dexSub: 'Lighter 0% ↔ HL / Paradex · $25K',
+      polyTitle: 'Polymarket 流动性做市 MM',
+      polySub: 'Polygon USDC · 0% 挂单 · $25K',
+      serCore: '核心 ($100K)',
+      serNokyc: '免KYC ($50K)',
+      serCc: '期现 ($50K)',
+      serArb: '跨所 ($50K)',
+      serDex: 'DEX L2 ($25K)',
+      serPoly: 'Poly MM ($25K)',
+      rDexTrade: '单笔 $5K',
+      rDexFee: '0.09% + 实时 L2 滑点',
+      rDexFilt: '量 ≥ $500K · 回本 ≤ 48h',
+      rPolyTrade: '单市场 $5K',
+      rPolyFee: '0% 挂单费',
+      rPolyFilt: '奖池 ≥ $35/日 · Mid 14–86¢',
+      rPolyAdv: '逆向成交扣损模型',
+      rPolySl: '止损 −2.0%',
+      mRewards: '做市奖励 PnL',
+      mAdverse: '逆向成交损耗',
+      mMakerFee: '挂单手续费 (0%)',
       closedShort: '平仓',
       mNav: '策略净值 NAV',
       mFunding: '资金费率收益',
@@ -178,6 +221,27 @@
       ccSub: 'Long Spot + Short Perp · $50K',
       arbTitle: 'Arbitraje entre Exchanges',
       arbSub: 'Short Alto + Long Bajo · $50K',
+      dexTitle: 'DEX L2 Sin KYC (Lighter 0%)',
+      dexSub: 'Lighter 0% ↔ HL / Paradex · $25K',
+      polyTitle: 'Polymarket Liquidity MM',
+      polySub: 'Polygon USDC · 0% Maker · $25K',
+      serCore: 'Core ($100K)',
+      serNokyc: 'Sin KYC ($50K)',
+      serCc: 'Cash & Carry ($50K)',
+      serArb: 'Cross-Arb ($50K)',
+      serDex: 'DEX L2 ($25K)',
+      serPoly: 'Poly MM ($25K)',
+      rDexTrade: '$5K / operación',
+      rDexFee: '0.09% + L2 slip real',
+      rDexFilt: 'Vol ≥ $500K · BE ≤ 48h',
+      rPolyTrade: '$5K / mercado',
+      rPolyFee: '0% fee maker',
+      rPolyFilt: 'Pool ≥ $35/d · Mid 14–86¢',
+      rPolyAdv: 'Modelo adverse-fill',
+      rPolySl: 'SL −2.0%',
+      mRewards: 'Recompensas PnL',
+      mAdverse: 'Adverse / Skew',
+      mMakerFee: 'Fee maker (0%)',
       closedShort: 'cerr.',
       mNav: 'NAV Estrategia',
       mFunding: 'PnL Funding',
@@ -250,6 +314,27 @@
       ccSub: 'Спот Лонг + Перп Шорт · $50K',
       arbTitle: 'Кросс-биржевой арбитраж',
       arbSub: 'Шорт высокий + Лонг низкий · $50K',
+      dexTitle: 'No-KYC DEX L2 Фандинг',
+      dexSub: 'Lighter 0% ↔ HL / Paradex · $25K',
+      polyTitle: 'Polymarket Liquidity MM',
+      polySub: 'Polygon USDC · 0% мейкер · $25K',
+      serCore: 'Core ($100K)',
+      serNokyc: 'No-KYC ($50K)',
+      serCc: 'Cash & Carry ($50K)',
+      serArb: 'Кросс-арб ($50K)',
+      serDex: 'DEX L2 ($25K)',
+      serPoly: 'Poly MM ($25K)',
+      rDexTrade: '$5K / сделка',
+      rDexFee: '0.09% + живой L2 слип',
+      rDexFilt: 'Объём ≥ $500K · BE ≤ 48ч',
+      rPolyTrade: '$5K / рынок',
+      rPolyFee: '0% комиссия мейкера',
+      rPolyFilt: 'Пул ≥ $35/д · Mid 14–86¢',
+      rPolyAdv: 'Учёт adverse-fill',
+      rPolySl: 'Стоп −2.0%',
+      mRewards: 'Награды LP PnL',
+      mAdverse: 'Adverse / Пробой',
+      mMakerFee: 'Комиссия мейкера (0%)',
       closedShort: 'закр.',
       mNav: 'NAV стратегии',
       mFunding: 'Фандинг PnL',
@@ -385,8 +470,24 @@
     });
   }
 
+  function stratMeta(id) {
+    if (id === 'cash_carry') return { cls: 'cc', tag: 'Cash & Carry', title: T.ccTitle, sub: T.ccSub, cap: 50000 };
+    if (id === 'dex_l2_arb') return { cls: 'dex', tag: 'DEX L2', title: T.dexTitle, sub: T.dexSub, cap: 25000 };
+    if (id === 'poly_mm') return { cls: 'poly', tag: 'Poly MM', title: T.polyTitle, sub: T.polySub, cap: 25000 };
+    return { cls: 'arb', tag: 'Cross-Arb', title: T.arbTitle, sub: T.arbSub, cap: 50000 };
+  }
+
+  function estExitFeeForPos(p) {
+    if (p.strategy_id === 'poly_mm') return 0;
+    if (p.strategy_id === 'dex_l2_arb') return Number(p.entry_fee_usd || 0);
+    return Number(p.notional_usd || 0) * 0.001;
+  }
+
   function tradeLinkHtml(exId, symbol, base, text) {
     if (exId === 'spot') return '<span class="ex-badge">Spot</span>';
+    if (exId === 'polymarket') {
+      return '<a class="trade-btn" href="https://polymarket.com" target="_blank" rel="noopener noreferrer" data-track-slot="fund_leg" data-track-offer="polymarket">' + esc(text) + '</a>';
+    }
     var info = (window.AF_OFFERS && window.AF_OFFERS.exchangeTradeUrl)
       ? window.AF_OFFERS.exchangeTradeUrl(exId, symbol, base)
       : { href: '#', sponsored: false };
@@ -410,7 +511,12 @@
       elNav.textContent = fmtUsd(s.navUsd);
       elNav.className = s.totalPnlUsd >= 0 ? 'ok' : 'bad-t';
     }
-    if (elNavSub) elNavSub.textContent = fmtSignedUsd(s.totalPnlUsd) + ' (' + fmtSignedPct(s.returnPct, 2) + ') · ' + T.kpiSubDeployed(fmtCompactUsd(s.deployedUsd), fmtCompactUsd(s.initialCapitalUsd));
+    if (elNavSub) {
+      var nkPart = s.nokycInitialCapitalUsd
+        ? (' · No-KYC ' + fmtUsd(s.nokycNavUsd) + ' (' + fmtSignedPct(s.nokycReturnPct, 2) + ')')
+        : (' · ' + T.kpiSubDeployed(fmtCompactUsd(s.deployedUsd), fmtCompactUsd(s.initialCapitalUsd)));
+      elNavSub.textContent = fmtSignedUsd(s.totalPnlUsd) + ' (' + fmtSignedPct(s.returnPct, 2) + ')' + nkPart;
+    }
 
     var elPnl = $('kpiFunding'), elPnlSub = $('kpiFundingSub');
     if (elPnl) {
@@ -423,8 +529,9 @@
     if (elFees) elFees.textContent = s.feesPaidUsd > 0 ? ('−' + fmtUsd(s.feesPaidUsd)) : '$0.00';
     if (elFeesSub) elFeesSub.textContent = T.kpiSubFees(fmtSignedUsd(s.realizedPnlUsd), fmtSignedUsd(s.unrealizedPnlUsd));
 
+    var maxSlots = s.maxPositionsTotal || 10;
     var elPos = $('kpiPos'), elPosSub = $('kpiPosSub');
-    if (elPos) elPos.textContent = String(s.openPositionsCount) + ' / 10 · ' + String(s.tradesCount) + ' ' + T.closedShort;
+    if (elPos) elPos.textContent = String(s.openPositionsCount) + ' / ' + String(maxSlots) + ' · ' + String(s.tradesCount) + ' ' + T.closedShort;
     if (elPosSub) elPosSub.textContent = T.kpiSubRisk(s.winratePct != null ? (s.winratePct.toFixed(0) + '%') : '—', fmtSignedPct(s.maxDrawdownPct, 2));
   }
 
@@ -433,21 +540,32 @@
     if (!box || !state.data) return;
     var list = state.data.strategies || [];
     box.innerHTML = list.map(function (s) {
-      var isCc = s.id === 'cash_carry';
-      var title = isCc ? T.ccTitle : T.arbTitle;
-      var sub = isCc ? T.ccSub : T.arbSub;
+      var meta = stratMeta(s.id);
       var retCls = s.totalPnlUsd > 0 ? 'pos' : (s.totalPnlUsd < 0 ? 'neg' : '');
-      var rules = [T.rTrade, T.rFee, isCc ? T.rVolCc : T.rVolArb, T.rConfirm, T.rSl];
+      var rules, lblFund = T.mFunding, lblBasis = T.mBasis, lblFees = T.mFees;
+      if (s.id === 'cash_carry') {
+        rules = [T.rTrade, T.rFee, T.rVolCc, T.rConfirm, T.rSl];
+      } else if (s.id === 'cross_arb') {
+        rules = [T.rTrade, T.rFee, T.rVolArb, T.rConfirm, T.rSl];
+      } else if (s.id === 'dex_l2_arb') {
+        rules = [T.rDexTrade, T.rDexFee, T.rDexFilt, T.rConfirm, T.rSl];
+        lblFees = 'L2 Fees + Slip';
+      } else {
+        rules = [T.rPolyTrade, T.rPolyFee, T.rPolyFilt, T.rPolyAdv, T.rPolySl];
+        lblFund = T.mRewards;
+        lblBasis = T.mAdverse;
+        lblFees = T.mMakerFee;
+      }
       return '<article class="strat-card">' +
         '<div class="strat-head">' +
-          '<div><div class="strat-kicker">' + esc(sub) + '</div><h3 class="strat-title">' + esc(title) + '</h3></div>' +
+          '<div><div class="strat-kicker">' + esc(meta.sub) + '</div><h3 class="strat-title">' + esc(meta.title) + '</h3></div>' +
           '<span class="strat-ret ' + retCls + '">' + esc(fmtSignedPct(s.returnPct, 2)) + ' · ' + esc(fmtSignedUsd(s.totalPnlUsd)) + '</span>' +
         '</div>' +
         '<div class="strat-metrics">' +
           '<div class="strat-m"><span>' + esc(T.mNav) + '</span><b>' + esc(fmtUsd(s.navUsd)) + '</b></div>' +
-          '<div class="strat-m"><span>' + esc(T.mFunding) + '</span><b class="' + pnlCls(s.fundingPnlUsd) + '">' + esc(fmtSignedUsd(s.fundingPnlUsd)) + '</b></div>' +
-          '<div class="strat-m"><span>' + esc(T.mBasis) + '</span><b class="' + pnlCls(s.pricePnlUsd) + '">' + esc(fmtSignedUsd(s.pricePnlUsd)) + '</b></div>' +
-          '<div class="strat-m"><span>' + esc(T.mFees) + '</span><b class="dim">' + (s.feesPaidUsd > 0 ? ('−' + esc(fmtUsd(s.feesPaidUsd))) : '$0.00') + '</b></div>' +
+          '<div class="strat-m"><span>' + esc(lblFund) + '</span><b class="' + pnlCls(s.fundingPnlUsd) + '">' + esc(fmtSignedUsd(s.fundingPnlUsd)) + '</b></div>' +
+          '<div class="strat-m"><span>' + esc(lblBasis) + '</span><b class="' + pnlCls(s.pricePnlUsd) + '">' + esc(fmtSignedUsd(s.pricePnlUsd)) + '</b></div>' +
+          '<div class="strat-m"><span>' + esc(lblFees) + '</span><b class="dim">' + (s.feesPaidUsd > 0 ? ('−' + esc(fmtUsd(s.feesPaidUsd))) : '$0.00') + '</b></div>' +
           '<div class="strat-m"><span>' + esc(T.mOpen) + '</span><b>' + esc(s.openCount + ' / ' + s.maxPositions) + '</b></div>' +
           '<div class="strat-m"><span>' + esc(T.mDd) + '</span><b class="' + (s.maxDrawdownPct < 0 ? 'bad-t' : 'dim') + '">' + esc(fmtSignedPct(s.maxDrawdownPct, 2)) + '</b></div>' +
         '</div>' +
@@ -463,13 +581,17 @@
     if (!box || !state.data) return;
 
     var raw = (state.data.navHistory && state.data.navHistory[state.series]) || [];
-    var baseCap = state.series === 'total' ? 100000 : 50000;
-    var pts = raw.length ? raw : [{ ts: state.data.summary.startedAt, nav: baseCap, ret: 0, open: 0, dd: 0 }];
+    var baseCap = state.series === 'total' ? 100000
+      : (state.series === 'dex_l2_arb' || state.series === 'poly_mm') ? 25000 : 50000;
+    var startTs = (state.series === 'nokyc_total' || state.series === 'dex_l2_arb' || state.series === 'poly_mm')
+      ? (state.data.summary.nokycStartedAt || state.data.summary.startedAt)
+      : state.data.summary.startedAt;
+    var pts = raw.length ? raw : [{ ts: startTs, nav: baseCap, ret: 0, open: 0, dd: 0 }];
     if (pts.length === 1) {
       pts = [pts[0], { ts: state.data.ts, nav: pts[0].nav, ret: pts[0].ret, open: pts[0].open, dd: pts[0].dd }];
     }
 
-    if (sub) sub.textContent = T.chartSub(raw.length || 1, fmtUtcDate(state.data.summary.startedAt));
+    if (sub) sub.textContent = T.chartSub(raw.length || 1, fmtUtcDate(startTs));
 
     var W = 900, H = 210, padL = 72, padR = 16, padT = 18, padB = 28;
     var plotW = W - padL - padR, plotH = H - padT - padB;
@@ -570,21 +692,24 @@
         return;
       }
       tbody.innerHTML = rows.map(function (p) {
-        var isCc = p.strategy_id === 'cash_carry';
-        var estExit = Number(p.notional_usd) * 0.001;
+        var sm = stratMeta(p.strategy_id);
+        var estExit = estExitFeeForPos(p);
         var feesTot = Number(p.entry_fee_usd || 0) + estExit;
+        var legsHtml = p.strategy_id === 'poly_mm'
+          ? ('<div class="arb-legs">' + tradeLinkHtml('polymarket', p.short_symbol, p.base, 'MM: ' + (Number(p.short_cur_price || 0) * 100).toFixed(1) + '¢') + '<span class="ex-badge">' + esc(String(p.long_exchange || 'poly')) + '</span></div>')
+          : ('<div class="arb-legs">' +
+              tradeLinkHtml(p.short_exchange, p.short_symbol, p.base, 'S: ' + exName(p.short_exchange)) +
+              tradeLinkHtml(p.long_exchange, p.long_symbol, p.base, 'L: ' + exName(p.long_exchange)) +
+            '</div>');
         return '<tr>' +
           '<td><div class="asset-cell"><span class="asset-base">' + esc(p.base) + '</span><span class="asset-sub">' + esc(T.payments(p.funding_payments_count || 0)) + '</span></div></td>' +
-          '<td><span class="strat-tag ' + (isCc ? 'cc' : 'arb') + '">' + (isCc ? 'Cash &amp; Carry' : 'Cross-Arb') + '</span></td>' +
-          '<td><div class="arb-legs">' +
-            tradeLinkHtml(p.short_exchange, p.short_symbol, p.base, 'S: ' + exName(p.short_exchange)) +
-            tradeLinkHtml(p.long_exchange, p.long_symbol, p.base, 'L: ' + exName(p.long_exchange)) +
-          '</div></td>' +
+          '<td><span class="strat-tag ' + sm.cls + '">' + esc(sm.tag) + '</span></td>' +
+          '<td>' + legsHtml + '</td>' +
           '<td class="num mono-xs">' + esc(fmtCompactUsd(p.notional_usd)) + '</td>' +
           '<td class="num mono-xs"><span class="dim">+' + Number(p.entry_apr).toFixed(0) + '%</span> → <b class="' + (Number(p.cur_apr) >= 0 ? 'ok-t' : 'bad-t') + '">' + (Number(p.cur_apr) >= 0 ? '+' : '') + Number(p.cur_apr).toFixed(0) + '%</b></td>' +
           '<td class="num mono-xs ' + pnlCls(p.funding_pnl_usd) + '">' + esc(fmtSignedUsd(p.funding_pnl_usd)) + '</td>' +
           '<td class="num mono-xs ' + pnlCls(p.price_pnl_usd) + '">' + esc(fmtSignedUsd(p.price_pnl_usd)) + '</td>' +
-          '<td class="num mono-xs dim">−' + esc(fmtUsd(feesTot)) + '</td>' +
+          '<td class="num mono-xs dim">' + (feesTot > 0 ? ('−' + esc(fmtUsd(feesTot))) : '$0.00') + '</td>' +
           '<td class="num mono-xs ' + pnlCls(p.net_pnl_usd) + '"><b>' + esc(fmtSignedUsd(p.net_pnl_usd)) + '</b></td>' +
           '<td class="num mono-xs dim">' + esc(fmtDuration(p.opened_at)) + '</td>' +
         '</tr>';
@@ -600,17 +725,19 @@
         return;
       }
       tbody.innerHTML = wl.map(function (w) {
-        var isCc = w.strategyId === 'cash_carry';
-        var legs = isCc
+        var sm = stratMeta(w.strategyId);
+        var legs = w.strategyId === 'cash_carry'
           ? ('Spot + Short ' + exName(w.shortExchange))
-          : ('S: ' + exName(w.shortExchange) + ' / L: ' + exName(w.longExchange));
+          : w.strategyId === 'poly_mm'
+            ? ('Polymarket · pool $' + Math.round(Number(w.dailyPool || 0)) + '/d')
+            : ('S: ' + exName(w.shortExchange) + ' / L: ' + exName(w.longExchange));
         return '<tr>' +
           '<td><span class="asset-base">' + esc(w.base) + '</span></td>' +
-          '<td><span class="strat-tag ' + (isCc ? 'cc' : 'arb') + '">' + (isCc ? 'Cash &amp; Carry' : 'Cross-Arb') + '</span></td>' +
+          '<td><span class="strat-tag ' + sm.cls + '">' + esc(sm.tag) + '</span></td>' +
           '<td class="mono-xs">' + esc(legs) + '</td>' +
           '<td class="num"><span class="apr-big pos">+' + Number(w.apr || 0).toFixed(Number(w.apr) >= 100 ? 0 : 1) + '%</span></td>' +
           '<td class="num mono-xs ok-t">+' + Number(w.rate8hPct || 0).toFixed(3) + '%</td>' +
-          '<td class="num mono-xs ' + (Number(w.basisPct) < -0.2 ? 'bad-t' : 'dim') + '">' + esc(fmtSignedPct(w.basisPct, 2)) + '</td>' +
+          '<td class="num mono-xs ' + (Number(w.basisPct) < -0.2 ? 'bad-t' : 'dim') + '">' + (w.strategyId === 'poly_mm' ? (Number(w.basisPct || 0).toFixed(1) + '¢') : esc(fmtSignedPct(w.basisPct, 2))) + '</td>' +
           '<td class="num mono-xs dim">' + (w.breakevenHours != null ? (Number(w.breakevenHours).toFixed(1) + 'h') : '—') + '</td>' +
           '<td class="num mono-xs dim">' + esc(fmtCompactUsd(w.volume24h)) + '</td>' +
           '<td class="num"><span class="streak-pill">' + esc(w.count + '/' + w.required) + '</span></td>' +
@@ -627,15 +754,15 @@
         return;
       }
       tbody.innerHTML = cl.map(function (p) {
-        var isCc = p.strategy_id === 'cash_carry';
+        var sm = stratMeta(p.strategy_id);
         var feesTot = Number(p.entry_fee_usd || 0) + Number(p.exit_fee_usd || 0);
         return '<tr>' +
           '<td><div class="asset-cell"><span class="asset-base">' + esc(p.base) + '</span><span class="asset-sub">' + esc(fmtUtcShort(p.closed_at)) + '</span></div></td>' +
-          '<td><span class="strat-tag ' + (isCc ? 'cc' : 'arb') + '">' + (isCc ? 'Cash &amp; Carry' : 'Cross-Arb') + '</span></td>' +
-          '<td class="mono-xs">S: ' + esc(exName(p.short_exchange)) + ' / L: ' + esc(exName(p.long_exchange)) + '</td>' +
+          '<td><span class="strat-tag ' + sm.cls + '">' + esc(sm.tag) + '</span></td>' +
+          '<td class="mono-xs">' + (p.strategy_id === 'poly_mm' ? ('Polymarket · ' + esc(p.long_exchange)) : ('S: ' + esc(exName(p.short_exchange)) + ' / L: ' + esc(exName(p.long_exchange)))) + '</td>' +
           '<td class="num mono-xs ' + pnlCls(p.funding_pnl_usd) + '">' + esc(fmtSignedUsd(p.funding_pnl_usd)) + '</td>' +
           '<td class="num mono-xs ' + pnlCls(p.price_pnl_usd) + '">' + esc(fmtSignedUsd(p.price_pnl_usd)) + '</td>' +
-          '<td class="num mono-xs dim">−' + esc(fmtUsd(feesTot)) + '</td>' +
+          '<td class="num mono-xs dim">' + (feesTot > 0 ? ('−' + esc(fmtUsd(feesTot))) : '$0.00') + '</td>' +
           '<td class="num mono-xs ' + pnlCls(p.net_pnl_usd) + '"><b>' + esc(fmtSignedUsd(p.net_pnl_usd)) + '</b></td>' +
           '<td class="num mono-xs dim">' + esc(fmtDuration(p.opened_at, p.closed_at)) + '</td>' +
           '<td class="mono-xs dim">' + esc(p.close_reason || '—') + '</td>' +
@@ -651,11 +778,11 @@
       return;
     }
     tbody.innerHTML = evs.map(function (e) {
-      var isCc = e.strategyId === 'cash_carry';
+      var sm = stratMeta(e.strategyId);
       return '<tr>' +
         '<td class="mono-xs dim">' + esc(fmtUtcShort(e.ts)) + '</td>' +
         '<td><span class="evt-badge ' + esc(e.type) + '">' + esc(e.type) + '</span></td>' +
-        '<td><span class="strat-tag ' + (isCc ? 'cc' : 'arb') + '">' + (isCc ? 'Cash &amp; Carry' : 'Cross-Arb') + '</span></td>' +
+        '<td><span class="strat-tag ' + sm.cls + '">' + esc(sm.tag) + '</span></td>' +
         '<td><span class="asset-base">' + esc(e.base) + '</span></td>' +
         '<td class="mono-xs">' + esc(e.summary) + '</td>' +
         '<td class="num mono-xs ' + pnlCls(e.amountUsd) + '">' + esc(fmtSignedUsd(e.amountUsd)) + '</td>' +
@@ -724,6 +851,21 @@
   }
 
   function wireControls() {
+    // Динамически расширяем переключатель графика NAV до всех 6 серий (Core + No-KYC)
+    var seriesSeg = document.querySelector('.nav-chart-head .fund-mode-seg');
+    if (seriesSeg) {
+      var seriesList = [
+        { id: 'total', label: T.serCore },
+        { id: 'nokyc_total', label: T.serNokyc },
+        { id: 'cash_carry', label: T.serCc },
+        { id: 'cross_arb', label: T.serArb },
+        { id: 'dex_l2_arb', label: T.serDex },
+        { id: 'poly_mm', label: T.serPoly }
+      ];
+      seriesSeg.innerHTML = seriesList.map(function (s, i) {
+        return '<button type="button"' + (i === 0 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ' data-series="' + s.id + '">' + esc(s.label) + '</button>';
+      }).join('');
+    }
     document.querySelectorAll('[data-series]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.series = btn.getAttribute('data-series') || 'total';

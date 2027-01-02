@@ -7,6 +7,7 @@
 
   var API = 'https://alfafond-polymarket.9690000.workers.dev/rewards';
   var GPU_API = 'https://alfafond-gpu-pricing.9690000.workers.dev/gpus';
+  var VAULT_API = 'https://alfafond-paper-fund.9690000.workers.dev/fund';
   var THEME_KEY = 'af_check_theme';
   var RAW_LANG = (document.documentElement.lang || 'en').toLowerCase();
   var LANG = RAW_LANG.indexOf('ru') === 0 ? 'ru' : 'en';
@@ -42,7 +43,10 @@
       offerPrimaryUrl: '/funding/',
       offerSecondary: 'Live H100 / H200 Prices →',
       offerSecondaryUrl: '/gpu-pricing/',
-      tgAlerts: 'Alerts Bot'
+      tgAlerts: 'Alerts Bot',
+      paperTitle: '24/7 Cloud Paper MM ($25K · 0% maker + adverse fill)',
+      paperLink: 'Open live audit on /fund/ →',
+      paperHref: '/fund/'
     },
     ru: {
       loading: 'Сканируем живые L2-стаканы Polymarket CLOB и пулы Liquidity Rewards…',
@@ -74,7 +78,10 @@
       offerPrimaryUrl: '/funding/ru/',
       offerSecondary: 'Живые цены H100 / H200 →',
       offerSecondaryUrl: '/gpu-pricing/ru/',
-      tgAlerts: 'Бот алертов'
+      tgAlerts: 'Бот алертов',
+      paperTitle: 'Облачный 24/7 Paper MM ($25K · 0% мейкер + adverse-fill)',
+      paperLink: 'Открыть аудит на /fund/ru/ →',
+      paperHref: '/fund/ru/'
     }
   };
 
@@ -378,11 +385,44 @@
     }
   }
 
+  function hydratePaperMm() {
+    fetch(VAULT_API, { mode: 'cors', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.ok || !Array.isArray(d.strategies)) return;
+        var pm = d.strategies.find(function (s) { return s.id === 'poly_mm'; });
+        if (!pm) return;
+        var hero = document.querySelector('header.hero');
+        if (!hero) return;
+        var bar = $('polyPaperBar');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.id = 'polyPaperBar';
+          bar.style.cssText = 'margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--sub)';
+          hero.appendChild(bar);
+        }
+        var sign = Number(pm.returnPct || 0) >= 0 ? '+' : '−';
+        var rew = Number(pm.fundingPnlUsd || 0);
+        var adv = Number(pm.pricePnlUsd || 0);
+        var queueCnt = (d.watchlist || []).filter(function (w) { return w.strategyId === 'poly_mm'; }).length;
+        bar.innerHTML =
+          '<span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+            '<span class="poly-tag ok" style="font-size:.66rem">LIVE 24/7</span>' +
+            '<b style="color:var(--txt)">' + esc(T.paperTitle) + ':</b>' +
+            '<span class="mono-xs">NAV <b class="' + (pm.totalPnlUsd >= 0 ? 'ok-t' : 'bad-t') + '">$' + Number(pm.navUsd).toLocaleString('en-US', { minimumFractionDigits: 2 }) + '</b> (' + sign + Math.abs(Number(pm.returnPct || 0)).toFixed(2) + '%)</span>' +
+            '<span class="mono-xs dim">· Rewards ' + (rew >= 0 ? '+' : '−') + '$' + Math.abs(rew).toFixed(2) + ' · Adverse ' + (adv >= 0 ? '+' : '−') + '$' + Math.abs(adv).toFixed(2) + ' · ' + pm.openCount + '/' + pm.maxPositions + ' open' + (queueCnt ? (' · ' + queueCnt + ' queued') : '') + '</span>' +
+          '</span>' +
+          '<a class="btn btn-ghost" style="height:28px;padding:0 11px;font-size:.74rem;white-space:nowrap" href="' + esc(T.paperHref) + '">' + esc(T.paperLink) + '</a>';
+      })
+      .catch(function () {});
+  }
+
   wireTheme();
   wireScrollBar();
   wireControls();
   renderOfferSlot();
   hydrateGpuRef();
+  hydratePaperMm();
   load(false);
 
   setInterval(function () {
