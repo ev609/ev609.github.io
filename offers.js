@@ -31,7 +31,7 @@
     // Партнёрские ссылки для AI API бенчмарка (/ai-pricing/) и хостинга ботов (/funding/)
     openrouter_ref: '',
     cloud_gpu_ref: 'https://runpod.io?ref=fvqzdel6',
-    vast_ref: '',
+    vast_ref: 'https://cloud.vast.ai/?ref_id=962314',
     digitalocean_ref: 'https://m.do.co/c/aaa6b9cd2a8b',
     // Партнёрские ссылки для RU портфеля и акций MOEX (/ru/portfolio/, /ru/stocks/)
     tbank_broker_ref: '',

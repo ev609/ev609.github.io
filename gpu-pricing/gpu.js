@@ -440,7 +440,8 @@
         : '<span class="dim">—</span>';
 
       var hasRunpod = g.runpodSecure != null || g.runpodCommunity != null;
-      var actionBtn = hasRunpod
+      var vastWins = g.vastMin != null && g.vastMin === g.bestHourly;
+      var actionBtn = (hasRunpod && !vastWins)
         ? '<a class="trade-btn" href="' + esc(rpLink.href) + '" target="_blank" rel="' + rpRel + '" data-track-gpu="' + esc(g.name) + '">RunPod →</a>'
         : '<a class="trade-btn" href="' + esc(vaLink.href) + '" target="_blank" rel="' + vaRel + '" data-track-gpu="' + esc(g.name) + '_vast">Vast.ai →</a>';
 
@@ -466,10 +467,13 @@
     if (!slot) return;
     var urls = (window.AF_OFFERS && window.AF_OFFERS.PARTNER_URLS) || {};
     var rp = runpodUrl();
-    var doUrl = urls.digitalocean_ref || T.aiFallback;
-    var doExt = !!urls.digitalocean_ref;
+    var va = vastUrl();
+    var secHref = urls.vast_ref || urls.digitalocean_ref || T.aiFallback;
+    var secSponsored = !!(urls.vast_ref || urls.digitalocean_ref);
+    var secLabel = urls.vast_ref ? 'Vast.ai GPU Cloud →' : T.offerSecondary;
+    var secTrack = urls.vast_ref ? 'vast_gpu_bench' : 'digitalocean_gpu_bench';
     var rpRel = rp.sponsored ? ' rel="sponsored noopener noreferrer" target="_blank"' : ' target="_blank" rel="noopener noreferrer"';
-    var doRel = doExt ? ' rel="sponsored noopener noreferrer" target="_blank"' : '';
+    var secRel = secSponsored ? ' rel="sponsored noopener noreferrer" target="_blank"' : '';
 
     slot.hidden = false;
     slot.innerHTML =
@@ -481,7 +485,7 @@
         '</div>' +
         '<div class="offer-actions">' +
           '<a class="btn btn-ok offer-primary" href="' + esc(rp.href) + '"' + rpRel + '>' + esc(T.offerPrimary) + '</a>' +
-          '<a class="btn btn-ghost offer-secondary" href="' + esc(doUrl) + '"' + doRel + '>' + esc(T.offerSecondary) + '</a>' +
+          '<a class="btn btn-ghost offer-secondary" href="' + esc(secHref) + '"' + secRel + '>' + esc(secLabel) + '</a>' +
         '</div>' +
       '</div>';
 
@@ -493,7 +497,7 @@
       });
       var s = slot.querySelector('.offer-secondary');
       if (s) s.addEventListener('click', function () {
-        window.AF_OFFERS.track('click', 'gpu_pricing_bottom', 'digitalocean_gpu_bench', { lang: LANG });
+        window.AF_OFFERS.track('click', 'gpu_pricing_bottom', secTrack, { lang: LANG });
       });
     }
     if (window.AF_OFFERS && window.AF_OFFERS.appendStarsProCard) {
