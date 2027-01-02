@@ -6,24 +6,31 @@
 <meta name="google-site-verification" content="6BJ2MiJN8f4s_7IAGX6YYoSYDp-Z6dD-VwN9ZCTPj50">
 <meta name="yandex-verification" content="4a5e4aaf02813373">
 <meta name="msvalidate.01" content="357015914F91B75EE1DEAA2F11044CFB">
-<title>AlfaFond — independent research &amp; trading infrastructure</title>
-<meta name="description" content="AlfaFond: verified, source-grounded equity research and production trading-systems engineering.">
+<title>AlfaFond — Live Cloud GPU, AI API &amp; Crypto Funding Benchmarks</title>
+<meta name="description" content="100% live public API benchmarks: Cloud GPU hourly rates (RunPod vs Vast.ai), 450+ LLM API pricing, crypto funding arbitrage, live $100K Paper Vault, AI network diagnostics &amp; free SVG badges.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alfafond.com/">
-<meta property="og:title" content="AlfaFond — independent research &amp; trading infrastructure">
-<meta property="og:description" content="Numbers you can trace. Systems that run. Source-grounded equity research and production trading-systems engineering.">
+<meta property="og:title" content="AlfaFond — Live Cloud GPU, AI API &amp; Crypto Funding Benchmarks">
+<meta property="og:description" content="Real-time market data &amp; engineering tools backed 100% by live public APIs: GPU Cloud pricing, 450+ LLM APIs, crypto funding spreads, $100K Paper Vault, and 15-min Telegram alerts.">
 <meta property="og:image" content="https://alfafond.com/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alfafond.com/assets/og-en.png">
 <link rel="canonical" href="https://alfafond.com/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"AlfaFond",
  "url":"https://alfafond.com/","logo":"https://alfafond.com/assets/avatar.png",
- "description":"Source-grounded equity research and trading-systems engineering."}
+ "sameAs":["https://github.com/ev609","https://bsky.app/profile/alfafond.com","https://t.me/alfafond_markets","https://www.youtube.com/@alfafond"],
+ "description":"Live Cloud GPU pricing, LLM API benchmarks, crypto funding rate arbitrage, verifiable $100K paper-trading vault, and custom trading-systems engineering."}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234ae39e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2325b876%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2230.5%22%20height%3D%2230.5%22%20rx%3D%227.25%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.22%29%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20fill-rule%3D%22evenodd%22%20d%3D%22M10%208.5H12L16.5%2023.5H13.7L12.75%2020.1H9.25L8.3%2023.5H5.5L10%208.5ZM11%2012.1L9.8%2017.6H12.2L11%2012.1Z%22%2F%3E%3Cpath%20fill%3D%22%2307120c%22%20d%3D%22M18.2%208.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){try{if(localStorage.getItem("af_check_theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<link rel="stylesheet" href="/depth.css?v=5">
+<link rel="stylesheet" href="/tokens.css?v=2">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -32,112 +39,134 @@
     min-height:100vh; display:flex; flex-direction:column;
     -webkit-font-smoothing:antialiased;
   }
-  /* единственное украшение: тихое свечение сверху */
   .glow{position:fixed; inset:0; pointer-events:none; z-index:0;
     background:
-      radial-gradient(720px 320px at 50% -8%, rgba(62,207,142,.07), transparent 70%),
+      radial-gradient(760px 340px at 50% -8%, rgba(62,207,142,.08), transparent 70%),
       radial-gradient(1100px 480px at 50% -12%, rgba(255,255,255,.04), transparent 70%);}
+  html[data-theme="light"] .glow{
+    background:
+      radial-gradient(760px 340px at 50% -8%, rgba(16,137,88,.08), transparent 70%),
+      radial-gradient(1100px 480px at 50% -12%, rgba(15,23,42,.03), transparent 70%);}
   .wrap{max-width:1120px;margin:0 auto;padding:0 28px;width:100%;position:relative;z-index:1}
 
   header{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;
     background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
     transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
-  header.scrolled{background:rgba(16,18,23,.84);border-bottom-color:var(--line);
+  header.scrolled{background:rgba(16,18,23,.86);border-bottom-color:var(--line);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     box-shadow:0 4px 20px -12px rgba(0,0,0,.55)}
+  html[data-theme="light"] header.scrolled{background:rgba(248,250,252,.88);box-shadow:0 4px 20px -12px rgba(15,23,42,.12)}
   header .wrap{display:flex;justify-content:space-between;align-items:center;height:58px;gap:12px}
-  .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.12rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
   .logo svg{width:26px;height:26px;flex:none}
-  .nav{display:flex;align-items:center;gap:4px}
-  .nav a,.mob-link{font-family:var(--body);font-size:.82rem;font-weight:500;color:var(--sub);text-decoration:none;
-    height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:99px;white-space:nowrap;transition:background .15s,color .15s}
+  .nav{display:flex;align-items:center;gap:3px}
+  .nav a,.mob-link{font-family:var(--body);font-size:.81rem;font-weight:500;color:var(--sub);text-decoration:none;
+    height:32px;display:inline-flex;align-items:center;padding:0 11px;border-radius:99px;white-space:nowrap;transition:background .15s,color .15s}
   .nav a:hover,.mob-link:hover{background:var(--card-h);color:var(--txt)}
   .bar-right{display:flex;align-items:center;gap:8px;min-width:0}
+  .theme-btn{width:32px;height:32px;border-radius:99px;border:1px solid var(--line);background:var(--seg-bg);
+    color:var(--sub);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+    transition:color .15s,border-color .15s,background .15s}
+  .theme-btn:hover{color:var(--txt);border-color:var(--line-h);background:var(--card-h)}
+  .theme-btn svg{width:15px;height:15px}
   .lang{display:inline-flex;align-items:center;gap:2px;font-family:var(--mono);font-size:.7rem;
     height:32px;border:1px solid var(--line);border-radius:99px;padding:2px;background:var(--seg-bg);flex-shrink:0}
   .lang a{height:26px;display:inline-flex;align-items:center;padding:0 9px;border-radius:99px;color:var(--dim);text-decoration:none;white-space:nowrap;transition:color .15s,background .15s}
   .lang a.on{color:var(--ok);background:var(--ok-dim);font-weight:500}
   .lang a:not(.on):hover{color:var(--txt)}
   .mob-link{display:none;border:1px solid var(--line)}
-  @media(max-width:820px){.nav{display:none}.mob-link{display:inline-flex}}
+  @media(max-width:960px){.nav{display:none}.mob-link{display:inline-flex}}
   @media(max-width:520px){
     .wrap{padding:0 16px}
     header .wrap{padding:0 14px;gap:8px}
     .mob-link{display:none}
-    main{padding:48px 0 44px}
+    main{padding:44px 0 52px}
   }
 
-  main{flex:1;display:flex;align-items:center;padding:88px 0 72px}
-  .badge-row{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
-  .pill{font-family:var(--mono);font-size:.7rem;color:var(--ok);background:var(--ok-dim);
-    border:1px solid rgba(62,207,142,.25);padding:5px 12px;border-radius:99px}
+  main{flex:1;padding:64px 0 72px}
+  .badge-row{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.7rem;color:var(--ok);background:var(--ok-dim);
+    border:1px solid rgba(62,207,142,.25);padding:5px 12px;border-radius:99px;white-space:nowrap}
   .pill.n{color:var(--sub);background:var(--card);border-color:var(--line)}
-  h1{font-family:var(--disp);font-weight:600;font-size:clamp(2.6rem,6.2vw,4.4rem);
-    line-height:1.04;letter-spacing:-.035em;text-wrap:balance;
-    /* объём через тонкий градиент-филл «свет сверху» (не тень — best practice тёмной темы) */
-    background:linear-gradient(180deg,#ffffff,#d7dbe2);-webkit-background-clip:text;
-    background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-    /* descenders («y/g/p») не обрезаются background-clip:text при тесном line-height:
-       расширяем область покраски вниз, раскладку нейтрализуем отрицательным margin */
-    padding-bottom:.2em;margin-bottom:-.2em}
-  h1 .ln{display:block}
-  h1 .ok{-webkit-text-fill-color:var(--ok);color:var(--ok);text-shadow:0 0 28px rgba(62,207,142,.28)}
-  .lead{color:var(--sub);max-width:58ch;margin-top:24px;font-size:1.06rem;text-wrap:pretty}
-  /* выделение ключевых фраз — белым+жирным (вес+светлота), НЕ акцент-цветом (берём зелёный
-     только для геро/CTA, иначе размытие бренда). Доступно: эмфазис не только цветом. */
-  .lead b{color:var(--txt)}
+  .live-dot{width:7px;height:7px;border-radius:99px;background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.22)}
+  h1{font-family:var(--disp);font-weight:600;font-size:clamp(2.3rem,5.4vw,3.9rem);
+    line-height:1.05;letter-spacing:-.035em;text-wrap:balance;color:var(--txt);max-width:20ch}
+  h1 .ok{color:var(--ok)}
+  .lead{color:var(--sub);max-width:62ch;margin-top:18px;font-size:1.02rem;text-wrap:pretty}
+  .lead b{color:var(--txt);font-weight:500}
 
-  /* живая строка верифицированных чисел — продукт показывает себя */
-  .tape{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
-  .chip{display:inline-flex;align-items:baseline;gap:8px;font-family:var(--mono);font-size:.76rem;
-    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 13px;color:var(--sub)}
-  .chip b{color:var(--txt);font-weight:500}
-  .chip .v{color:var(--ok)}
-  .chip .w{color:#d9a13c}
+  .hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:12px;
+    font-family:var(--body);font-size:.86rem;font-weight:600;text-decoration:none;white-space:nowrap;
+    transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
+  .btn-ok{background:var(--ok);color:#06120c;border:1px solid transparent}
+  .btn-ok:hover{transform:translateY(-1px);box-shadow:0 8px 24px -8px rgba(62,207,142,.55)}
+  .btn-ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--card-h);border-color:var(--line-h);transform:translateY(-1px)}
 
-  .doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:52px}
-  @media(max-width:700px){.doors{grid-template-columns:1fr}}
-  .door{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;
-    background:var(--card);padding:26px 26px 22px;position:relative;overflow:hidden;
+  /* Живая лента 4 реальных API-индикаторов */
+  .tape{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:30px}
+  @media(max-width:920px){.tape{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.tape{grid-template-columns:1fr}}
+  .chip{display:flex;flex-direction:column;gap:4px;text-decoration:none;font-family:var(--mono);
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--sub);
+    transition:border-color .15s,background .15s,transform .15s}
+  .chip:hover{border-color:var(--line-h);background:var(--card-h);transform:translateY(-1px)}
+  .chip-k{font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+  .chip-v{font-size:.94rem;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip-v.v{color:var(--ok)}
+  .chip-v.w{color:#d9a13c}
+
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:48px 0 16px;flex-wrap:wrap}
+  .sec-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .sec-sub{font-size:.84rem;color:var(--sub)}
+
+  /* 6 живых продуктов (равные высоты в каждом ряду) */
+  .tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+  @media(max-width:960px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){.tools-grid{grid-template-columns:1fr}}
+
+  .doors-b2b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:stretch}
+  @media(max-width:740px){.doors-b2b{grid-template-columns:1fr}}
+
+  .door{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;
+    border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px 22px 18px;
+    position:relative;overflow:hidden;
     transition:border-color .18s,background .18s,transform .18s,box-shadow .18s;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 30px -16px rgba(0,0,0,.55)}
-  .door:hover{border-color:var(--line-h);background:var(--card-h);transform:translateY(-2px);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 18px 44px -18px rgba(0,0,0,.65)}
-  .door::after{content:"→";position:absolute;top:22px;right:24px;color:var(--dim);
-    font-family:var(--disp);font-size:1.1rem;transition:color .18s,transform .18s}
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 28px -18px rgba(0,0,0,.45)}
+  html[data-theme="light"] .door{box-shadow:0 6px 20px -14px rgba(15,23,42,.12)}
+  .door:hover{border-color:var(--line-h);background:var(--card-h);transform:translateY(-2px)}
+  .door::after{content:"→";position:absolute;top:20px;right:20px;color:var(--dim);
+    font-family:var(--disp);font-size:1.05rem;transition:color .18s,transform .18s}
   .door:hover::after{color:var(--ok);transform:translateX(3px)}
-  .door .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-  .door h2{font-family:var(--disp);font-weight:600;font-size:1.32rem;letter-spacing:-.02em;margin:12px 0 8px}
-  .door p{font-size:.88rem;color:var(--sub);text-wrap:pretty}
+  .door .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-right:24px}
+  .door h2{font-family:var(--disp);font-weight:600;font-size:1.14rem;letter-spacing:-.02em;margin:10px 0 8px;color:var(--txt)}
+  .door p{font-size:.86rem;color:var(--sub);text-wrap:pretty;line-height:1.55}
   .door.primary{border-color:rgba(62,207,142,.4);
-    background:radial-gradient(600px 220px at 85% 0%, rgba(62,207,142,.10), transparent 60%), var(--card)}
-  .door.primary .tag{color:var(--ok)}
-  .door.primary::after{color:var(--ok)}
-  .door .meta{font-family:var(--mono);font-size:.68rem;color:var(--dim);margin-top:18px;display:block}
+    background:radial-gradient(520px 200px at 88% 0%, rgba(62,207,142,.11), transparent 60%), var(--card)}
+  .door.primary .tag,.door.primary::after{color:var(--ok)}
+  .door .meta{font-family:var(--mono);font-size:.68rem;color:var(--dim);margin-top:auto;padding-top:16px;display:block}
 
-  footer{border-top:1px solid var(--line);padding:20px 0;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:inherit}
-  footer a:hover{color:var(--sub)}
+  /* Блок Telegram Stars & VIP Signals с двумя действиями */
+  .stars-card{display:flex;flex-direction:column;height:100%;border:1px solid rgba(62,207,142,.38);border-radius:14px;
+    background:radial-gradient(540px 220px at 90% 0%, rgba(62,207,142,.11), transparent 60%), var(--card);padding:22px 22px 18px}
+  .stars-card .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ok)}
+  .stars-card h2{font-family:var(--disp);font-weight:600;font-size:1.14rem;letter-spacing:-.02em;margin:10px 0 8px;color:var(--txt)}
+  .stars-card p{font-size:.86rem;color:var(--sub);line-height:1.55}
+  .stars-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+  .stars-actions .btn{height:36px;padding:0 14px;font-size:.8rem;border-radius:10px}
 
-  .rise{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.3,1) forwards}
-  .rise:nth-child(2){animation-delay:.05s}.rise:nth-child(3){animation-delay:.10s}
-  .rise:nth-child(4){animation-delay:.15s}.rise:nth-child(5){animation-delay:.20s}
-  @keyframes rise{to{opacity:1;transform:none}}
-  /* тихая «жизнь»: дышащий фон + поэлементное появление верификаций (всё transform/opacity) */
-  .glow{animation:drift 16s ease-in-out infinite alternate;will-change:transform}
-  @keyframes drift{from{transform:translateY(0) scale(1)}to{transform:translateY(8px) scale(1.03)}}
-  .chip .v,.chip .w{display:inline-block;animation:pop .45s ease .7s both}
-  @keyframes pop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.12)}to{transform:scale(1);opacity:1}}
-  a:focus-visible{outline:2px solid var(--ok);outline-offset:3px;border-radius:6px}
+  footer{border-top:1px solid var(--line);padding:22px 0;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:inherit;text-decoration:none}
+  footer a:hover{color:var(--txt)}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ok);outline-offset:3px;border-radius:6px}
   @media (prefers-reduced-motion: reduce){
-    .rise{animation:none;opacity:1;transform:none}
-    .glow,.chip .v,.chip .w{animation:none;transform:none;opacity:1}
-    .door,.nav a,header{transition:none}
+    .door,.chip,.btn,.nav a,header{transition:none}
     html{scroll-behavior:auto}
   }
 </style>
-  <link rel="stylesheet" href="/tokens.css?v=2">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -149,15 +178,16 @@
   </div>
   <div class="bar-right">
     <nav class="nav" aria-label="Sections">
-      <a href="/dev/">Engineering</a>
+      <a href="/gpu-pricing/">GPU Cloud</a>
+      <a href="/ai-pricing/">AI Pricing</a>
       <a href="/funding/">Funding</a>
       <a href="/fund/">Paper Fund</a>
-      <a href="/ai-pricing/">AI Pricing</a>
-      <a href="/gpu-pricing/">GPU Cloud</a>
+      <a href="/widgets/">Badges</a>
       <a href="/check/en/">Net check</a>
-      <a href="/blog/en/">Blog</a>
+      <a href="/dev/">Engineering</a>
     </nav>
-    <a class="mob-link" href="/check/en/">Net check</a>
+    <a class="mob-link" href="/funding/">Funding</a>
+    <button id="btnTheme" type="button" class="theme-btn" aria-label="Switch to light theme" title="Switch to light theme"></button>
     <div class="lang" role="group" aria-label="Language">
       <a href="/" hreflang="en" class="on" aria-current="true">EN</a><a href="/ru/" hreflang="ru">RU</a>
     </div>
@@ -166,35 +196,109 @@
 
 <main>
   <div class="wrap">
-    <div class="badge-row rise">
-      <span class="pill">✓ every figure verified</span>
-      <span class="pill n">independent · built on discipline</span>
+    <div class="badge-row">
+      <span class="pill"><span class="live-dot" aria-hidden="true"></span>100% live public APIs · zero mocks</span>
+      <span class="pill n">edge-cached 24/7 on Cloudflare</span>
     </div>
-    <h1 class="rise"><span class="ln">Numbers you can <span class="ok">trace.</span></span><span class="ln">Systems that run.</span></h1>
-    <p class="lead rise">Two ways we can help: <b>custom software &amp; AI engineering</b> built to
-    spec — AI chatbots, Telegram bots, parsers, automation, trading systems — and independent,
-    source-grounded <b>equity research</b> where every figure carries its citation. Pick a door below.</p>
+    <h1>Live <span class="ok">AI, GPU &amp; crypto</span> market benchmarks</h1>
+    <p class="lead">Real-time calculators, open-source SVG badges, and a verifiable 24/7 <b>$100K crypto funding paper vault</b> — built for AI engineers, quant traders, and infrastructure teams.</p>
 
-    <div class="tape rise" aria-label="Verified data examples">
-      <span class="chip">SBER <b>273.14 ₽</b> <span class="v">✓ moex_iss</span></span>
-      <span class="chip">LEAS IPO <b>29.03.2024</b> <span class="v">✓ moex_iss</span></span>
-      <span class="chip">P/E LTM <b>≈3.9</b> <span class="w">⚠ derived</span></span>
+    <div class="hero-actions">
+      <a class="btn btn-ok" href="/funding/" data-home-track="hero_funding">Open Funding Screener →</a>
+      <a class="btn btn-ghost" href="/fund/" data-home-track="hero_fund">Live $100K Paper Vault</a>
+      <a class="btn btn-ghost" href="https://t.me/alfafond_daily_bot?start=home_en" target="_blank" rel="noopener noreferrer" data-home-track="hero_tg_bot">★ 15m Alerts Bot</a>
     </div>
 
-    <div class="doors rise" id="enter">
-      <a class="door primary" href="/dev/">
-        <span class="tag">Engineering · hire</span>
-        <h2>Software &amp; AI engineering</h2>
-        <p>AI chatbots, Telegram bots, parsers, integrations, web services — plus production
-        trading infrastructure. Build-to-spec with live demos and open code you can try.</p>
-        <span class="meta">in English / Russian · /dev · live demos</span>
+    <div class="tape" aria-label="Live API metrics">
+      <a class="chip" href="/gpu-pricing/" data-home-track="tape_gpu">
+        <span class="chip-k">H100 Cloud · RunPod/Vast</span>
+        <span class="chip-v" id="liveGpuVal">—</span>
       </a>
-      <a class="door" href="/ru/">
-        <span class="tag">Research</span>
-        <h2>Grounded equity research</h2>
-        <p>Issuer deep-dives where every number is cross-checked against primary sources
-        and carries a verification badge. Currently covering MOEX-listed companies.</p>
-        <span class="meta">in Russian · /ru</span>
+      <a class="chip" href="/ai-pricing/" data-home-track="tape_ai">
+        <span class="chip-k">Cheapest Tier-1 LLM API</span>
+        <span class="chip-v" id="liveAiVal">—</span>
+      </a>
+      <a class="chip" href="/funding/" data-home-track="tape_funding">
+        <span class="chip-k">Top Arb Spread · Live</span>
+        <span class="chip-v" id="liveFundingVal">—</span>
+      </a>
+      <a class="chip" href="/fund/" data-home-track="tape_vault">
+        <span class="chip-k">Paper Vault $100K · NAV</span>
+        <span class="chip-v" id="liveVaultVal">—</span>
+      </a>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-tag">01 · Live Tools &amp; Benchmarks</span>
+      <span class="sec-sub">Updated automatically every 60s–30m from primary public APIs</span>
+    </div>
+
+    <div class="tools-grid" id="enter">
+      <a class="door primary" href="/funding/" data-home-track="card_funding">
+        <span class="tag">Crypto Perps · 60s sync</span>
+        <h2>Funding &amp; Arbitrage Screener</h2>
+        <p>Live Cash &amp; Carry and cross-exchange spreads across Hyperliquid, Gate, KuCoin, MEXC &amp; dYdX with honest net 24h return after 0.20% fees.</p>
+        <span class="meta" id="metaFunding">CEX/DEX live · breakeven hours</span>
+      </a>
+
+      <a class="door primary" href="/fund/" data-home-track="card_vault">
+        <span class="tag">Forward-Test · 24/7 Cron</span>
+        <h2>Live $100K Paper Vault</h2>
+        <p>Autonomous paper-trading fund split between Cash &amp; Carry ($50K) and Cross-Exchange Arb ($50K) with mark-to-market basis, 0.20% fees &amp; CSV audit.</p>
+        <span class="meta" id="metaVault">15m cron · full CSV trade log</span>
+      </a>
+
+      <a class="door" href="/gpu-pricing/" data-home-track="card_gpu">
+        <span class="tag">AI Infra · 15m sync</span>
+        <h2>Cloud GPU Pricing Benchmark</h2>
+        <p>Compare live hourly H100, B200, A100, L40S &amp; RTX 4090 rates across RunPod and Vast.ai plus Self-Host LLM vs API break-even math.</p>
+        <span class="meta" id="metaGpu">37 GPUs · RunPod + Vast.ai</span>
+      </a>
+
+      <a class="door" href="/ai-pricing/" data-home-track="card_ai">
+        <span class="tag">LLM APIs · 30m sync</span>
+        <h2>AI API Token Pricing Index</h2>
+        <p>Compare 450+ OpenAI, Claude, Gemini, DeepSeek &amp; Qwen models per 1M tokens with prompt-caching discounts and monthly agent budgets.</p>
+        <span class="meta" id="metaAi">OpenRouter live catalog</span>
+      </a>
+
+      <a class="door" href="/check/en/" data-home-track="card_check">
+        <span class="tag">Diagnostics · 18 AI Apps</span>
+        <h2>AI Network &amp; VPN Checker</h2>
+        <p>Test whether ChatGPT, Claude, Cursor &amp; Gemini flag your IP — checks WebRTC leaks, DNS resolvers, IPv6, and ASN reputation in one click.</p>
+        <span class="meta">EN / 中文 / ES / RU · live score</span>
+      </a>
+
+      <a class="door" href="/widgets/" data-home-track="card_widgets">
+        <span class="tag">Open Source · Zero JS</span>
+        <h2>Live SVG Badges Builder</h2>
+        <p>Embed auto-updating GPU, LLM API, funding APR, and Paper Vault NAV badges into GitHub READMEs, docs &amp; Notion with zero keys.</p>
+        <span class="meta">Markdown &amp; HTML · free forever</span>
+      </a>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-tag">02 · Alerts, API &amp; Custom Engineering</span>
+      <span class="sec-sub">Automated Telegram Stars subscriptions &amp; build-to-spec systems</span>
+    </div>
+
+    <div class="doors-b2b">
+      <div class="stars-card">
+        <span class="tag">Telegram Stars · Instant Access</span>
+        <h2>15-Min Alerts, CSV/JSON API &amp; VIP Signals</h2>
+        <p>Track custom funding spreads, GPU price drops &amp; LLM pricing shifts in <b>@alfafond_daily_bot</b> (1 alert free; 25 alerts + personal API key for 350 Stars/mo) or join <b>AlfaFond Pro Signals</b> (250 Stars/mo).</p>
+        <div class="stars-actions">
+          <a class="btn btn-ok" href="https://t.me/alfafond_daily_bot?start=pro_en" target="_blank" rel="noopener noreferrer" data-home-track="b2b_tg_bot">Open Alerts Bot →</a>
+          <a class="btn btn-ghost" href="https://t.me/+5kdhTWiZCSE1YjYy" target="_blank" rel="noopener noreferrer" data-home-track="b2b_vip_channel">VIP Channel · ⭐250/mo</a>
+          <a class="btn btn-ghost" href="https://t.me/alfafond_markets" target="_blank" rel="noopener noreferrer" data-home-track="b2b_pub_channel">Free Channel</a>
+        </div>
+      </div>
+
+      <a class="door" href="/dev/" data-home-track="card_dev">
+        <span class="tag">Engineering · Hire</span>
+        <h2>Custom AI, Bots &amp; Trading Infrastructure</h2>
+        <p>Production Telegram bots, RAG AI assistants, high-throughput parsers, and automated exchange trading systems — built to spec with live demos and verifiable code. Also see <span style="text-decoration:underline">/ru/</span> MOEX research.</p>
+        <span class="meta">EN / RU · /dev · direct engineering</span>
       </a>
     </div>
   </div>
@@ -202,11 +306,13 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 AlfaFond · <a href="/about/en/">about &amp; legal</a> · <a href="/dev/">engineering /dev</a> · <a href="/funding/">funding /funding</a> · <a href="/fund/">paper fund /fund</a> · <a href="/ai-pricing/">ai-pricing</a> · <a href="/gpu-pricing/">gpu-pricing</a> · <a href="/widgets/">live badges</a> · <a href="/check/en/">network /check</a> · <a href="https://t.me/alfafond_markets" target="_blank" rel="noopener noreferrer">Telegram</a> · <a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></span>
-    <span>independent IT &amp; research project (not a bank or investment fund; not affiliated with Alfa-Bank / Alfa-Capital) · not investment advice</span>
+    <span>© 2026 AlfaFond · <a href="/gpu-pricing/">GPU Cloud</a> · <a href="/ai-pricing/">AI Pricing</a> · <a href="/funding/">Funding</a> · <a href="/fund/">Paper Fund</a> · <a href="/widgets/">Badges</a> · <a href="/check/en/">Net check</a> · <a href="/dev/">Engineering</a> · <a href="/ru/">MOEX RU</a> · <a href="/about/en/">About</a> · <a href="https://t.me/alfafond_markets" target="_blank" rel="noopener noreferrer">Telegram</a> · <a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></span>
+    <span>independent IT &amp; market-data project (not a bank or investment fund) · informational only, not investment advice</span>
   </div>
 </footer>
-  <script src="/lang-suggest.js?v=4"></script>
+<script src="/offers.js?v=7"></script>
+<script src="/home.js?v=1"></script>
+<script src="/lang-suggest.js?v=4"></script>
 <script defer src="/analytics.js?v=2"></script>
 </body>
 </html>

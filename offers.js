@@ -31,6 +31,7 @@
     // Партнёрские ссылки для AI API бенчмарка (/ai-pricing/) и хостинга ботов (/funding/)
     openrouter_ref: '',
     cloud_gpu_ref: 'https://runpod.io?ref=fvqzdel6',
+    vast_ref: '',
     digitalocean_ref: 'https://m.do.co/c/aaa6b9cd2a8b',
     // Партнёрские ссылки для RU портфеля и акций MOEX (/ru/portfolio/, /ru/stocks/)
     tbank_broker_ref: '',
@@ -433,7 +434,8 @@
       titles: {
         funding: '15-min Funding & Arbitrage Alerts + CSV/JSON API',
         gpu: 'Cloud GPU Price Drop Alerts + CSV/JSON API',
-        ai: 'LLM API Price Change Alerts + CSV/JSON API'
+        ai: 'LLM API Price Change Alerts + CSV/JSON API',
+        widgets: '15-min Funding, GPU & AI API Alerts + JSON API'
       },
       desc: 'Track custom APR, GPU $/hr & token price targets in @alfafond_daily_bot (1 alert free; 25 alerts + API for 350 Stars/mo) or join AlfaFond Pro Signals (250 Stars/mo).',
       btnBot: 'Open Alerts Bot →',

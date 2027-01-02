@@ -277,6 +277,12 @@
     return { href: 'https://www.runpod.io/pricing', sponsored: false };
   }
 
+  function vastUrl() {
+    var urls = (window.AF_OFFERS && window.AF_OFFERS.PARTNER_URLS) || {};
+    if (urls.vast_ref) return { href: urls.vast_ref, sponsored: true };
+    return { href: 'https://cloud.vast.ai/', sponsored: false };
+  }
+
   function renderSourcesBar() {
     var box = $('gpuSources');
     if (!box || !state.data || !state.data.sources) return;
@@ -411,6 +417,8 @@
 
     var rpLink = runpodUrl();
     var rpRel = rpLink.sponsored ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+    var vaLink = vastUrl();
+    var vaRel = vaLink.sponsored ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
     var apiBill = Math.max(0, Number(state.apiBillMo) || 0);
 
     tbody.innerHTML = filtered.map(function (g) {
@@ -434,7 +442,7 @@
       var hasRunpod = g.runpodSecure != null || g.runpodCommunity != null;
       var actionBtn = hasRunpod
         ? '<a class="trade-btn" href="' + esc(rpLink.href) + '" target="_blank" rel="' + rpRel + '" data-track-gpu="' + esc(g.name) + '">RunPod →</a>'
-        : '<a class="trade-btn" href="https://vast.ai/" target="_blank" rel="noopener noreferrer" data-track-gpu="' + esc(g.name) + '_vast">Vast.ai →</a>';
+        : '<a class="trade-btn" href="' + esc(vaLink.href) + '" target="_blank" rel="' + vaRel + '" data-track-gpu="' + esc(g.name) + '_vast">Vast.ai →</a>';
 
       return '<tr>' +
         '<td><div class="gpu-cell">' +

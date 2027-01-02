@@ -7,6 +7,7 @@
   var GPU_ORIGIN = 'https://alfafond-gpu-pricing.9690000.workers.dev';
   var AI_ORIGIN = 'https://alfafond-ai-pricing.9690000.workers.dev';
   var FUND_ORIGIN = 'https://alfafond-funding.9690000.workers.dev';
+  var VAULT_ORIGIN = 'https://alfafond-paper-fund.9690000.workers.dev';
   var SITE = 'https://alfafond.com';
   var THEME_KEY = 'af_check_theme';
 
@@ -113,7 +114,8 @@
     fundCoin: 'BTC',
     fundMode: 'apr',
     fundLabel: '',
-    fundFmt: 'md'
+    fundFmt: 'md',
+    vaultFmt: 'md'
   };
 
   function updateGpuCard() {
@@ -161,6 +163,22 @@
     if (lnk) lnk.href = linkUrl;
     var code = $('fundBadgeCode');
     if (code) code.textContent = formatSnippet(state.fundFmt, svgUrl, linkUrl, alt);
+  }
+
+  function updateVaultCard() {
+    var svgUrl = VAULT_ORIGIN + '/badge';
+    var linkUrl = SITE + '/fund/';
+    var alt = 'AlfaFond $100K Live Paper Vault';
+    var code = $('vaultBadgeCode');
+    if (code) code.textContent = formatSnippet(state.vaultFmt, svgUrl, linkUrl, alt);
+  }
+
+  function wireScrollBar() {
+    var bar = document.querySelector('.bar');
+    if (!bar) return;
+    var onScroll = function () { bar.classList.toggle('scrolled', window.scrollY > 10); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 
   function wireTabs(groupAttr, onChange) {
@@ -297,6 +315,9 @@
         window.AF_OFFERS.track('click', 'widgets_bottom', 'digitalocean_widgets', { lang: 'en' });
       });
     }
+    if (window.AF_OFFERS && window.AF_OFFERS.appendStarsProCard) {
+      window.AF_OFFERS.appendStarsProCard(slot, 'widgets', 'en');
+    }
   }
 
   function wireBuilder() {
@@ -332,22 +353,31 @@
       copyText($('fundBadgeCode').textContent, fundCopy, 'widget_copy', 'fund_' + state.fundCoin);
     });
 
+    var vaultCopy = $('btnCopyVault');
+    wireTabs('data-vault-fmt', function (v) { state.vaultFmt = v; updateVaultCard(); });
+    if (vaultCopy) vaultCopy.addEventListener('click', function () {
+      copyText($('vaultBadgeCode').textContent, vaultCopy, 'widget_copy', 'paper_vault_100k');
+    });
+
     var stripCopy = $('btnCopyStrip');
     if (stripCopy) stripCopy.addEventListener('click', function () {
       var md = [
         '[![H100 Live Cloud GPU Price](' + GPU_ORIGIN + '/badge?gpu=H100)](' + SITE + '/gpu-pricing/h100/)',
         '[![DeepSeek V3 Live API Price](' + AI_ORIGIN + '/badge?model=deepseek/deepseek-chat)](' + SITE + '/ai-pricing/deepseek-api-pricing/)',
-        '[![BTC Live Funding Rate](' + FUND_ORIGIN + '/badge?coin=BTC)](' + SITE + '/funding/btc/)'
+        '[![BTC Live Funding Rate](' + FUND_ORIGIN + '/badge?coin=BTC)](' + SITE + '/funding/btc/)',
+        '[![AlfaFond $100K Live Paper Vault](' + VAULT_ORIGIN + '/badge)](' + SITE + '/fund/)'
       ].join(' ');
-      copyText(md, stripCopy, 'widget_copy', 'readme_3pack');
+      copyText(md, stripCopy, 'widget_copy', 'readme_4pack');
     });
   }
 
   wireTheme();
+  wireScrollBar();
   wireBuilder();
   updateGpuCard();
   updateAiCard();
   updateFundCard();
+  updateVaultCard();
   hydrateLiveDropdowns();
   renderOfferSlot();
 })();

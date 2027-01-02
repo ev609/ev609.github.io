@@ -85,7 +85,7 @@
     </div>
     <div class="bar-right">
       <nav aria-label="Navigation">
-        <a href="/gpu-pricing/">GPU Cloud</a><a href="/ai-pricing/">AI Pricing</a><a href="/funding/">Funding</a><a href="/widgets/" class="on">Live Badges</a><a href="/check/en/">Net check</a>
+        <a href="/gpu-pricing/">GPU Cloud</a><a href="/ai-pricing/">AI Pricing</a><a href="/funding/">Funding</a><a href="/fund/">Paper Fund</a><a href="/widgets/" class="on">Live Badges</a><a href="/check/en/">Net check</a>
       </nav>
       <a class="mob-link" href="/gpu-pricing/">GPU Cloud</a>
       <button id="btnTheme" type="button" class="theme-btn" aria-label="Switch to light theme" title="Switch to light theme"></button>
@@ -104,8 +104,9 @@
         <a href="/gpu-pricing/h100/"><img src="https://alfafond-gpu-pricing.9690000.workers.dev/badge?gpu=H100" alt="H100 Live Cloud GPU Price"></a>
         <a href="/ai-pricing/deepseek-api-pricing/"><img src="https://alfafond-ai-pricing.9690000.workers.dev/badge?model=deepseek/deepseek-chat" alt="DeepSeek V3 Live API Price"></a>
         <a href="/funding/btc/"><img src="https://alfafond-funding.9690000.workers.dev/badge?coin=BTC" alt="BTC Live Funding Rate"></a>
+        <a href="/fund/"><img src="https://alfafond-paper-fund.9690000.workers.dev/badge" alt="AlfaFond $100K Live Paper Vault"></a>
       </div>
-      <button id="btnCopyStrip" type="button" class="btn btn-ok" style="height:34px;padding:0 14px;font-size:.8rem">Copy 3-badge README strip</button>
+      <button id="btnCopyStrip" type="button" class="btn btn-ok" style="height:34px;padding:0 14px;font-size:.8rem">Copy 4-badge README strip</button>
     </div>
   </header>
 
@@ -261,6 +262,36 @@
         </div>
       </div>
     </article>
+
+    <article class="wg-card">
+      <div>
+        <div class="wg-head">
+          <h2 class="wg-title">4. Live $100K Paper Vault Badge</h2>
+          <span class="badge">15m cron</span>
+        </div>
+        <p class="wg-desc">Real-time NAV return and active position count of the autonomous $100K crypto funding paper-trading vault (Cash &amp; Carry + Cross-Exchange Arbitrage, 0.20% round-trip fees).</p>
+        <div class="wg-preview-box">
+          <img id="vaultBadgeImg" src="https://alfafond-paper-fund.9690000.workers.dev/badge" alt="AlfaFond $100K Live Paper Vault">
+          <a class="wg-preview-link" href="https://alfafond.com/fund/">Open live $100K Paper Vault →</a>
+        </div>
+      </div>
+
+      <div class="wg-code-col">
+        <div class="wg-code-top">
+          <div class="seg filter-pills" role="group" aria-label="Vault badge format">
+            <button type="button" class="on" data-vault-fmt="md" aria-pressed="true">Markdown</button>
+            <button type="button" data-vault-fmt="html" aria-pressed="false">HTML</button>
+            <button type="button" data-vault-fmt="url" aria-pressed="false">SVG URL</button>
+          </div>
+          <button id="btnCopyVault" type="button" class="btn btn-ok" style="height:32px;padding:0 13px;font-size:.78rem">Copy snippet</button>
+        </div>
+        <pre class="wg-code-pre"><code id="vaultBadgeCode"></code></pre>
+        <div class="wg-meta-row">
+          <span>Source: Cloudflare D1 + live exchange feeds</span>
+          <span>GET /badge</span>
+        </div>
+      </div>
+    </article>
   </section>
 
   <section class="block">
@@ -292,13 +323,13 @@
         <a class="af-foot-logo" href="/"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="af-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ae39e"/><stop offset="100%" stop-color="#25b876"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#af-g2)"/><rect x=".75" y=".75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="rgba(255,255,255,.22)"/><path fill="#07120c" fill-rule="evenodd" d="M10 8.5H12L16.5 23.5H13.7L12.75 20.1H9.25L8.3 23.5H5.5L10 8.5ZM11 12.1L9.8 17.6H12.2L11 12.1Z"/><path fill="#07120c" d="M18.2 8.5H26.5V11.1H20.9V14.9H25V17.4H20.9V23.5H18.2V8.5Z"/></svg><span>ALFAFOND <span class="path">/widgets</span></span></a>
         <span class="af-foot-copy">© 2026 AlfaFond · free live SVG badges for developers</span>
       </div>
-      <nav class="af-foot-nav" aria-label="Footer navigation"><a href="/gpu-pricing/">GPU Pricing</a><a href="/ai-pricing/">AI Pricing</a><a href="/funding/">Funding</a><a href="/check/en/">Net check</a><a href="/dev/">Engineering</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
+      <nav class="af-foot-nav" aria-label="Footer navigation"><a href="/gpu-pricing/">GPU Pricing</a><a href="/ai-pricing/">AI Pricing</a><a href="/funding/">Funding</a><a href="/fund/">Paper Fund</a><a href="/check/en/">Net check</a><a href="/dev/">Engineering</a><a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></nav>
     </div>
   </div>
 </footer>
 
 <script src="/offers.js?v=7"></script>
-<script src="/widgets/widgets.js?v=1"></script>
+<script src="/widgets/widgets.js?v=2"></script>
 <script defer src="/analytics.js?v=2"></script>
 </body>
 </html>
