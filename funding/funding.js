@@ -33,8 +33,8 @@
     kucoin: 'KuCoin',
     mexc: 'MEXC',
     hyperliquid: 'HL',
-    lighter: 'Lighter',
-    paradex: 'Paradex',
+    lighter: 'LT',
+    paradex: 'PX',
     dydx: 'dYdX'
   };
 
@@ -497,7 +497,6 @@
         { k: null, l: T.thLongLeg, num: false },
         { k: 'spreadApr', l: T.thSpreadApr, num: true },
         { k: null, l: T.thL2Cost, num: true },
-        { k: null, l: T.thL2Payback, num: true },
         { k: 'net7d', l: T.thL2Net7d, num: true },
         { k: 'minVol24h', l: T.thMinVol, num: true },
         { k: null, l: T.thOpen, num: true }
@@ -614,7 +613,7 @@
 
       if (badge) badge.textContent = T.shown(fDex.length, allDex.length);
       if (!fDex.length) {
-        tbody.innerHTML = '<tr><td colspan="9" class="dim">' + esc(T.empty) + '</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="dim">' + esc(T.empty) + '</td></tr>';
         return;
       }
 
@@ -626,22 +625,18 @@
           ? ('<span>' + esc(s1.totalTakerPct.toFixed(2)) + '% / ' + esc(s5 ? s5.totalTakerPct.toFixed(2) + '%' : T.l2Thin) + '</span><small class="dim">fee ' + esc(Number(a.roundTripFeePct).toFixed(2)) + '% · mk ' + esc(Number(a.makerFeeRtPct || 0).toFixed(2)) + '%</small>')
           : ('<span class="dim">' + esc(Number(a.roundTripFeePct).toFixed(2)) + '%</span><small class="dim">' + esc(T.l2Unverified) + '</small>');
         var pb = s5 ? s5.paybackHours : (s1 ? s1.paybackHours : null);
-        var pbCls = pb != null ? (pb <= 36 ? 'ok-t' : (pb <= 72 ? '' : 'bad-t')) : 'dim';
-        var pbHtml = pb != null
-          ? ('<span class="' + pbCls + '">' + esc(fmtBreakeven(pb)) + '</span><small class="dim">mk ' + esc(fmtBreakeven(l2.paybackMakerHours)) + '</small>')
-          : ('<span class="dim">' + esc(fmtBreakeven(calcArbMetrics(a, notional).breakevenHours)) + '</span>');
         var net7 = s5 ? s5.net7dPct : (s1 ? s1.net7dPct : null);
         var net7Cls = net7 != null ? (net7 > 0 ? 'ok-t' : 'bad-t') : 'dim';
+        var pbTxt = pb != null ? (fmtBreakeven(pb) + ' · mk ' + fmtBreakeven(l2.paybackMakerHours)) : fmtBreakeven(calcArbMetrics(a, notional).breakevenHours);
         var net7Html = net7 != null
-          ? ('<span class="' + net7Cls + '">' + (net7 > 0 ? '+' : '') + esc(net7.toFixed(2)) + '%</span><small class="dim">' + (s5 ? '$5K L2' : '$1K L2') + '</small>')
-          : '<span class="dim">—</span>';
+          ? ('<span class="' + net7Cls + '">' + (net7 > 0 ? '+' : '') + esc(net7.toFixed(2)) + '% (' + (s5 ? '$5K' : '$1K') + ')</span><small class="dim">' + esc(pbTxt) + '</small>')
+          : ('<span class="dim">—</span><small class="dim">' + esc(pbTxt) + '</small>');
         return '<tr>' +
-          '<td><div class="asset-cell"><span class="asset-base">' + esc(a.base) + '</span><span class="asset-sub">No-KYC DEX</span></div></td>' +
+          '<td><div class="asset-cell"><span class="asset-base">' + esc(a.base) + '</span><span class="asset-sub">No-KYC</span></div></td>' +
           '<td><span class="leg-pill"><span class="leg-dot s"></span><b>' + esc(exShort(a.short.exchange)) + '</b> <span class="dim">' + esc(fmtApr(a.short.apr)) + ' · ' + esc(a.short.intervalH) + 'h</span></span></td>' +
           '<td><span class="leg-pill"><span class="leg-dot l"></span><b>' + esc(exShort(a.long.exchange)) + '</b> <span class="dim">' + esc(fmtApr(a.long.apr)) + ' · ' + esc(a.long.intervalH) + 'h</span></span></td>' +
           '<td class="num"><span class="apr-big pos">+' + esc(a.spreadApr.toFixed(a.spreadApr >= 100 ? 0 : 1)) + '%</span></td>' +
           '<td class="num mono-xs"><div class="net-cell">' + costHtml + '</div></td>' +
-          '<td class="num mono-xs"><div class="net-cell">' + pbHtml + '</div></td>' +
           '<td class="num mono-xs"><div class="net-cell">' + net7Html + '</div></td>' +
           '<td class="num mono-xs dim">' + esc(fmtUsd(a.minVol24h)) + '</td>' +
           '<td class="num"><div class="arb-legs">' +
