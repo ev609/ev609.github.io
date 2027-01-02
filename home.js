@@ -8,6 +8,7 @@
   var AI_API = 'https://alfafond-ai-pricing.9690000.workers.dev/models';
   var FUNDING_API = 'https://alfafond-funding.9690000.workers.dev/funding';
   var VAULT_API = 'https://alfafond-paper-fund.9690000.workers.dev/fund';
+  var POLY_API = 'https://alfafond-polymarket.9690000.workers.dev/rewards';
   var THEME_KEY = 'af_check_theme';
 
   var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
@@ -100,7 +101,17 @@
         el.classList.add('v');
       }
       if (meta && d.summary) {
-        meta.textContent = (d.summary.onlineExchanges || 5) + ' CEX/DEX · net 24h after 0.20% fees';
+        meta.textContent = (d.summary.onlineExchanges || 7) + ' venues (' + (d.summary.onlineDexCount || 4) + ' No-KYC DEX) · L2 verified';
+      }
+    });
+
+    // 4. Polymarket Liquidity Rewards live
+    fetchJson(POLY_API).then(function (d) {
+      if (!d || !d.ok || !d.summary) return;
+      var s = d.summary;
+      var meta = $('metaPoly');
+      if (meta && Number.isFinite(s.totalDailyPoolUsdc)) {
+        meta.textContent = '$' + (s.totalDailyPoolUsdc / 1000).toFixed(1) + 'K/day · ' + (s.underfilledCount || 0) + ' underfilled · ' + (s.gpuMarketsCount || 0) + ' GPU mkts';
       }
     });
 

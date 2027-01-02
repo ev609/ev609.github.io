@@ -144,8 +144,8 @@
   @media(max-width:960px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:620px){.tools-grid{grid-template-columns:1fr}}
 
-  .doors-b2b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:stretch}
-  @media(max-width:740px){.doors-b2b{grid-template-columns:1fr}}
+  .doors-b2b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px;align-items:stretch}
+  @media(max-width:960px){.doors-b2b{grid-template-columns:1fr}}
 
   .door{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;
     border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px 22px 18px;
@@ -196,11 +196,11 @@
   </div>
   <div class="bar-right">
     <nav class="nav" aria-label="Sections">
+      <a href="/funding/">Funding</a>
+      <a href="/polymarket/">Polymarket</a>
+      <a href="/fund/">Paper Fund</a>
       <a href="/gpu-pricing/">GPU Cloud</a>
       <a href="/ai-pricing/">AI Pricing</a>
-      <a href="/funding/">Funding</a>
-      <a href="/fund/">Paper Fund</a>
-      <a href="/widgets/">Badges</a>
       <a href="/check/en/">Net check</a>
       <a href="/dev/">Engineering</a>
     </nav>
@@ -253,10 +253,17 @@
 
     <div class="tools-grid" id="enter">
       <a class="door primary" href="/funding/" data-home-track="card_funding">
-        <span class="tag">Crypto Perps · 60s sync</span>
-        <h2>Funding &amp; Arbitrage Screener</h2>
-        <p>Live Cash &amp; Carry and cross-exchange spreads across Hyperliquid, Gate, KuCoin, MEXC &amp; dYdX with honest net 24h return after 0.20% fees.</p>
-        <span class="meta" id="metaFunding">CEX/DEX live · breakeven hours</span>
+        <span class="tag">Crypto Perps · L2 Verified</span>
+        <h2>Funding &amp; DEX L2 Arbitrage</h2>
+        <p>Live Cash &amp; Carry and No-KYC DEX spreads across Lighter (0% fee), Hyperliquid, Paradex, dYdX &amp; top CEXs with real L2 orderbook payback.</p>
+        <span class="meta" id="metaFunding">7 CEX/DEX · real L2 depth</span>
+      </a>
+
+      <a class="door primary" href="/polymarket/" data-home-track="card_polymarket">
+        <span class="tag">Polygon USDC · 0% Maker Fee</span>
+        <h2>Polymarket Liquidity Rewards</h2>
+        <p>Live CLOB scanner of $30K+/day official USDC reward pools scored against actual L2 orderbook depth inside maxSpread — including 17 Ornn GPU markets.</p>
+        <span class="meta" id="metaPoly">live CLOB L2 · quadratic score</span>
       </a>
 
       <a class="door primary" href="/fund/" data-home-track="card_vault">
@@ -269,7 +276,7 @@
       <a class="door" href="/gpu-pricing/" data-home-track="card_gpu">
         <span class="tag">AI Infra · 15m sync</span>
         <h2>Cloud GPU Pricing Benchmark</h2>
-        <p>Compare live hourly H100, B200, A100, L40S &amp; RTX 4090 rates across RunPod and Vast.ai plus Self-Host LLM vs API break-even math.</p>
+        <p>Compare live hourly H100, H200, B200, A100, L40S &amp; RTX 4090 rates across RunPod and Vast.ai plus Self-Host LLM vs API break-even math.</p>
         <span class="meta" id="metaGpu">37 GPUs · RunPod + Vast.ai</span>
       </a>
 
@@ -286,36 +293,36 @@
         <p>Test whether ChatGPT, Claude, Cursor &amp; Gemini flag your IP — checks WebRTC leaks, DNS resolvers, IPv6, and ASN reputation in one click.</p>
         <span class="meta">EN / 中文 / ES / RU · live score</span>
       </a>
-
-      <a class="door" href="/widgets/" data-home-track="card_widgets">
-        <span class="tag">Open Source · Zero JS</span>
-        <h2>Live SVG Badges Builder</h2>
-        <p>Embed auto-updating GPU, LLM API, funding APR, and Paper Vault NAV badges into GitHub READMEs, docs &amp; Notion with zero keys.</p>
-        <span class="meta">Markdown &amp; HTML · free forever</span>
-      </a>
     </div>
 
     <div class="sec-head">
-      <span class="sec-tag">02 · Alerts, API &amp; Custom Engineering</span>
-      <span class="sec-sub">Automated Telegram Stars subscriptions &amp; build-to-spec systems</span>
+      <span class="sec-tag">02 · Alerts, Open Badges &amp; Custom Engineering</span>
+      <span class="sec-sub">Automated Telegram Stars subscriptions, zero-JS badges &amp; build-to-spec systems</span>
     </div>
 
     <div class="doors-b2b">
       <div class="stars-card">
         <span class="tag">Telegram Stars · Instant Access</span>
         <h2>15-Min Alerts, CSV/JSON API &amp; VIP Signals</h2>
-        <p>Track custom funding spreads, GPU price drops &amp; LLM pricing shifts in <b>@alfafond_daily_bot</b> (1 alert free; 25 alerts + personal API key for 350 Stars/mo) or join <b>AlfaFond Pro Signals</b> (250 Stars/mo).</p>
+        <p>Track custom DEX L2 spreads, Polymarket reward pools &amp; GPU drops in <b>@alfafond_daily_bot</b> (1 alert free; 25 alerts + API for 350 Stars/mo) or join <b>AlfaFond Pro Signals</b> (250 Stars/mo).</p>
         <div class="stars-actions">
           <a class="btn btn-ok" href="https://t.me/alfafond_daily_bot?start=pro_en" target="_blank" rel="noopener noreferrer" data-home-track="b2b_tg_bot">Open Alerts Bot →</a>
-          <a class="btn btn-ghost" href="https://t.me/+5kdhTWiZCSE1YjYy" target="_blank" rel="noopener noreferrer" data-home-track="b2b_vip_channel">VIP Channel · ⭐250/mo</a>
+          <a class="btn btn-ghost" href="https://t.me/+5kdhTWiZCSE1YjYy" target="_blank" rel="noopener noreferrer" data-home-track="b2b_vip_channel">VIP · ⭐250/mo</a>
           <a class="btn btn-ghost" href="https://t.me/alfafond_markets" target="_blank" rel="noopener noreferrer" data-home-track="b2b_pub_channel">Free Channel</a>
         </div>
       </div>
 
+      <a class="door" href="/widgets/" data-home-track="card_widgets">
+        <span class="tag">Open Source · Zero JS</span>
+        <h2>Live SVG Badges Builder</h2>
+        <p>Embed auto-updating GPU, LLM API, funding APR, Paper Vault NAV, and Polymarket Rewards badges into GitHub READMEs, docs &amp; Notion with zero keys.</p>
+        <span class="meta">Markdown &amp; HTML · free forever</span>
+      </a>
+
       <a class="door" href="/dev/" data-home-track="card_dev">
         <span class="tag">Engineering · Hire</span>
-        <h2>Custom AI, Bots &amp; Trading Infrastructure</h2>
-        <p>Production Telegram bots, RAG AI assistants, high-throughput parsers, and automated exchange trading systems — built to spec with live demos and verifiable code. Also see <span style="text-decoration:underline">/ru/</span> MOEX research.</p>
+        <h2>Custom AI, Bots &amp; Trading Systems</h2>
+        <p>Production Telegram bots, RAG AI assistants, high-throughput parsers, and automated exchange trading systems — built to spec with verifiable live code.</p>
         <span class="meta">EN / RU · /dev · direct engineering</span>
       </a>
     </div>
@@ -324,12 +331,12 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 AlfaFond · <a href="/gpu-pricing/">GPU Cloud</a> · <a href="/ai-pricing/">AI Pricing</a> · <a href="/funding/">Funding</a> · <a href="/fund/">Paper Fund</a> · <a href="/widgets/">Badges</a> · <a href="/check/en/">Net check</a> · <a href="/dev/">Engineering</a> · <a href="/ru/">MOEX RU</a> · <a href="/about/en/">About</a> · <a href="https://t.me/alfafond_markets" target="_blank" rel="noopener noreferrer">Telegram</a> · <a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></span>
+    <span>© 2026 AlfaFond · <a href="/funding/">Funding L2</a> · <a href="/polymarket/">Polymarket</a> · <a href="/fund/">Paper Fund</a> · <a href="/gpu-pricing/">GPU Cloud</a> · <a href="/ai-pricing/">AI Pricing</a> · <a href="/widgets/">Badges</a> · <a href="/check/en/">Net check</a> · <a href="/dev/">Engineering</a> · <a href="/ru/">MOEX RU</a> · <a href="/about/en/">About</a> · <a href="https://t.me/alfafond_markets" target="_blank" rel="noopener noreferrer">Telegram</a> · <a href="https://github.com/ev609" target="_blank" rel="noopener">GitHub</a></span>
     <span>independent IT &amp; market-data project (not a bank or investment fund) · informational only, not investment advice</span>
   </div>
 </footer>
-<script src="/offers.js?v=8"></script>
-<script src="/home.js?v=1"></script>
+<script src="/offers.js?v=9"></script>
+<script src="/home.js?v=2"></script>
 <script src="/lang-suggest.js?v=4"></script>
 <script defer src="/analytics.js?v=2"></script>
 </body>

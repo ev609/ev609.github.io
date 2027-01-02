@@ -27,6 +27,8 @@
     kucoin_ref: '',
     mexc_ref: '',
     hyperliquid_ref: '',
+    lighter_ref: '',
+    paradex_ref: '',
     dydx_ref: '',
     // Партнёрские ссылки для AI API бенчмарка (/ai-pricing/) и хостинга ботов (/funding/)
     openrouter_ref: '',
@@ -98,6 +100,8 @@
       kucoin: 'https://www.kucoin.com/futures/trade/' + sym,
       mexc: 'https://futures.mexc.com/exchange/' + sym,
       hyperliquid: 'https://app.hyperliquid.xyz/trade/' + b,
+      lighter: 'https://app.lighter.xyz/trade/' + b,
+      paradex: 'https://app.paradex.trade/trade/' + sym,
       dydx: 'https://trade.dydx.exchange/trade/' + sym,
       bitget: 'https://www.bitget.com/futures/usdt/' + sym,
       binance: 'https://www.binance.com/en/futures/' + sym,
@@ -435,6 +439,7 @@
         funding: '15-min Funding & Arbitrage Alerts + CSV/JSON API',
         gpu: 'Cloud GPU Price Drop Alerts + CSV/JSON API',
         ai: 'LLM API Price Change Alerts + CSV/JSON API',
+        polymarket: '15-min Polymarket Liquidity Rewards & DEX L2 Alerts',
         widgets: '15-min Funding, GPU & AI API Alerts + JSON API'
       },
       desc: 'Track custom APR, GPU $/hr & token price targets in @alfafond_daily_bot (1 alert free; 25 alerts + API for 350 Stars/mo) or join AlfaFond Pro Signals (250 Stars/mo).',
@@ -471,7 +476,8 @@
       titles: {
         funding: 'Алерты по фандингу и спредам каждые 15 мин + API',
         gpu: 'Алерты падения цен GPU + выгрузки CSV и JSON API',
-        ai: 'Алерты цен LLM API + выгрузки CSV и JSON API'
+        ai: 'Алерты цен LLM API + выгрузки CSV и JSON API',
+        polymarket: 'Алерты Polymarket Rewards (USDC/день) и DEX L2-спредов'
       },
       desc: 'Задайте пороги в @alfafond_daily_bot (1 алерт бесплатно; 25 алертов + CSV и API за 350 Stars/мес) или подпишитесь на закрытый канал AlfaFond Pro Signals (250 Stars/мес).',
       btnBot: 'Открыть бот алертов →',

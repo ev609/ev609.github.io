@@ -20,6 +20,8 @@
     kucoin: 'KuCoin',
     mexc: 'MEXC',
     hyperliquid: 'Hyperliquid',
+    lighter: 'Lighter (0%)',
+    paradex: 'Paradex',
     dydx: 'dYdX'
   };
 
@@ -31,6 +33,8 @@
     kucoin: 'KuCoin',
     mexc: 'MEXC',
     hyperliquid: 'HL',
+    lighter: 'Lighter',
+    paradex: 'Paradex',
     dydx: 'dYdX'
   };
 
@@ -83,7 +87,13 @@
       netFilterBtn: 'Net positive 24h',
       fundBtn: 'Paper Fund $100K',
       fundHref: '/fund/',
-      feeTip: 'After 0.20% round-trip taker fees (4 legs × 0.05%) & adverse price basis'
+      dexTab: 'On-Chain DEX (L2)',
+      thL2Cost: 'L2 Cost ($1K/$5K)',
+      thL2Payback: 'Real Payback',
+      thL2Net7d: 'Net 7d (L2)',
+      l2Unverified: 'vol / fee est.',
+      l2Thin: 'thin book',
+      feeTip: 'After exchange round-trip taker fees (Lighter 0%, Paradex 0.04%, HL 0.09%, CEX 0.20%) & adverse price basis'
     },
     zh: {
       loading: '正在加载实时永续合约资金费率…',
@@ -133,7 +143,13 @@
       netFilterBtn: '仅看 24h 净正收益',
       fundBtn: '模拟基金 $100K',
       fundHref: '/fund/zh/',
-      feeTip: '已扣除 0.20% 双边吃单手续费（4 笔 × 0.05%）与不利价差基差'
+      dexTab: '链上 DEX (L2 深度)',
+      thL2Cost: 'L2 成本 ($1K/$5K)',
+      thL2Payback: '真实回本',
+      thL2Net7d: '7天净收益',
+      l2Unverified: '按费率估算',
+      l2Thin: '深度不足',
+      feeTip: '已扣除对应交易所吃单手续费（Lighter 0%、Hyperliquid 0.09%、CEX 0.20%）与不利价差'
     },
     es: {
       loading: 'Cargando tasas de financiamiento perpetuo en vivo…',
@@ -183,7 +199,13 @@
       netFilterBtn: 'Solo neto > 0 (24h)',
       fundBtn: 'Fondo $100K',
       fundHref: '/fund/es/',
-      feeTip: 'Tras comisiones taker ida/vuelta del 0.20% (4 × 0.05%) y base adversa'
+      dexTab: 'DEX On-Chain (L2)',
+      thL2Cost: 'Coste L2 ($1K/$5K)',
+      thL2Payback: 'Retorno real',
+      thL2Net7d: 'Neto 7d (L2)',
+      l2Unverified: 'est. comisión',
+      l2Thin: 'poca liquidez',
+      feeTip: 'Tras comisiones reales (Lighter 0%, Paradex 0.04%, HL 0.09%, CEX 0.20%) y base adversa'
     },
     ru: {
       loading: 'Загружаем живые ставки финансирования с бирж…',
@@ -233,7 +255,13 @@
       netFilterBtn: 'Окупаемые за 24ч',
       fundBtn: 'Фонд $100K',
       fundHref: '/fund/ru/',
-      feeTip: 'После комиссий входа/выхода 0.20% (4 × 0.05% taker) и неблагоприятного базиса'
+      dexTab: 'DEX без KYC (L2)',
+      thL2Cost: 'L2 стакан ($1K/$5K)',
+      thL2Payback: 'Окуп. L2',
+      thL2Net7d: 'Чистый 7д',
+      l2Unverified: 'оценка по комис.',
+      l2Thin: 'тонкий стакан',
+      feeTip: 'После реальных комиссий бирж (Lighter 0%, Paradex 0.04%, HL 0.09%, CEX 0.20%) и неблагоприятного базиса'
     }
   };
 
@@ -352,7 +380,8 @@
     var gross24hPct = Number(a.spreadApr || 0) / 365;
     var basis = Number(a.priceDiffPct || 0);
     var adverseBasisPct = basis < 0 ? Math.abs(basis) : 0;
-    var costPct = ROUND_TRIP_FEE_PCT + adverseBasisPct;
+    var feePct = Number.isFinite(Number(a.roundTripFeePct)) ? Number(a.roundTripFeePct) : ROUND_TRIP_FEE_PCT;
+    var costPct = feePct + adverseBasisPct;
     var net24hPct = gross24hPct - costPct;
     var perH = gross24hPct / 24;
     var beH = perH > 1e-6 ? costPct / perH : null;
@@ -461,6 +490,22 @@
         var cls = (c.num ? 'num ' : '') + (c.k ? 'th-sort ' : '') + (state.sortCol === c.k ? ('sorted ' + state.sortDir) : '');
         return '<th class="' + cls.trim() + '"' + (c.k ? ' data-sort="' + c.k + '"' : '') + '>' + esc(c.l) + '</th>';
       }).join('') + '</tr>';
+    } else if (state.mode === 'dex') {
+      var dcols = [
+        { k: null, l: T.thAsset, num: false },
+        { k: null, l: T.thShortLeg, num: false },
+        { k: null, l: T.thLongLeg, num: false },
+        { k: 'spreadApr', l: T.thSpreadApr, num: true },
+        { k: null, l: T.thL2Cost, num: true },
+        { k: null, l: T.thL2Payback, num: true },
+        { k: 'net7d', l: T.thL2Net7d, num: true },
+        { k: 'minVol24h', l: T.thMinVol, num: true },
+        { k: null, l: T.thOpen, num: true }
+      ];
+      thead.innerHTML = '<tr>' + dcols.map(function (c) {
+        var cls = (c.num ? 'num ' : '') + (c.k ? 'th-sort ' : '') + (state.arbSortCol === c.k ? ('sorted ' + state.arbSortDir) : '');
+        return '<th class="' + cls.trim() + '"' + (c.k ? ' data-sort="' + c.k + '"' : '') + '>' + esc(c.l) + '</th>';
+      }).join('') + '</tr>';
     } else {
       var acols = [
         { k: null, l: T.thAsset, num: false },
@@ -551,6 +596,58 @@
           '<td class="num mono-xs">' + esc(fmtPrice(r.markPrice)) + '</td>' +
           '<td class="num mono-xs dim">' + esc(fmtUsd(r.volume24h)) + '</td>' +
           '<td class="num">' + tradeLink(r.exchange, r.symbol, r.base, T.trade, 'funding_rate_trade') + '</td>' +
+        '</tr>';
+      }).join('');
+    } else if (state.mode === 'dex') {
+      var allDex = (state.data.dexArbitrage || []).filter(function (a) {
+        return !FIXED_COIN || String(a.base || '').toUpperCase() === FIXED_COIN;
+      });
+      var fDex = allDex.filter(function (a) {
+        if (state.exchange !== 'all' && a.short.exchange !== state.exchange && a.long.exchange !== state.exchange) return false;
+        if (q && (a.base + ' ' + a.short.exchange + ' ' + a.long.exchange).toLowerCase().indexOf(q) === -1) return false;
+        if (state.onlyNetPos) {
+          var l2n = a.l2 && a.l2.s5k && a.l2.s5k.fillable ? a.l2.s5k.net7dPct : (a.l2 && a.l2.s1k && a.l2.s1k.fillable ? a.l2.s1k.net7dPct : null);
+          if (l2n != null ? l2n <= 0 : calcArbMetrics(a, notional).net24hUsd <= 0) return false;
+        }
+        return true;
+      });
+
+      if (badge) badge.textContent = T.shown(fDex.length, allDex.length);
+      if (!fDex.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="dim">' + esc(T.empty) + '</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = fDex.map(function (a) {
+        var l2 = a.l2;
+        var s1 = l2 && l2.s1k && l2.s1k.fillable ? l2.s1k : null;
+        var s5 = l2 && l2.s5k && l2.s5k.fillable ? l2.s5k : null;
+        var costHtml = s1
+          ? ('<span>' + esc(s1.totalTakerPct.toFixed(2)) + '% / ' + esc(s5 ? s5.totalTakerPct.toFixed(2) + '%' : T.l2Thin) + '</span><small class="dim">fee ' + esc(Number(a.roundTripFeePct).toFixed(2)) + '% · mk ' + esc(Number(a.makerFeeRtPct || 0).toFixed(2)) + '%</small>')
+          : ('<span class="dim">' + esc(Number(a.roundTripFeePct).toFixed(2)) + '%</span><small class="dim">' + esc(T.l2Unverified) + '</small>');
+        var pb = s5 ? s5.paybackHours : (s1 ? s1.paybackHours : null);
+        var pbCls = pb != null ? (pb <= 36 ? 'ok-t' : (pb <= 72 ? '' : 'bad-t')) : 'dim';
+        var pbHtml = pb != null
+          ? ('<span class="' + pbCls + '">' + esc(fmtBreakeven(pb)) + '</span><small class="dim">mk ' + esc(fmtBreakeven(l2.paybackMakerHours)) + '</small>')
+          : ('<span class="dim">' + esc(fmtBreakeven(calcArbMetrics(a, notional).breakevenHours)) + '</span>');
+        var net7 = s5 ? s5.net7dPct : (s1 ? s1.net7dPct : null);
+        var net7Cls = net7 != null ? (net7 > 0 ? 'ok-t' : 'bad-t') : 'dim';
+        var net7Html = net7 != null
+          ? ('<span class="' + net7Cls + '">' + (net7 > 0 ? '+' : '') + esc(net7.toFixed(2)) + '%</span><small class="dim">' + (s5 ? '$5K L2' : '$1K L2') + '</small>')
+          : '<span class="dim">—</span>';
+        return '<tr>' +
+          '<td><div class="asset-cell"><span class="asset-base">' + esc(a.base) + '</span><span class="asset-sub">No-KYC DEX</span></div></td>' +
+          '<td><span class="leg-pill"><span class="leg-dot s"></span><b>' + esc(exShort(a.short.exchange)) + '</b> <span class="dim">' + esc(fmtApr(a.short.apr)) + ' · ' + esc(a.short.intervalH) + 'h</span></span></td>' +
+          '<td><span class="leg-pill"><span class="leg-dot l"></span><b>' + esc(exShort(a.long.exchange)) + '</b> <span class="dim">' + esc(fmtApr(a.long.apr)) + ' · ' + esc(a.long.intervalH) + 'h</span></span></td>' +
+          '<td class="num"><span class="apr-big pos">+' + esc(a.spreadApr.toFixed(a.spreadApr >= 100 ? 0 : 1)) + '%</span></td>' +
+          '<td class="num mono-xs"><div class="net-cell">' + costHtml + '</div></td>' +
+          '<td class="num mono-xs"><div class="net-cell">' + pbHtml + '</div></td>' +
+          '<td class="num mono-xs"><div class="net-cell">' + net7Html + '</div></td>' +
+          '<td class="num mono-xs dim">' + esc(fmtUsd(a.minVol24h)) + '</td>' +
+          '<td class="num"><div class="arb-legs">' +
+            tradeLink(a.short.exchange, a.short.symbol, a.base, 'S: ' + exShort(a.short.exchange), 'funding_dex_short') +
+            tradeLink(a.long.exchange, a.long.symbol, a.base, 'L: ' + exShort(a.long.exchange), 'funding_dex_long') +
+          '</div></td>' +
         '</tr>';
       }).join('');
     } else {
@@ -687,6 +784,16 @@
   }
 
   function wireControls() {
+    var modeSeg = document.querySelector('.fund-mode-seg');
+    if (modeSeg && !modeSeg.querySelector('[data-mode="dex"]')) {
+      var dexBtn = document.createElement('button');
+      dexBtn.type = 'button';
+      dexBtn.setAttribute('data-mode', 'dex');
+      dexBtn.setAttribute('aria-pressed', 'false');
+      dexBtn.textContent = T.dexTab;
+      modeSeg.appendChild(dexBtn);
+    }
+
     document.querySelectorAll('[data-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.mode = btn.getAttribute('data-mode') || 'rates';
